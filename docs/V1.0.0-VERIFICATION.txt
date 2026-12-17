@@ -1,0 +1,126 @@
+DexMate 1.0.0 — Verification in Linux container
+No Windows, PySide6 or PyInstaller runtime available; Windows checks pending.
+
+test_closed_connected_topology (test_advanced.Advanced.test_closed_connected_topology) ... ok
+test_detail_indices (test_advanced.Advanced.test_detail_indices) ... ok
+test_dialogue_filters (test_advanced.Advanced.test_dialogue_filters) ... ok
+test_dual_anchor (test_advanced.Advanced.test_dual_anchor) ... ok
+test_fingers_lenses (test_advanced.Advanced.test_fingers_lenses) ... ok
+test_glb_skin (test_advanced.Advanced.test_glb_skin) ... ok
+test_persistence_and_no_repeat (test_advanced.Advanced.test_persistence_and_no_repeat) ... ok
+test_skin_normalization (test_advanced.Advanced.test_skin_normalization) ... ok
+test_strict_spiderman_no_repeat (test_advanced.Advanced.test_strict_spiderman_no_repeat) ... ok
+test_cinematic_mesh_and_glb (test_cinematic_model.CinematicModel.test_cinematic_mesh_and_glb) ... ok
+test_offline_preview_includes_runtime (test_cinematic_model.CinematicModel.test_offline_preview_includes_runtime) ... ok
+test_authored_pools (test_comedy.ComedyTests.test_authored_pools) ... ok
+test_meme_lines_and_styles (test_comedy.ComedyTests.test_meme_lines_and_styles) ... ok
+test_motion_not_rewritten (test_comedy.ComedyTests.test_motion_not_rewritten) ... ok
+test_no_repeat_complete_pool (test_comedy.ComedyTests.test_no_repeat_complete_pool) ... ok
+test_runtime_bank_matches_source (test_comedy.ComedyTests.test_runtime_bank_matches_source) ... ok
+test_blocking (test_desktop.DesktopCoreTest.test_blocking) ... ok
+test_default (test_desktop.DesktopCoreTest.test_default) ... ok
+test_event_payload (test_desktop.DesktopCoreTest.test_event_payload) ... ok
+test_invalid_values (test_desktop.DesktopCoreTest.test_invalid_values) ... ok
+test_popup_positions (test_desktop.DesktopCoreTest.test_popup_positions) ... ok
+test_renderer_asset (test_desktop.DesktopCoreTest.test_renderer_asset) ... ok
+test_roundtrip (test_desktop.DesktopCoreTest.test_roundtrip) ... ok
+test_skill_count (test_desktop.DesktopCoreTest.test_skill_count) ... ok
+test_backup_and_reopen (test_release.ReleaseTests.test_backup_and_reopen) ... ok
+test_bad_manifest (test_release.ReleaseTests.test_bad_manifest) ... ok
+test_bounded_settings (test_release.ReleaseTests.test_bounded_settings) ... ok
+test_diagnostics_excludes_private_data (test_release.ReleaseTests.test_diagnostics_excludes_private_data) ... ok
+test_env_overrides (test_release.ReleaseTests.test_env_overrides) ... ok
+test_expired_retries_removed (test_release.ReleaseTests.test_expired_retries_removed) ... ok
+test_file_allowlist (test_release.ReleaseTests.test_file_allowlist) ... ok
+test_modified_renderer_rejected (test_release.ReleaseTests.test_modified_renderer_rejected) ... ok
+test_readonly_health_missing_corrupt (test_release.ReleaseTests.test_readonly_health_missing_corrupt) ... ok
+test_release_integrity (test_release.ReleaseTests.test_release_integrity) ... ok
+test_reminder_state_single_read (test_release.ReleaseTests.test_reminder_state_single_read) ... ok
+test_runtime_csp (test_release.ReleaseTests.test_runtime_csp) ... ok
+test_already_done_not_recompleted_if_reopened (test_reminders.ReviewTests.test_already_done_not_recompleted_if_reopened) ... ok
+test_empty_review (test_reminders.ReviewTests.test_empty_review) ... ok
+test_invalid_selection_does_not_save (test_reminders.ReviewTests.test_invalid_selection_does_not_save) ... ok
+test_oldest_pending_first (test_reminders.ReviewTests.test_oldest_pending_first) ... ok
+test_pending_reopen_and_duplicate (test_reminders.ReviewTests.test_pending_reopen_and_duplicate) ... ok
+test_save_atomic_carry_forward_and_snapshot (test_reminders.ReviewTests.test_save_atomic_carry_forward_and_snapshot) ... ok
+test_snapshot_survives_later_changes (test_reminders.ReviewTests.test_snapshot_survives_later_changes) ... ok
+test_default_intervals (test_reminders.SchedulerTests.test_default_intervals) ... ok
+test_dnd_defers_not_discards (test_reminders.SchedulerTests.test_dnd_defers_not_discards) ... ok
+test_first_login_plan_and_repeat (test_reminders.SchedulerTests.test_first_login_plan_and_repeat) ... ok
+test_interrupt_retries (test_reminders.SchedulerTests.test_interrupt_retries) ... ok
+test_lock_pauses_water_resets_movement (test_reminders.SchedulerTests.test_lock_pauses_water_resets_movement) ... ok
+test_movement_bank (test_reminders.SchedulerTests.test_movement_bank) ... ok
+test_movement_continuous_activity (test_reminders.SchedulerTests.test_movement_continuous_activity) ... ok
+test_next_day_requires_new_session (test_reminders.SchedulerTests.test_next_day_requires_new_session) ... ok
+test_no_fixed_7pm (test_reminders.SchedulerTests.test_no_fixed_7pm) ... ok
+test_pending_review_priority (test_reminders.SchedulerTests.test_pending_review_priority) ... ok
+test_review_rules (test_reminders.SchedulerTests.test_review_rules) ... ok
+test_settings_migration_validation (test_reminders.SchedulerTests.test_settings_migration_validation) ... ok
+test_sleep_gap_no_catchup (test_reminders.SchedulerTests.test_sleep_gap_no_catchup) ... ok
+test_snooze_active_only (test_reminders.SchedulerTests.test_snooze_active_only) ... ok
+test_unknown_idle_suppresses (test_reminders.SchedulerTests.test_unknown_idle_suppresses) ... ok
+test_water_due_done (test_reminders.SchedulerTests.test_water_due_done) ... ok
+test_clips (test_task01.Task01Tests.test_clips) ... ok
+test_dialogue_shuffle (test_task01.Task01Tests.test_dialogue_shuffle) ... ok
+test_event_title (test_task01.Task01Tests.test_event_title) ... ok
+test_glb (test_task01.Task01Tests.test_glb) ... ok
+test_pending_character_rejected (test_task01.Task01Tests.test_pending_character_rejected) ... ok
+test_scene_continuity (test_task01.Task01Tests.test_scene_continuity) ... ok
+test_scene_shuffle (test_task01.Task01Tests.test_scene_shuffle) ... ok
+test_unique_texts (test_task01.Task01Tests.test_unique_texts) ... ok
+test_add_completed (test_tasks.TaskStoreTests.test_add_completed) ... ok
+test_archive_preserves_plan (test_tasks.TaskStoreTests.test_archive_preserves_plan) ... ok
+test_archive_restore (test_tasks.TaskStoreTests.test_archive_restore) ... ok
+test_carry_forward_and_completed_plan_members (test_tasks.TaskStoreTests.test_carry_forward_and_completed_plan_members) ... ok
+test_create_reopen_database (test_tasks.TaskStoreTests.test_create_reopen_database) ... ok
+test_empty_plan_and_dates (test_tasks.TaskStoreTests.test_empty_plan_and_dates) ... ok
+test_filter (test_tasks.TaskStoreTests.test_filter) ... ok
+test_plan_replace_not_duplicate (test_tasks.TaskStoreTests.test_plan_replace_not_duplicate) ... ok
+test_plan_save_rank_and_reopen (test_tasks.TaskStoreTests.test_plan_save_rank_and_reopen) ... ok
+test_plan_validation_atomic (test_tasks.TaskStoreTests.test_plan_validation_atomic) ... ok
+test_schema_future_version_refused (test_tasks.TaskStoreTests.test_schema_future_version_refused) ... ok
+test_search_literal_and_safe (test_tasks.TaskStoreTests.test_search_literal_and_safe) ... ok
+test_sort_priority_then_due (test_tasks.TaskStoreTests.test_sort_priority_then_due) ... ok
+test_stats (test_tasks.TaskStoreTests.test_stats) ... ok
+test_update_and_completion (test_tasks.TaskStoreTests.test_update_and_completion) ... ok
+test_validation (test_tasks.TaskStoreTests.test_validation) ... ok
+test_all_500_numbered_sources (test_v1_comedy.V1Comedy.test_all_500_numbered_sources) ... ok
+test_all_categories_in_lab (test_v1_comedy.V1Comedy.test_all_categories_in_lab) ... ok
+test_large_pool_without_repeat_across_restart (test_v1_comedy.V1Comedy.test_large_pool_without_repeat_across_restart) ... ok
+test_motion_assets_unchanged_from_baseline_contract (test_v1_comedy.V1Comedy.test_motion_assets_unchanged_from_baseline_contract) ... ok
+test_release_version (test_v1_comedy.V1Comedy.test_release_version) ... ok
+test_runtime_event_mapping (test_v1_comedy.V1Comedy.test_runtime_event_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 89 tests in 1.063s
+
+OK
+
+Runtime integrity and compileall:
+DexMate 1.0.0: local renderer present (3,823,446 bytes). Windows runtime is not checked by this command.
+Python compileall PASS
+
+=== Browser security (exit 0) ===
+PASS: inline injection, external script and fetch blocked by CSP; no network requests observed; idle animation stopped.
+=== Browser comedy (exit 0) ===
+PASS: 32 actual JS filter pools, no duplicates within cycle or immediate repeat across cycle
+PASS: per-event snooze escalation selects savage lines
+PASS: 250-line mixed pool, no repeat in full cycle
+PASS: entertainment performance: Ek line ka code aur 400 lines ka anxiety.
+PASS: randomized dismiss line: Chal theek hai, main chalta hoon. Chappal toh bahar nahi reh gayi meri?
+PASS: exit and idle render stop; no page errors
+=== Browser desktop (exit 0) ===
+Backend: CPU 3D
+All 13 paths numerically sampled. Idle frame completely transparent.
+wall_left water done PASS
+wall_right morning snooze PASS
+upside_down evening dismiss PASS
+swing_left entertainment done PASS
+PASS: all 13 sampled, four complete performances, alpha, event bridge, busy rejection, stop, idle rendering. No JS errors.
+=== Browser movement (exit 0) ===
+PASS: CPU 3D Movement break reminder Walk a bit, warna chair tera permanent roommate ban jayega.
+PASS: movement snooze reaction, exit, idle loop stopped; 13 skills retained; no JS errors.
+
+PASS: 540 lines available; 126 Comedy Lab category/language/humour combinations; no JS errors.
+Approved model GLB, cinematic rig JSON and cinematic motion JS compared byte-for-byte to V0.9.0 ZIP: identical.
+Current dependency CVE scan, Windows Qt, Windows packaging, GPU, physical laptop resource measurements, final user approval: not verified.

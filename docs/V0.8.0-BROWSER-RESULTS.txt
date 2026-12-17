@@ -1,0 +1,7 @@
+PASS: CPU 3D Movement break reminder Chair se uth ja bhai. Fevicol ka ad nahi chal raha hai.
+PASS: movement snooze reaction, exit, idle loop stopped; 13 skills retained; no JS errors.
+PASS: 32 actual JS filter pools, no duplicates within cycle or immediate repeat across cycle
+PASS: per-event snooze escalation selects savage lines
+PASS: entertainment performance: Indian parents ka password recovery: "Tere papa se pooch." Papa: "Teri mummy se pooch."
+PASS: randomized dismiss line: Chal theek hai, main chalta hoon. Chappal toh bahar nahi reh gayi meri?
+PASS: exit and idle render stop; no page errors

@@ -1,0 +1,12 @@
+; DexMate native 3D model inspector (experimental)
+config_version=5
+[application]
+config/name="DexMate 3D Inspector"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=1000
+window/size/viewport_height=680
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.045,0.065,0.10,1)

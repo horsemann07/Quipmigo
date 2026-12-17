@@ -1,0 +1,17 @@
+Backend: CPU 3D
+swing_left 3.34 x range -6.58 3.6 final contact -0.0
+fixed length max error 1.7763568394002505e-15 metrics {'L': 3.18, 'swingTime': 1.1541666666666666, 'flight': 0.5706083674976633, 'vx': 7.558972466520171, 'vy': 2.2236216375118545, 'landingX': 3.223516016776692}
+swing_right 3.34 x range -3.6 6.58 final contact -0.0
+fixed length max error 1.7763568394002505e-15 metrics {'L': 3.18, 'swingTime': 1.1541666666666666, 'flight': 0.5706083674976633, 'vx': -7.558972466520171, 'vy': 2.2236216375118545, 'landingX': -3.223516016776692}
+upside_down 2.6 x range -0.41 -0.16 final contact 1.802
+hero_drop 2.4 x range 0.9 0.9 final contact -0.0
+wall_left 4.39 x range -5.72 -0.85 final contact -0.0
+wall_right 4.39 x range 0.85 5.72 final contact -0.0
+web_zip 2.92 x range -5.65 1.05 final contact -0.0
+slingshot 3.53 x range -6.1 1.05 final contact -0.0
+backflip 4.06 x range -0.5 6 final contact -0.0
+peek 4.38 x range -5.6 -0.65 final contact -0.0
+ceiling 4.6 x range -5.55 -0.0 final contact 1.802
+run_slide 2.88 x range 0 6 final contact -0.0
+acrobatics 3.4 x range -6 0.7 final contact -0.0
+PASS: all 13 entrance plans sampled; fixed rope lengths; actual playback, reminder labels, Done/Snooze and exits; no JS exceptions.

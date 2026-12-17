@@ -1,0 +1,8 @@
+Backend: CPU 3D
+1200 wall_left edge -5.3 planted target max error 0.0 flight 1.008
+1200 wall_right edge 5.3 planted target max error 0.0 flight 1.008
+760 wall_left edge -5.3 planted target max error 0.0 flight 1.008
+760 wall_right edge 5.3 planted target max error 0.0 flight 1.008
+1700 wall_left edge -8.903 planted target max error 0.0 flight 1.008
+1700 wall_right edge 8.903 planted target max error 0.0 flight 1.008
+PASS: both wall entrances, responsive edges, IK target accuracy, inward jump, reminder, reaction and exit; no JavaScript errors.

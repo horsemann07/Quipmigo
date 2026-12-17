@@ -1,0 +1,24 @@
+test_closed_connected_topology (test_advanced.Advanced.test_closed_connected_topology) ... ok
+test_detail_indices (test_advanced.Advanced.test_detail_indices) ... ok
+test_dialogue_filters (test_advanced.Advanced.test_dialogue_filters) ... ok
+test_dual_anchor (test_advanced.Advanced.test_dual_anchor) ... ok
+test_fingers_lenses (test_advanced.Advanced.test_fingers_lenses) ... ok
+test_glb_skin (test_advanced.Advanced.test_glb_skin) ... ok
+test_persistence_and_no_repeat (test_advanced.Advanced.test_persistence_and_no_repeat) ... ok
+test_skin_normalization (test_advanced.Advanced.test_skin_normalization) ... ok
+test_strict_spiderman_no_repeat (test_advanced.Advanced.test_strict_spiderman_no_repeat) ... ok
+test_cinematic_mesh_and_glb (test_cinematic_model.CinematicModel.test_cinematic_mesh_and_glb) ... ok
+test_offline_preview_includes_runtime (test_cinematic_model.CinematicModel.test_offline_preview_includes_runtime) ... ok
+test_clips (test_task01.Task01Tests.test_clips) ... ok
+test_dialogue_shuffle (test_task01.Task01Tests.test_dialogue_shuffle) ... ok
+test_event_title (test_task01.Task01Tests.test_event_title) ... ok
+test_glb (test_task01.Task01Tests.test_glb) ... ok
+test_pending_character_rejected (test_task01.Task01Tests.test_pending_character_rejected) ... ok
+test_scene_continuity (test_task01.Task01Tests.test_scene_continuity) ... ok
+test_scene_shuffle (test_task01.Task01Tests.test_scene_shuffle) ... ok
+test_unique_texts (test_task01.Task01Tests.test_unique_texts) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.361s
+
+OK

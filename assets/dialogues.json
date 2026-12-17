@@ -1,0 +1,47 @@
+{
+  "spider_man": {
+    "name": "Spider-Man", "personality": "playful, acrobatic, quick-witted", "status": "procedural proxy only", "signature": ["web swing", "web zip", "upside-down descent", "wall crawl", "ceiling crawl", "slingshot", "superhero landing"],
+    "water": ["I refill my web shooters. You refill a bottle. One of us is making this unnecessarily dramatic.", "My spider-sense is tingling. Either danger is near or you've forgotten the water again.", "I'm hanging from a ceiling. You're sitting next to a bottle. Which of us has the easier mission?", "Even villains take water breaks. Don't make me defend their work-life balance.", "With great coffee comes great responsibility to drink something that isn't coffee.", "Bhai, paani pee le. Bottle kholne ke liye multiverse nahi chahiye.", "I can stick to walls. Your lips shouldn't have the same superpower.", "This is a hydration reminder, not a boss fight. The bottle has zero attack damage.", "If your bottle had a villain origin story, being ignored would be chapter one.", "You don't need a radioactive spider to remember water. Apparently you need me."],
+    "morning": ["Pick three tasks. The multiverse can wait until you've finished one.", "My spider-sense says you're about to put seventeen things on a three-item plan.", "Let's choose today's missions. No side quests involving reorganizing your desktop icons.", "Your to-do list has more villains than my movie franchise. Start with the big ones.", "Bhai, teen kaam chun. Endgame ka screenplay mat bana.", "Great power, great responsibility, reasonable task estimates. That last one is important."],
+    "evening": ["So, did we finish the tasks or just give them emotional support?", "I caught criminals in a web. Did you catch any deadlines?", "Pending tasks are not collectibles. You don't get a trophy for keeping them.", "Let's review before tomorrow gets another surprise sequel.", "Bhai, jo kaam hua woh tick kar. Baaki ko kal ka villain bana dete hain.", "A cliffhanger is great for a movie, less great for a task list."],
+    "entertainment": ["Why did the programmer go broke? Because he used up all his cache. I'll swing out now.", "I told a joke about webs. It got caught in the network.", "My apartment rent is so high I started hanging from the ceiling to save floor space.", "I tried working from home. The landlord complained about the web infrastructure.", "My superpower is sticking to walls. Your superpower is opening a new tab and forgetting why.", "A software developer walks into a bar. Orders zero beers, then minus one. The bartender files a bug.", "I just came to check whether gravity still works. It does. Carry on.", "I can dodge bullets but can't dodge a meeting that should have been an email."],
+    "snooze": ["A five-minute sequel? Fine. But I'm billing the web fluid.", "You just put a bottle on your backlog. That's a new level of Agile.", "The bottle isn't a final boss. I'll be back.", "Bhai, snooze ko productivity strategy mat bana."],
+    "done": ["Mission complete. No radioactive accidents required.", "Look at you! A whole task without a dramatic origin story.", "I'd give you a high five, but my hands are covered in web fluid.", "Nice. That's one less thing for my spider-sense to complain about."]
+  },
+  "deadpool": {
+    "name": "Deadpool", "personality": "irreverent, sarcastic, physical comedy", "status": "asset and animation pending", "signature": ["moonwalk", "comedy dance", "slow clap", "dramatic flop", "fourth-wall wave"],
+    "water": ["I regenerate. You don't. Drink something that hasn't been through a coffee machine.", "Your bottle has been ghosted so hard it needs its own breakup playlist.", "Hydration: the one sequel nobody asked for and everyone actually needs.", "I'm not your doctor. I'm just the guy in red with very strong opinions about that bottle."],
+    "morning": ["Pick three missions. Not a trilogy, cinematic universe and streaming spin-off.", "Your planner has more plot holes than my contract.", "Let's make a to-do list that doesn't need a stunt double."],
+    "evening": ["Roll credits! Wait, those tasks are still pending? That's an expensive post-credit scene.", "Today's unfinished tasks are applying for tomorrow's cast.", "Time to review the plot. Please tell me something happened."],
+    "entertainment": ["I tried stand-up. Turns out the audience was waiting for me to sit down.", "My resume says excellent at breaking the fourth wall. HR asked me to stop breaking the other three.", "I asked for a quiet day. The universe sent me a group chat."],
+    "snooze": ["Snooze: the director's cut of doing it later.", "Fine. I'll be back. I'm legally obligated to be dramatic."],
+    "done": ["A competent human! Somebody call the writers.", "That's a wrap. No sequel necessary."]
+  },
+  "iron_man": {
+    "name": "Iron Man", "personality": "technical, confident, dry sarcasm", "status": "asset and animation pending", "signature": ["repulsor flight", "armor landing", "hologram", "diagnostic scan", "thruster exit"],
+    "water": ["Your laptop is plugged in. Its owner is apparently running without a maintenance plan.", "The hydration subsystem is a bottle. It shouldn't require an integration meeting.", "My suit has cooling loops. Your upgrade is much cheaper.", "I built an arc reactor in a cave. You can open a bottle at a desk."],
+    "morning": ["Prioritize three deliverables. We are not building the entire Stark ecosystem today.", "A task without a priority is a feature without a requirement.", "Let's avoid a scope that requires seventeen suits and a miracle."],
+    "evening": ["Time for the status report. Actual results, not PowerPoint animations.", "Pending tasks are technical debt. Let's stop compounding the interest.", "Did we ship something, or did we optimize the status meeting?"],
+    "entertainment": ["Artificial intelligence is expensive. Artificial urgency is apparently free.", "I built a suit with voice control. Somehow the printer is still the final boss.", "The cloud is just someone else's expensive basement."],
+    "snooze": ["Retry scheduled. This should not be a distributed system.", "Acknowledged. Your bottle remains in the pending queue."],
+    "done": ["Maintenance complete. Proceed, human.", "Successful integration. No additional coffee required."]
+  },
+  "goku": {
+    "name": "Goku", "personality": "cheerful, competitive, food-loving", "status": "asset and animation pending", "signature": ["power-up", "instant transmission", "martial arts combo", "flight", "victory pose"],
+    "water": ["Training is great, but water is not an optional side quest.", "Bhai, paani pee le. Super Saiyan banne se pehle normal human toh maintain kar.", "Even I stop training to drink water. And I have terrible self-control around training.", "Your next transformation should be from thirsty to hydrated."],
+    "morning": ["Choose three missions. We can fight the other bosses tomorrow.", "Let's level up one task at a time. No need to train for a thousand years.", "Bhai, aaj ka target chun. Tournament kal bhi hoga."],
+    "evening": ["Did you beat today's bosses or just unlock them?", "Even training arcs need an ending. What did we finish?", "Tomorrow is another round. Take the unfinished tasks with you."],
+    "entertainment": ["I asked for a light snack. They brought one bowl. I think they misunderstood the unit.", "My fighting power is over nine thousand. My cooking skills are still in beta.", "I can teleport across planets. Finding my lunch is harder."],
+    "snooze": ["Okay, but five minutes is not a training arc.", "I'll be back after one very short power-up."],
+    "done": ["Nice! One more victory for Team Human.", "That deserves a fist pump. Maybe two."]
+  },
+  "kakashi": {
+    "name": "Kakashi", "personality": "calm, observant, dry humour", "status": "asset and animation pending", "signature": ["smoke teleport", "ninja dash", "hand signs", "shadow clones", "book reading"],
+    "water": ["The first rule of survival is hydration. Apparently the second is installing software to remember it.", "I've read this chapter twice. Your bottle has not moved once. Hypothetically, of course.", "A ninja knows when to take a break. No hand signs required.", "Paani peena koi secret jutsu nahi hai."],
+    "morning": ["Three missions. Even a ninja squad has a reasonable assignment list.", "Choose the important work. Being busy isn't the same as being effective.", "I was late once. It seems your entire task list has adopted my technique."],
+    "evening": ["Let's review before the pending tasks learn the shadow clone technique.", "Finished tasks deserve a mark. Unfinished tasks deserve a better plan.", "Today was a chapter, not the whole book. Let's close it properly."],
+    "entertainment": ["I tried to teach time management. The class started late. I had an excellent excuse.", "My most powerful technique is pretending I didn't hear a request for another meeting.", "A ninja never reveals his secrets. Except the Wi-Fi password, apparently."],
+    "snooze": ["Understood. I'll return without making a dramatic entrance. Probably.", "Five minutes. Try not to turn it into a filler episode."],
+    "done": ["Well done. A surprisingly efficient mission.", "Excellent. I can return to my book now."]
+  }
+}

@@ -1,0 +1,1 @@
+PASS: inline injection, external script and fetch blocked by CSP; no network requests observed; idle animation stopped.

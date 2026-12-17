@@ -1,0 +1,48 @@
+test_closed_connected_topology (test_advanced.Advanced.test_closed_connected_topology) ... ok
+test_detail_indices (test_advanced.Advanced.test_detail_indices) ... ok
+test_dialogue_filters (test_advanced.Advanced.test_dialogue_filters) ... ok
+test_dual_anchor (test_advanced.Advanced.test_dual_anchor) ... ok
+test_fingers_lenses (test_advanced.Advanced.test_fingers_lenses) ... ok
+test_glb_skin (test_advanced.Advanced.test_glb_skin) ... ok
+test_persistence_and_no_repeat (test_advanced.Advanced.test_persistence_and_no_repeat) ... ok
+test_skin_normalization (test_advanced.Advanced.test_skin_normalization) ... ok
+test_strict_spiderman_no_repeat (test_advanced.Advanced.test_strict_spiderman_no_repeat) ... ok
+test_cinematic_mesh_and_glb (test_cinematic_model.CinematicModel.test_cinematic_mesh_and_glb) ... ok
+test_offline_preview_includes_runtime (test_cinematic_model.CinematicModel.test_offline_preview_includes_runtime) ... ok
+test_blocking (test_desktop.DesktopCoreTest.test_blocking) ... ok
+test_default (test_desktop.DesktopCoreTest.test_default) ... ok
+test_event_payload (test_desktop.DesktopCoreTest.test_event_payload) ... ok
+test_invalid_values (test_desktop.DesktopCoreTest.test_invalid_values) ... ok
+test_popup_positions (test_desktop.DesktopCoreTest.test_popup_positions) ... ok
+test_renderer_asset (test_desktop.DesktopCoreTest.test_renderer_asset) ... ok
+test_roundtrip (test_desktop.DesktopCoreTest.test_roundtrip) ... ok
+test_skill_count (test_desktop.DesktopCoreTest.test_skill_count) ... ok
+test_clips (test_task01.Task01Tests.test_clips) ... ok
+test_dialogue_shuffle (test_task01.Task01Tests.test_dialogue_shuffle) ... ok
+test_event_title (test_task01.Task01Tests.test_event_title) ... ok
+test_glb (test_task01.Task01Tests.test_glb) ... ok
+test_pending_character_rejected (test_task01.Task01Tests.test_pending_character_rejected) ... ok
+test_scene_continuity (test_task01.Task01Tests.test_scene_continuity) ... ok
+test_scene_shuffle (test_task01.Task01Tests.test_scene_shuffle) ... ok
+test_unique_texts (test_task01.Task01Tests.test_unique_texts) ... ok
+test_add_completed (test_tasks.TaskStoreTests.test_add_completed) ... ok
+test_archive_preserves_plan (test_tasks.TaskStoreTests.test_archive_preserves_plan) ... ok
+test_archive_restore (test_tasks.TaskStoreTests.test_archive_restore) ... ok
+test_carry_forward_and_completed_plan_members (test_tasks.TaskStoreTests.test_carry_forward_and_completed_plan_members) ... ok
+test_create_reopen_database (test_tasks.TaskStoreTests.test_create_reopen_database) ... ok
+test_empty_plan_and_dates (test_tasks.TaskStoreTests.test_empty_plan_and_dates) ... ok
+test_filter (test_tasks.TaskStoreTests.test_filter) ... ok
+test_plan_replace_not_duplicate (test_tasks.TaskStoreTests.test_plan_replace_not_duplicate) ... ok
+test_plan_save_rank_and_reopen (test_tasks.TaskStoreTests.test_plan_save_rank_and_reopen) ... ok
+test_plan_validation_atomic (test_tasks.TaskStoreTests.test_plan_validation_atomic) ... ok
+test_schema_future_version_refused (test_tasks.TaskStoreTests.test_schema_future_version_refused) ... ok
+test_search_literal_and_safe (test_tasks.TaskStoreTests.test_search_literal_and_safe) ... ok
+test_sort_priority_then_due (test_tasks.TaskStoreTests.test_sort_priority_then_due) ... ok
+test_stats (test_tasks.TaskStoreTests.test_stats) ... ok
+test_update_and_completion (test_tasks.TaskStoreTests.test_update_and_completion) ... ok
+test_validation (test_tasks.TaskStoreTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.443s
+
+OK
