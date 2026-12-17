@@ -1,0 +1,115 @@
+
+name: DexMate CI-CD
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+    name: Windows Build and Test
+    runs-on: windows-2022
+    timeout-minutes: 30
+
+    steps:
+
+      - name: Checkout source code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+
+      - name: Install dependencies
+        shell: cmd
+        run: call scripts\setup.cmd
+
+      - name: Run regression tests
+        shell: cmd
+        run: call scripts\test.cmd
+
+      - name: Run diagnostics
+        shell: cmd
+        run: call scripts\diagnostics.cmd
+
+      - name: Build Windows executable
+        shell: cmd
+        run: call scripts\build.cmd
+
+      - name: Package Windows application
+        shell: pwsh
+        run: |
+          if (!(Test-Path "output/portable/DexMate/DexMate.exe")) {
+            throw "DexMate executable not found."
+          }
+
+          New-Item -ItemType Directory -Force release
+
+          Compress-Archive `
+            -Path "output/portable/DexMate" `
+            -DestinationPath "release/DexMate-Windows.zip" `
+            -Force
+
+          $hash = Get-FileHash `
+            "release/DexMate-Windows.zip" `
+            -Algorithm SHA256
+
+          "$($hash.Hash.ToLower())  DexMate-Windows.zip" |
+            Set-Content "release/SHA256.txt" -Encoding ascii
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DexMate-Windows
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: DexMate-Windows
+          path: release
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/DexMate-Windows.zip \
+            release/SHA256.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "DexMate $GITHUB_REF_NAME" \
+            --generate-notes \
+            --draft
