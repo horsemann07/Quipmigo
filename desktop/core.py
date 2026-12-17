@@ -1,0 +1,90 @@
+"""Platform-neutral settings and presentation state, independently testable."""
+from dataclasses import dataclass, asdict, fields
+from pathlib import Path
+import json, os, tempfile, sys
+VERSION='1.0.5'
+ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
+SKILLS={'random':'Surprise me (shuffle)', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics'}
+EVENTS={'water':'Water reminder','morning':'Morning task planning','evening':'Evening task review','movement':'Movement break reminder','entertainment':'Just for fun'}
+LANGUAGES={'all':'English + Hinglish','en':'English','hi-Latn':'Hinglish'}
+HUMOURS={'all':'Mixed comedy','friendly':'Jokes / playful','savage':'Roast / savage'}
+SPEEDS={'0.5':'Half speed','1':'Normal','2':'Double speed'}
+HOTKEY_MODIFIERS={'Ctrl+Alt':0x0002|0x0001,'Ctrl+Shift':0x0002|0x0004,'Ctrl+Alt+Shift':0x0002|0x0001|0x0004}
+HOTKEY_KEYS={**{k:ord(k) for k in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'},**{f'F{i}':0x6F+i for i in range(1,13)}}
+DEFAULT_HOTKEY='Ctrl+Alt+T'
+def hotkey_parts(chord):
+ if not isinstance(chord,str):raise ValueError('Invalid shortcut')
+ mod,sep,key=chord.rpartition('+')
+ if not sep or mod not in HOTKEY_MODIFIERS or key not in HOTKEY_KEYS:raise ValueError('Invalid shortcut')
+ return mod,key
+def hotkey_codes(chord):
+ mod,key=hotkey_parts(chord);return 0x4000|HOTKEY_MODIFIERS[mod],HOTKEY_KEYS[key]
+def response_expired(now,shown_at,seconds):
+ return seconds>0 and shown_at is not None and now-shown_at>=seconds
+def data_dir():
+ return Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local/share')))/'DexMate'
+@dataclass
+class Settings:
+ theme:str='dark'
+ entrance:str='random'
+ language:str='all'
+ humour:str='all'
+ speed:str='1'
+ monitor:str='cursor'
+ dnd:bool=False
+ fullscreen:bool=True
+ response_timeout:int=10
+ quick_hotkey:bool=True
+ hotkey_chord:str=DEFAULT_HOTKEY
+ morning_enabled:bool=True
+ evening_enabled:bool=True
+ water_enabled:bool=True
+ movement_enabled:bool=True
+ water_minutes:int=30
+ movement_minutes:int=60
+ snooze_minutes:int=5
+ @classmethod
+ def load(cls,path):
+  try:
+   if Path(path).stat().st_size>65536:return cls()
+   d=json.loads(Path(path).read_text(encoding='utf-8'))
+  except (OSError,ValueError):return cls()
+  if not isinstance(d,dict):return cls()
+  obj=cls(**{f.name:d[f.name] for f in fields(cls) if f.name in d})
+  for key,allowed,default in [('theme',('dark','light'),'dark'),('entrance',SKILLS,'random'),('language',LANGUAGES,'all'),('humour',HUMOURS,'all'),('speed',SPEEDS,'1')]:
+   v=getattr(obj,key)
+   if not isinstance(v,str) or v not in allowed:setattr(obj,key,default)
+  if not isinstance(obj.monitor,str) or len(obj.monitor)>256:obj.monitor='cursor'
+  for key,default in [('dnd',False),('fullscreen',True),('quick_hotkey',True),('morning_enabled',True),('evening_enabled',True),('water_enabled',True),('movement_enabled',True)]:
+   if type(getattr(obj,key)) is not bool:setattr(obj,key,default)
+  if type(obj.response_timeout) is not int or obj.response_timeout<0:obj.response_timeout=10
+  else:obj.response_timeout=min(30,obj.response_timeout)
+  try:hotkey_parts(obj.hotkey_chord)
+  except ValueError:obj.hotkey_chord=DEFAULT_HOTKEY
+  for key,default,lo,hi in [('water_minutes',30,1,180),('movement_minutes',60,1,240),('snooze_minutes',5,1,30)]:
+   v=getattr(obj,key)
+   if type(v) is not int or not lo<=v<=hi:setattr(obj,key,default)
+  return obj
+ def save(self,path):
+  path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+  fd,tmp=tempfile.mkstemp(dir=path.parent,prefix='.settings-',suffix='.json')
+  try:
+   with os.fdopen(fd,'w',encoding='utf-8') as f:json.dump(asdict(self),f,indent=2);f.flush();os.fsync(f.fileno())
+   os.replace(tmp,path)
+  finally:
+   if os.path.exists(tmp):os.unlink(tmp)
+ def request(self,event):
+  if event not in EVENTS:raise ValueError('Unknown event')
+  return dict(event=event,entrance=self.entrance,language=self.language,humour=self.humour,speed=self.speed)
+def blocked(settings,busy=False,fullscreen=False):
+ if busy:return 'A performance is already running.'
+ if settings.dnd:return 'Do not disturb is enabled.'
+ if settings.fullscreen and fullscreen:return 'A full-screen application is active.'
+ return ''
+def popup_position(area,size,root):
+ """Place the interactive bubble beside the character; support negative monitor origins."""
+ x,y,w,h=area;pw,ph=size; gap=16
+ rx=x+w*float(root.get('x',.5));ry=y+h*float(root.get('y',.65))
+ px=rx+min(110,w*.09) if rx<x+w*.53 else rx-pw-min(110,w*.09)
+ py=ry-ph*.5
+ return (int(max(x+gap,min(x+w-pw-gap,px))),int(max(y+gap,min(y+h-ph-gap,py))))

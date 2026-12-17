@@ -1,0 +1,137 @@
+# event|language|level|style|text
+water|en|friendly|banter|I ordered water at a bar. The bartender said, "On the rocks?" I said, "No, I've got a perfectly good glass."
+water|en|friendly|meme|Nobody:\nAbsolutely nobody:\nMe, emerging from your taskbar with a hydration agenda.
+water|en|friendly|absurd|I tried to drink water through this mask. Long story short, I'm wearing the drink.
+water|en|friendly|banter|Water is free at my place. Well, unless you count the landlord, the plumber and the emotional damage.
+water|en|friendly|meme|Side quest: drink water. Reward: nothing flashy. The budget went into this entrance.
+water|en|savage|banter|I paid for a gym membership and never went. You bought a water bottle and somehow did the same thing.
+water|en|savage|meme|Bottle: available.\nYou: busy.\nThe 14-minute video about how pencils are made: essential research.
+water|en|savage|absurd|At this point I'm not a superhero. I'm an unpaid waiter with excellent upper-body strength.
+water|en|savage|tech|You remember the Wi-Fi password from 2014, but water? Apparently that's volatile memory.
+water|en|savage|banter|The bottle has a cap. It isn't asking for a password, OTP and two references.
+water|hi-Latn|friendly|banter|Paani pi le. Chai ko paani bolke mummy ko bhi bewakoof nahi bana paaya tha main.
+water|hi-Latn|friendly|meme|Paani ka glass: main aa jaun?\nChai: tu rehne de, tera baap aaya hai.\nSpider-Man: dono alag hain, bhai.
+water|hi-Latn|friendly|absurd|Mask pehen ke paani piya tha ek baar. Ab samajh aaya washing machine mein kapde kya feel karte hain.
+water|hi-Latn|friendly|banter|Ek sip le. Bottle ka inauguration karna hai, ribbon cutting nahi.
+water|hi-Latn|friendly|meme|Aaj ka side quest: paani. Isme na interview hai, na notice period.
+water|hi-Latn|savage|desi|Bhai, tu paani piyega ya main bottle leke rishta maangne aaun?
+water|hi-Latn|savage|meme|Mummy: paani pi le.\nTu: haan.\nMummy, 15 minute baad: HAAN KA MATLAB KYA HAI?
+water|hi-Latn|savage|desi|Bottle saamne hai. Paani peene ke liye bhi Swiggy pe search karega kya?
+water|hi-Latn|savage|tech|Paani peene ka ticket Jira mein daal doon? Sprint planning mein estimate kar lena, 8 story points.
+water|hi-Latn|savage|banter|Bhai, itna bhaav toh mere landlord ne bhi nahi khaya jab rent late tha.
+morning|en|friendly|banter|My morning routine: wake up, hit snooze, save New York, forget where I parked. Your turn.
+morning|en|friendly|meme|Today's plan: three tasks. Today's surprise villain: the fourth task wearing a fake moustache.
+morning|en|friendly|absurd|I made a list of everything I need to do. The list made a list. We're not speaking.
+morning|en|friendly|tech|Let's pick priorities before someone puts "quick sync" on the calendar. Those things reproduce.
+morning|en|savage|meme|Me at 9 AM: today is my day.\nMe at 9:07: why do penguins have knees?
+morning|en|savage|banter|Your plan has 19 tasks. Are we organizing a Tuesday or invading Normandy?
+morning|en|savage|tech|Pick three. The other 47 are not priorities; they're a database migration.
+morning|en|savage|banter|A motivational video and a coffee do not constitute a project kickoff. I checked.
+morning|hi-Latn|friendly|desi|Subah subah teen kaam choose kar. Chaar log kya kahenge, unko baad mein dekh lenge.
+morning|hi-Latn|friendly|meme|Aaj ka plan: kaam.\nDimaag ka plan: bachpan mein teacher ne jo bola tha, uska perfect jawab sochna.
+morning|hi-Latn|friendly|banter|Good morning! Pehle teen kaam. Chai banne tak poori zindagi ka roadmap nahi chahiye.
+morning|hi-Latn|friendly|tech|Aaj ka sprint ek din ka hai. Scrum Master ko mat bula, main hoon na.
+morning|hi-Latn|savage|desi|Bhai, shaadi mein buffet dekh ke bhi itne items select nahi karte jitne tu to-do list mein karta hai.
+morning|hi-Latn|savage|meme|9 baje: aaj life change karunga.\n9:05: ek aur productivity app download kar leta hoon.
+morning|hi-Latn|savage|banter|Teen kaam choose kar. UPSC ka syllabus nahi bana rahe hain.
+morning|hi-Latn|savage|tech|Planning itni detailed hai ki NASA ne bola: bhai, execution ka kuch scene hai?
+evening|en|friendly|banter|End-of-day report: I lost my mask, found my mask, then realized I was wearing it. What did you get done?
+evening|en|friendly|meme|Expectation: eight tasks.\nReality: one task, two unexpected tasks, and a meeting about the other tasks. It happens.
+evening|en|friendly|banter|My biggest accomplishment today was not getting trapped in a revolving door. Let's see yours.
+evening|en|friendly|tech|It's time for the daily patch notes. Please include the actual features, not just "minor improvements."
+evening|en|savage|banter|If moving a task to tomorrow counted as cardio, we'd both be Olympic athletes.
+evening|en|savage|meme|9 AM: ambitious plan.\n7 PM: save as tomorrow's plan.\nThe circle of life.
+evening|en|savage|tech|That task has been "almost done" for so long it qualifies for a pension.
+evening|en|savage|banter|Let's count completed tasks. Unfortunately, opening a spreadsheet and looking worried is not one of them.
+evening|hi-Latn|friendly|desi|Aaj ka hisaab kar le. Kirane wale se zyada strict nahi hoon, udhaar kal tak chalega.
+evening|hi-Latn|friendly|banter|Jo kaam hua usko tick kar. Jo nahi hua usko kal dekh lenge. CID investigation nahi hai.
+evening|hi-Latn|friendly|meme|Aaj: ek kaam ho gaya.\nDimaag: baaki sab ka guilt.\nMain: arre pehle ek ki khushi mana le.
+evening|hi-Latn|friendly|tech|Chal daily status update. "Working on it" ke alawa bhi option hai.
+evening|hi-Latn|savage|desi|Bhai, pending kaam itne purane hain ki unko Aadhaar card mil jana chahiye.
+evening|hi-Latn|savage|meme|Aaj ke kaam: kal.\nKal ke kaam: parson.\nParson: bhai mujhe kyun beech mein ghaseet rahe ho?
+evening|hi-Latn|savage|banter|To-do list ko family property bana diya hai kya? Ek generation se doosri generation transfer ho rahi hai.
+evening|hi-Latn|savage|tech|Status report mein "in progress" dekh dekh ke Jira bhi bol raha hai, bhai tu rehne de.
+movement|en|friendly|banter|I took the stairs today. All forty floors. The elevator was fine; I just forgot I could use it.
+movement|en|friendly|meme|Chair break! Your legs are loading. Please wait... oh, they're ready. That was easy.
+movement|en|friendly|absurd|I tried a standing desk. Turns out you still have to do the standing part yourself.
+movement|en|friendly|banter|Go for a short walk. If anyone asks, you're on a very small superhero patrol.
+movement|en|friendly|tech|Stretch break. Even the printer gets up and moves when it has a paper jam.
+movement|en|savage|banter|I checked with the chair. It says it wants to see other people.
+movement|en|savage|meme|Your fitness tracker: 12 steps.\nAlso your fitness tracker: was that just to the fridge?
+movement|en|savage|tech|Your chair has better uptime than most production servers. Congratulations, I guess.
+movement|en|savage|absurd|If you sit here any longer, the furniture catalogue is going to list you as an included accessory.
+movement|en|savage|banter|The last time those legs had a speaking role, it was to go get the charger.
+movement|hi-Latn|friendly|desi|Chal ek chakkar maar le. Society ke uncle ko bhi lagega naya tenant aaya hai.
+movement|hi-Latn|friendly|meme|Pair: bhai hum bhi team mein hain.\nHaath: sorry, stand-up meeting mein add karna bhool gaya.
+movement|hi-Latn|friendly|banter|Do minute chal le. Main laptop sambhalta hoon. Waise password mat batana, mujhe kaam nahi karna.
+movement|hi-Latn|friendly|desi|Chhota sa walk. Chai lene jaana bhi starting point hai, bas wapas chalke aana.
+movement|hi-Latn|friendly|absurd|Mere paas web hai, tere paas chappal. Dono ka use hona chahiye.
+movement|hi-Latn|savage|desi|Chair se uth ja bhai. Fevicol ka ad nahi chal raha hai.
+movement|hi-Latn|savage|meme|Chair: hum aapke hain kaun?\nTu: permanent address.
+movement|hi-Latn|savage|banter|Pairon ko bhi kabhi office tour de diya kar. Bechare joining ke baad se desk ke neeche hain.
+movement|hi-Latn|savage|tech|Itni der se sitting hai, chair ka asset tag ab tere Aadhaar se link karna padega.
+movement|hi-Latn|savage|desi|Bhai, chai ke liye uthta hai toh Usain Bolt. Walk bolte hi network unavailable.
+entertainment|en|friendly|setup|I asked a librarian for books about paranoia. She whispered, "They're right behind you."
+entertainment|en|friendly|setup|My landlord said I could paint the apartment any colour. I chose deposit refund. Apparently that's not a colour.
+entertainment|en|friendly|setup|I tried online dating. My bio said "great at climbing walls." All I got were quotes from pest control.
+entertainment|en|friendly|setup|I bought a camouflage jacket yesterday. I have no idea where I put it.
+entertainment|en|friendly|setup|I used to be afraid of elevators. I've been taking steps to avoid them.
+entertainment|en|friendly|tech|I told a programmer to go outside and touch grass. He asked for the GitHub repo.
+entertainment|en|savage|meme|My bank account and I are in a long-distance relationship. Every payday we meet briefly and then it leaves.
+entertainment|en|savage|tech|A developer's favorite magic trick: turn a one-line fix into a three-hour investigation and a new bug.
+entertainment|en|savage|banter|Some people have a photographic memory. Mine is more like a screenshot I forgot to save.
+entertainment|en|savage|meme|Me: I'll watch one short video.\nThe algorithm: welcome to your new career in medieval breadmaking.
+entertainment|en|savage|setup|I asked my boss for a raise because three companies were after me. Electricity, internet and the landlord.
+entertainment|en|savage|tech|The meeting was so pointless even the "you're on mute" guy had nothing to contribute.
+entertainment|hi-Latn|friendly|desi|Mummy ne bola ghar pe mehmaan aa rahe hain. Maine bola kitne? Boli, tu bas woh achhe wale biscuits mat khana.
+entertainment|hi-Latn|friendly|setup|Dost: bhai gym ja raha hai?\nMain: haan.\nDost: result?\nMain: trainer se achhi dosti ho gayi.
+entertainment|hi-Latn|friendly|desi|Indian parents ka password recovery: "Tere papa se pooch." Papa: "Teri mummy se pooch."
+entertainment|hi-Latn|friendly|setup|Dukaan wala: bhaiya aur kuch?\nMain: bas life mein sukoon.\nDukaan wala: UPI ya cash?
+entertainment|hi-Latn|friendly|meme|Auto wala: meter se chalunga.\nPlot twist: meter uske dil mein laga tha.
+entertainment|hi-Latn|friendly|setup|Dost ne bola bhai mere ghar jaisa samajh. Maine AC on kar diya. Bola bhai itna bhi apna mat samajh.
+entertainment|hi-Latn|savage|desi|Salary aayi, EMI gayi. Beech mein hum sirf notification padhne ke liye the.
+entertainment|hi-Latn|savage|meme|LinkedIn: thrilled to announce.\nReality: bhai Monday ko phir office jaana hai.
+entertainment|hi-Latn|savage|tech|Bug fix karke commit kiya. Reviewer: why? Bhai mujhe bhi ab yahi jaan na hai.
+entertainment|hi-Latn|savage|desi|Papa: paise ped pe nahi ugte.\nBank: interest pe zaroor ugte hain, par sirf hamare liye.
+entertainment|hi-Latn|savage|banter|Bhai, tera "on the way" aur Windows ka "almost done" ek hi coaching centre se nikle hain.
+entertainment|hi-Latn|savage|meme|Me: weekend pe rest karunga.\nMummy: ek chhota sa kaam hai.\nNarrator: it was not chhota.
+snooze|en|friendly|banter|Fine. I'll go find a pigeon to talk to. At least they don't have a Snooze button.
+snooze|en|friendly|meme|Commercial break. Today's sponsor: five minutes of absolutely nothing.
+snooze|en|friendly|absurd|Okay, I'll be back. I left my dignity on the other side of the screen anyway.
+snooze|en|friendly|banter|Deal. Next time I'm coming through the ceiling just to mix things up. No promises, though.
+snooze|en|savage|banter|Your snooze button has more job security than I do.
+snooze|en|savage|meme|Sure, five minutes. The same five minutes you tell the delivery guy while you're still in the shower.
+snooze|en|savage|tech|At this point the retry logic is doing more work than the original request.
+snooze|en|savage|banter|I'm starting to understand why alarm clocks eventually just scream.
+snooze|hi-Latn|friendly|desi|Theek hai, paanch minute. Main tab tak chai ke paise arrange karta hoon.
+snooze|hi-Latn|friendly|banter|Chal theek hai. Agli entry pe zyada dramatic music soch ke aaunga. Free mein.
+snooze|hi-Latn|friendly|meme|Main: abhi?\nTu: thodi der mein.\nIndian Standard Time has entered the chat.
+snooze|hi-Latn|friendly|desi|Paanch minute aur. Waise ye wahi paanch minute hain na jo barber bolta hai?
+snooze|hi-Latn|savage|desi|Bhai, snooze button se shaadi kar le. Itni commitment maine kahin nahi dekhi.
+snooze|hi-Latn|savage|meme|Kal kare so aaj kar.\nAaj kare so ab.\nTu: snooze ka option kahan hai, Kabir ji?
+snooze|hi-Latn|savage|tech|Retry count badh raha hai, response nahi aa raha. Bhai tu API hai ya sarkari daftar?
+snooze|hi-Latn|savage|banter|Paanch minute? Maggi ne bhi aaj tak apne do minute justify nahi kiye.
+done|en|friendly|banter|Nice! I'd high-five you, but my hand is on the wrong side of your monitor.
+done|en|friendly|meme|Achievement unlocked: you did the thing. No DLC required.
+done|en|friendly|absurd|That deserves a round of applause. I have exactly two hands and an excellent budget for clapping.
+done|en|friendly|banter|Look at us. A functional team. Don't tell the Avengers; they'll make us attend meetings.
+done|en|savage|banter|Well, that's inconvenient. I had a whole roast prepared.
+done|en|savage|meme|Me preparing a sarcastic lecture.\nYou: Done.\nMe: deleting 14 slides.
+done|en|savage|tech|Success on the first attempt? Please don't let this reach the test team.
+done|en|savage|banter|I was fully prepared to negotiate a hostage release with the Snooze button. Never mind.
+done|hi-Latn|friendly|desi|Wah! Aaj toh mummy ko bol sakte hain: dekho, bina doosri baar bole kar diya.
+done|hi-Latn|friendly|banter|Shabaash! Taali bajata hoon, party ka bill apna apna.
+done|hi-Latn|friendly|meme|Mission complete.\nBackground music: woh wala hero entry ka, budget version.
+done|hi-Latn|friendly|desi|Badhiya. Ab khushi mein poora din chhutti mat le lena.
+done|hi-Latn|savage|banter|Arre, kar bhi diya? Main toh roast ki rehearsal karke aaya tha.
+done|hi-Latn|savage|tech|Build pass! Ab kisi ko mat batana, warna woh bolenge ek aur feature add kar do.
+done|hi-Latn|savage|meme|Snooze button: main resign kar doon?\nMain: aaj ka toh lag raha hai.
+done|hi-Latn|savage|desi|Wah bhai. Is achievement ke liye LinkedIn pe 800 words ka post mat daal dena.
+dismiss|en|friendly|banter|All right. I'll go stare at a wall. Occupational hobby.
+dismiss|en|friendly|absurd|Leaving dramatically. Please imagine the soundtrack. I couldn't afford it.
+dismiss|en|savage|banter|Rejected by a rectangle. Aunt May must never hear about this.
+dismiss|en|savage|meme|Me: came, saw, got dismissed.\nAt least the entrance was expensive.
+dismiss|hi-Latn|friendly|desi|Chal theek hai, main chalta hoon. Chappal toh bahar nahi reh gayi meri?
+dismiss|hi-Latn|friendly|banter|Bye! Waise gate pe security ko bol dena, main deewar se jaa raha hoon.
+dismiss|hi-Latn|savage|desi|Bhai, itni jaldi toh rishtedaar bhi ghar se nahi nikaalte.
+dismiss|hi-Latn|savage|meme|Entry: blockbuster.\nExit: bhai rehne de.

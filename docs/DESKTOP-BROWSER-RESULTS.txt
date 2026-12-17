@@ -1,0 +1,7 @@
+Backend: CPU 3D
+All 13 paths numerically sampled. Idle frame completely transparent.
+wall_left water done PASS
+wall_right morning snooze PASS
+upside_down evening dismiss PASS
+swing_left entertainment done PASS
+PASS: all 13 sampled, four complete performances, alpha, event bridge, busy rejection, stop, idle rendering. No JS errors.

@@ -1,0 +1,15 @@
+{
+  "scope": "Synthetic local SQLite only; 1000 tasks; 200 iterations per query method. Not Windows CPU/GPU/RAM.",
+  "previous_query_pattern": {
+    "median_ms": 0.254,
+    "p95_ms": 0.4821
+  },
+  "v0.9_query_pattern": {
+    "median_ms": 0.1037,
+    "p95_ms": 0.2353
+  },
+  "integrity_check": {
+    "median_ms": 2.666,
+    "p95_ms": 3.8367
+  }
+}

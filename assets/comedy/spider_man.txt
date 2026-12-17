@@ -1,0 +1,541 @@
+# category|event|language|level|style|text
+water|water|hi-Latn|savage|desi|Paani pee le, cactus nahi hai tu.
+water|water|en|friendly|absurd|Your kidneys just sent me a formal complaint.
+water|water|en|savage|banter|Hydrate or evaporate, your call.
+water|water|en|savage|banter|Drink water, you dehydrated raisin.
+water|water|en|friendly|absurd|Even Sahara is judging your water intake right now.
+water|water|hi-Latn|savage|desi|Paani pee le, zindagi mein kuch toh clear rahega.
+water|water|en|savage|banter|Your brain is running on 2% moisture and pure delusion.
+water|water|en|friendly|absurd|Sip some water before you turn into a fossil.
+water|water|en|friendly|absurd|Coffee can count, but your water bottle is feeling left out.
+water|water|hi-Latn|savage|desi|Jal hi jeevan hai, par tu toh cactus banne pe tula hai.
+water|water|en|savage|banter|Your lips are drier than your boss’s jokes.
+water|water|en|savage|banter|Drink water. It won’t fix your life, but the bottle deserves a chance.
+water|water|hi-Latn|friendly|desi|Hydration level: Mummy ke tupperware mein bacha hua hawa.
+water|water|en|friendly|absurd|One glass of water won't ruin your aesthetic.
+water|water|hi-Latn|friendly|desi|Paani pee, warna agle janam mein Camel banega.
+water|water|en|savage|banter|Iced lattes get all the attention. Your water bottle wants a cameo.
+water|water|en|savage|banter|Your blood type is currently Thick Syrup.
+water|water|en|friendly|absurd|Take a sip before your organs unionize.
+water|water|en|friendly|absurd|Water: the free DLC your body actually needs.
+water|water|hi-Latn|friendly|desi|Thoda paani pee le, tears don't count as hydration.
+water|water|en|friendly|absurd|Drinking water is a better flex than collecting bottles.
+water|water|en|savage|banter|Your water bottle is basically decorative furniture now.
+water|water|en|savage|banter|Hydrate, you emotionally unstable houseplant.
+water|water|hi-Latn|savage|desi|Chai bhi theek hai, par paani ko bhi yaad kar le, legend.
+water|water|en|friendly|absurd|Even Maggi has more water than you right now.
+water|water|en|friendly|absurd|A quick sip won't hurt your ego.
+water|water|hi-Latn|savage|desi|Paani pee le, kidney stone ka EMI nahi bhara jaata.
+water|water|en|savage|banter|You’re one missed sip away from turning into dust.
+water|water|en|friendly|absurd|Stop staring at the screen and swallow some H2O.
+water|water|en|savage|banter|Your skin is begging for mercy, bro.
+water|water|en|friendly|absurd|Drink water like it’s someone else’s tea.
+water|water|en|savage|banter|Hydration reminder: the bottle is still accepting applications.
+water|water|hi-Latn|friendly|desi|Paani pee, otherwise I’m snitching to your mom.
+water|water|en|savage|banter|Your cells are currently fighting for their lives.
+water|water|en|savage|banter|Water is free. The motivational lecture costs extra.
+water|water|en|savage|banter|Take a gulp, you crispy little gremlin.
+water|water|en|savage|banter|If you were a plant, you’d be dead in a week.
+water|water|hi-Latn|friendly|desi|Glass utha, muh mein daal. Simple physics.
+water|water|en|savage|banter|Your bottle is giving neon-yellow warning vibes. Take a sip.
+water|water|en|savage|banter|Drink water, stop acting like a camel on a budget.
+water|water|en|friendly|absurd|I’m begging you, just wet your throat once.
+water|water|hi-Latn|savage|desi|Paani ka bill tera baap bharta hai, pee le.
+water|water|en|savage|banter|Your body loves water, and your bottle would like a word.
+water|water|en|savage|banter|Hydrate before you start hallucinating that you're productive.
+water|water|en|savage|banter|One sip for today’s questionable decisions. Go.
+water|water|en|friendly|absurd|Water: zero calories, maximum survival.
+water|water|hi-Latn|savage|desi|Tere munh se sukhe patton ki awaaz aa rahi hai.
+water|water|en|savage|banter|Drink up, buttercup. You look crusty.
+water|water|en|savage|banter|Put down the Coke for a moment and give water a cameo.
+water|water|hi-Latn|savage|desi|Paani pee le, warna desert ka brand ambassador ban jayega.
+walking|movement|en|friendly|absurd|Even your chair needs a break from you.
+walking|movement|hi-Latn|savage|desi|Uth ja, warna chair se permanently merge ho jayega.
+walking|movement|en|friendly|absurd|Walk for five minutes before your legs forget their job.
+walking|movement|en|savage|banter|Your imaginary step counter is begging for a plot twist.
+walking|movement|en|savage|banter|Take a lap, you human paperweight.
+walking|movement|en|friendly|absurd|Gravity is winning, bro. Stand up.
+walking|movement|en|friendly|absurd|Walk around so your knees don’t sound like bubble wrap.
+walking|movement|hi-Latn|friendly|desi|Thoda ghoom aa, zindagi mein movement zaroori hai.
+walking|movement|en|savage|banter|You’ve been sitting so long, pigeons are considering nesting.
+walking|movement|en|friendly|absurd|Moving from the desk to the fridge barely counts.
+walking|movement|en|savage|banter|Your spine is currently shaped like a shrimp.
+walking|movement|hi-Latn|savage|desi|Walk a bit, warna chair tera permanent roommate ban jayega.
+walking|movement|en|friendly|absurd|Stand up and pretend you have somewhere important to be.
+walking|movement|en|savage|banter|If your Fitbit could talk, it would request a plot twist.
+walking|movement|hi-Latn|friendly|desi|Uth ke chal le, jaaneman. Sofa nahi bhaag raha.
+walking|movement|en|friendly|absurd|Go touch some grass, or at least the hallway wall.
+walking|movement|en|friendly|absurd|Walking: the original software reboot.
+walking|movement|en|savage|banter|Your butt has officially formed a mold in that cushion.
+walking|movement|en|savage|banter|Take a stroll before your veins turn into traffic jams.
+walking|movement|hi-Latn|friendly|desi|Chal pad, zindagi se na sahi, chair se toh nikal.
+walking|movement|en|friendly|absurd|Five minutes of walking won't kill your coding flow.
+walking|movement|en|friendly|absurd|Move those legs, they aren’t just for decoration.
+walking|movement|en|savage|banter|Desk-to-fridge Olympics. Truly an athlete.
+walking|movement|en|friendly|absurd|Get up, the floor misses your shoes.
+walking|movement|hi-Latn|savage|desi|Thoda walk kar, warna chair bolegi ‘beta, ab bahut hua.’
+walking|movement|en|friendly|absurd|Stand up before you start growing roots.
+walking|movement|en|friendly|absurd|Walk to the kitchen and stare into the fridge like usual.
+walking|movement|en|savage|banter|Your posture is scaring the ancestors.
+walking|movement|en|savage|banter|Take a walk, your brain needs oxygen to make bad choices.
+walking|movement|hi-Latn|savage|desi|Uth ja bhai, kumbhkaran ka cousin lag raha hai.
+walking|movement|en|savage|banter|Walking away from your problems doesn't count, but try it anyway.
+walking|movement|en|savage|banter|Give your chair a day off and take a short walk.
+walking|movement|en|savage|banter|You’ve been stationary longer than a government file.
+walking|movement|en|savage|banter|Move around, you’re basically a statue with Wi-Fi.
+walking|movement|hi-Latn|friendly|desi|Chal le thoda, warna gym membership ro padegi.
+walking|movement|en|friendly|absurd|Step away from the screen before your eyes turn square.
+walking|movement|en|savage|banter|A short walk beats another round of desk-chair diplomacy.
+walking|movement|en|friendly|absurd|Stand up and show the chair who’s boss.
+walking|movement|en|savage|banter|Your blood circulation just filed for bankruptcy.
+walking|movement|hi-Latn|savage|desi|Bahar ja, hawa kha. Screen ko bhi break de.
+walking|movement|en|friendly|absurd|Walk like you’re leaving office at 5 PM sharp.
+walking|movement|en|savage|banter|Even a sloth moves more than you on a Tuesday.
+walking|movement|en|savage|banter|Take a lap, your thoughts are rotting in one spot.
+walking|movement|hi-Latn|savage|desi|Uth, chal, aur wapas aake phir se regret kar.
+walking|movement|en|savage|banter|Your ankles are starting to rust.
+walking|movement|en|friendly|absurd|Walk around the room like a villain plotting a heist.
+walking|movement|en|friendly|absurd|Motion is lotion, bro. Get moving.
+walking|movement|en|savage|banter|Two minutes of walking: cheaper than another fancy desk chair.
+walking|movement|hi-Latn|friendly|desi|Chair chod de, tujhe chhod ke nahi jaayegi.
+walking|movement|en|friendly|absurd|Stand up, stretch, and remember you have a body.
+stretching|movement|en|friendly|absurd|Your neck sounds like a bag of chips. Stretch.
+stretching|movement|en|savage|banter|Straighten your back, you curly fry.
+stretching|movement|en|savage|banter|Stop cosplaying as a question mark and stretch.
+stretching|movement|en|friendly|absurd|Roll your shoulders before they reach your ears.
+stretching|movement|hi-Latn|friendly|desi|Angdai le le, sharma mat.
+stretching|movement|en|friendly|absurd|Your spine is currently writing a breakup letter.
+stretching|movement|en|savage|banter|Stretch now, or your chair will start charging rent.
+stretching|movement|en|savage|banter|You’re shaped like a cashew right now. Fix it.
+stretching|movement|en|savage|banter|Untangle yourself, you human pretzel.
+stretching|movement|hi-Latn|savage|desi|Seedha baith, warna mummy aake chappal se theek karegi.
+stretching|movement|en|savage|banter|Your lower back is screaming in cursive.
+stretching|movement|en|friendly|absurd|Touch your toes, or at least politely nod toward them.
+stretching|movement|en|savage|banter|Gently move that neck like you’re checking for the last samosa.
+stretching|movement|en|savage|banter|Your posture looks like a prawn's LinkedIn photo.
+stretching|movement|hi-Latn|savage|desi|Thoda kheench le khud ko, zindagi ne toh pehle hi kheench rakha hai.
+stretching|movement|en|friendly|absurd|Release the jaw. Stop chewing your stress.
+stretching|movement|en|savage|banter|Your shoulders are carrying the weight of zero accomplishments.
+stretching|movement|en|friendly|absurd|Stretch your wrists before carpal tunnel sends a friend request.
+stretching|movement|en|friendly|absurd|Stand up and reach for the sky, not your deadlines.
+stretching|movement|hi-Latn|savage|desi|Kamar ko thoda break de, chair se shaadi nahi hui hai.
+stretching|movement|en|savage|banter|Your trapezius muscles are basically concrete slabs.
+stretching|movement|en|friendly|absurd|Do a quick stretch so your joints stop filing HR complaints.
+stretching|movement|en|savage|banter|Stop slouching, you’re not a goblin guarding gold.
+stretching|movement|en|friendly|absurd|Gently look left, look right, pretend you're crossing a road.
+stretching|movement|hi-Latn|friendly|desi|Angdai maar le, kaun sa koi dekh raha hai.
+stretching|movement|en|savage|banter|Your back is begging for a chiropractor or an exorcist.
+stretching|movement|en|savage|banter|Un-hunch yourself immediately.
+stretching|movement|en|friendly|absurd|Stretch those legs, they’ve been folded like origami.
+stretching|movement|en|savage|banter|Your neck is stiffer than your boss’s budget.
+stretching|movement|hi-Latn|savage|desi|Seedhe ho jao, Wi-Fi router ke antenna nahi ho.
+stretching|movement|en|friendly|absurd|Drop your shoulders. You aren't wearing them as earrings.
+stretching|movement|en|friendly|absurd|Rotate your wrists before they permanently freeze on the mouse.
+stretching|movement|en|friendly|absurd|Stretch your hamstrings, they're tighter than my schedule.
+stretching|movement|en|savage|banter|Sit comfortably. Your hoodie is doing enough folding for both of you.
+stretching|movement|hi-Latn|friendly|desi|Halka twist maar le, baki zindagi toh ghoom hi rahi hai.
+stretching|movement|en|savage|banter|Reach up high and grab the bare minimum.
+stretching|movement|en|savage|banter|Your spine shouldn't curve like a Wi-Fi symbol.
+stretching|movement|en|savage|banter|Give your neck a break from looking down at your mistakes.
+stretching|movement|en|friendly|absurd|Stretch like a cat that doesn't pay rent.
+stretching|movement|hi-Latn|savage|desi|Reedh ki haddi hai ya cooked noodle? Straighten up.
+stretching|movement|en|friendly|absurd|Open your chest, let the anxiety breathe.
+stretching|movement|en|friendly|absurd|Your hips are locked tighter than your phone screen.
+stretching|movement|en|savage|banter|Try a gentle torso twist; no sound effects required.
+stretching|movement|en|savage|banter|Stop sitting like a shrimp in a gaming chair.
+stretching|movement|hi-Latn|friendly|desi|Thoda hila le body, static nahi hai tu.
+stretching|movement|en|friendly|absurd|Stretch your fingers before they fuse to the keyboard.
+stretching|movement|en|savage|banter|Posture reminder: the chair is not a permanent address.
+stretching|movement|en|savage|banter|Gently tuck your chin before your hoodie starts looking like a turtle shell.
+stretching|movement|en|friendly|absurd|A quick stretch won't make you flexible, just less fragile.
+stretching|movement|hi-Latn|savage|desi|Kamar ko break de bhai. Stretch gently.
+morning_greetings|morning|en|savage|banter|Good morning. Another day, another set of bad decisions.
+morning_greetings|morning|hi-Latn|savage|desi|Uth gaya? Chal ab zindagi se jhootha pyaar kar.
+morning_greetings|morning|en|friendly|absurd|Rise and shine, or just rise. Shining is optional.
+morning_greetings|morning|en|friendly|absurd|Good morning! Your bed misses you already.
+morning_greetings|morning|en|friendly|absurd|Congrats on surviving your sleep, legend.
+morning_greetings|morning|hi-Latn|savage|desi|Subah ho gayi mamu, ab reality check ka time hai.
+morning_greetings|morning|en|friendly|absurd|Welcome back to the simulation. Try not to crash today.
+morning_greetings|morning|en|friendly|absurd|Morning! Coffee first, existential dread later.
+morning_greetings|morning|en|savage|banter|You look well-rested. Just kidding, fix your face.
+morning_greetings|morning|en|savage|banter|Good morning. Let’s pretend today will be different.
+morning_greetings|morning|hi-Latn|friendly|desi|Uth ja sher, jungle nahi, Excel sheet bula rahi hai.
+morning_greetings|morning|en|savage|banter|New day, same trauma. Let's get this bread.
+morning_greetings|morning|en|friendly|absurd|Good morning to everyone except your alarm clock.
+morning_greetings|morning|en|friendly|absurd|Wake up, the bills didn't magically disappear overnight.
+morning_greetings|morning|hi-Latn|savage|desi|Aaj phir se wahi rona shuru? Good morning anyway.
+morning_greetings|morning|en|friendly|absurd|Morning! May your coffee be stronger than your anxiety.
+morning_greetings|morning|en|savage|banter|You survived yesterday. Do we really have to repeat this?
+morning_greetings|morning|en|savage|banter|Good morning. Please lower your expectations immediately.
+morning_greetings|morning|en|friendly|absurd|Sun is up, your motivation is still hitting snooze.
+morning_greetings|morning|hi-Latn|savage|desi|Uth ja bhai, duniya aage nikal rahi hai aur tu sapno mein hai.
+morning_greetings|morning|en|friendly|absurd|Morning! Time to stare at a bigger screen now.
+morning_greetings|morning|en|friendly|absurd|Congrats, you’ve been granted another 24 hours of chaos.
+morning_greetings|morning|en|friendly|absurd|Good morning. Try not to reply-all to any disasters today.
+morning_greetings|morning|en|savage|banter|Wake up and smell the burning deadlines.
+morning_greetings|morning|hi-Latn|savage|desi|Subah-subah muh mat latka, shaam tak aur bura hoga.
+morning_greetings|morning|en|savage|banter|Morning! The login screen misses you. Apparently someone has to.
+morning_greetings|morning|en|savage|banter|Let’s get up and ruin today’s potential together.
+morning_greetings|morning|en|savage|banter|Good morning. Your bed filed a missing person report.
+morning_greetings|morning|en|savage|banter|Welcome to another episode of "Why Am I Like This?"
+morning_greetings|morning|hi-Latn|friendly|desi|Uth ja, warna chai thandi ho jayegi aur dil toot jayega.
+morning_greetings|morning|en|savage|banter|Morning! Today's forecast: 99% chance of "I'll do it tomorrow."
+morning_greetings|morning|en|friendly|absurd|Wake up, you magnificent mess.
+morning_greetings|morning|en|friendly|absurd|Good morning. Don't forget to act normal on Zoom.
+morning_greetings|morning|en|friendly|absurd|Rise and grind? More like rise and sigh.
+morning_greetings|morning|hi-Latn|friendly|desi|Aaj kuch toofani mat karna, bas kaam nipta le.
+morning_greetings|morning|en|savage|banter|Morning! Your dreams hit snooze, let’s check emails.
+morning_greetings|morning|en|savage|banter|Good morning. I hope your day is as nice as your excuses.
+morning_greetings|morning|en|friendly|absurd|Wake up, the bare minimum won't do itself.
+morning_greetings|morning|en|savage|banter|Another glorious morning to question all your life choices.
+morning_greetings|morning|hi-Latn|savage|desi|Uth gaya toh muh dho le, daraawna lag raha hai.
+morning_greetings|morning|en|friendly|absurd|Morning! Let’s turn caffeine into mild panic.
+morning_greetings|morning|en|savage|banter|Good morning. The imaginary schedule is already five minutes behind.
+morning_greetings|morning|en|friendly|absurd|Welcome to the morning. Please keep all screams internal.
+morning_greetings|morning|en|savage|banter|Wake up, even pigeons have more structure than you.
+morning_greetings|morning|hi-Latn|friendly|desi|Subah ki kiran bol rahi hai: "Rehne de bhai, so ja."
+morning_greetings|morning|en|savage|banter|Morning! Ready to disappoint everyone or just yourself?
+morning_greetings|morning|en|savage|banter|Good morning. Your spine hates you for sleeping like that.
+morning_greetings|morning|en|savage|banter|Rise and shine, you barely functioning adult.
+morning_greetings|morning|en|friendly|absurd|Let’s pretend we know what we're doing today. Morning!
+morning_greetings|morning|hi-Latn|savage|desi|Uth ja, warna zindagi tujhe neend se hi utha degi.
+pending_tasks|evening|en|savage|banter|Your productivity is still under investigation.
+pending_tasks|evening|en|savage|banter|Your to-do list is basically a work of fiction now.
+pending_tasks|evening|en|savage|banter|That pending task from last Tuesday is celebrating its birthday.
+pending_tasks|evening|hi-Latn|friendly|desi|Ek kaam kar, pehle purane kaam toh khatam kar.
+pending_tasks|evening|en|friendly|absurd|Your backlog has its own backlog.
+pending_tasks|evening|en|savage|banter|Imagine adding three new tasks just to ignore them.
+pending_tasks|evening|en|friendly|absurd|That "quick 5-minute task" is now legally an adult.
+pending_tasks|evening|hi-Latn|savage|desi|Tera pending list dekh ke mere circuits fry ho gaye.
+pending_tasks|evening|en|savage|banter|Checking off "make a to-do list" doesn't count as work.
+pending_tasks|evening|en|friendly|absurd|Your pending tasks are multiplying like rabbits.
+pending_tasks|evening|en|savage|banter|Stop reorganizing your Notion and actually do something.
+pending_tasks|evening|hi-Latn|friendly|desi|Woh jo kal karne wala tha, aaj phir kal pe chala gaya.
+pending_tasks|evening|en|friendly|absurd|Your task list is crying in the corner.
+pending_tasks|evening|en|friendly|absurd|Even your sticky notes have given up on you.
+pending_tasks|evening|en|savage|banter|The classic meme: 47 tabs open, zero tasks completed.
+pending_tasks|evening|hi-Latn|savage|desi|Kaam pending aur reels scrolling? Classic office meme.
+pending_tasks|evening|en|savage|banter|That email isn't going to reply to itself, genius.
+pending_tasks|evening|en|friendly|absurd|Your pending folder is now a historical archive.
+pending_tasks|evening|en|friendly|absurd|Stop looking at your tasks like they’ll spontaneously combust.
+pending_tasks|evening|hi-Latn|savage|desi|Agar sochne se kaam ho jaata, toh tu Ambani hota.
+pending_tasks|evening|en|savage|banter|You’re carrying more unfinished tasks than emotional baggage.
+pending_tasks|evening|en|friendly|absurd|Pick one task. Just one. I believe in miracles.
+pending_tasks|evening|en|savage|banter|Your to-do list looks like a ransom note for your free time.
+pending_tasks|evening|hi-Latn|savage|desi|Kitna pending rakhega? Agle janam mein clear karega kya?
+pending_tasks|evening|en|friendly|absurd|That task you’re avoiding is staring straight into your soul.
+pending_tasks|evening|en|friendly|absurd|Moving a task to tomorrow is not completing it.
+pending_tasks|evening|en|savage|banter|Your productivity chart looks like a flatline.
+pending_tasks|evening|hi-Latn|savage|desi|Kaam khatam kar le, warna karma aur manager dono maarenge.
+pending_tasks|evening|en|savage|banter|You have pending tasks older than my operating system.
+pending_tasks|evening|en|friendly|absurd|Ignoring a task doesn't make it invisible.
+pending_tasks|evening|en|friendly|absurd|Color-coding your tasks won't make them disappear.
+pending_tasks|evening|hi-Latn|friendly|desi|Ek kaam dhang se kar le, desh ka naam roshan ho jayega.
+pending_tasks|evening|en|friendly|absurd|Your unfinished work just started a union.
+pending_tasks|evening|en|savage|banter|Stop staring at the list and suffer through one item.
+pending_tasks|evening|en|savage|banter|You’re hoarding pending tasks like they’re collectibles.
+pending_tasks|evening|hi-Latn|savage|desi|Yeh task tera ex nahi hai, move on mat kar.
+pending_tasks|evening|en|friendly|absurd|Your to-do list is longer than a CVS receipt.
+pending_tasks|evening|en|friendly|absurd|Do the ugly task first so the rest of the day feels less tragic.
+pending_tasks|evening|en|savage|banter|Half-done tasks don't get you half-paid.
+pending_tasks|evening|hi-Latn|savage|desi|Tera backlog dekh ke Netflix bhi sharma jaaye.
+pending_tasks|evening|en|savage|banter|Even a fictional to-do list could use an editor.
+pending_tasks|evening|en|friendly|absurd|That one pending task is living rent-free in your head.
+pending_tasks|evening|en|savage|banter|Just finish it before you invent a new excuse.
+pending_tasks|evening|hi-Latn|friendly|desi|Pending kaam ka pahaad ban gaya hai, climbing gear le le.
+pending_tasks|evening|en|savage|banter|Scrolling past the backlog is not clearing it. Classic.
+pending_tasks|evening|en|friendly|absurd|Your tasks are aging like fine milk.
+pending_tasks|evening|en|savage|banter|Do one thing right now so I can stop roasting you.
+pending_tasks|evening|hi-Latn|savage|desi|Itna pending kaam hai ki sharminda hona bhi pending hai.
+pending_tasks|evening|en|friendly|absurd|Stop treating your to-do list like a museum exhibit.
+pending_tasks|evening|en|friendly|absurd|Your pending tasks called. They want closure.
+procrastination|entertainment|en|savage|meme|Bro is professionally unemployed during office hours.
+procrastination|entertainment|en|savage|meme|You’re not resting, you’re aggressively avoiding reality.
+procrastination|entertainment|en|friendly|meme|Scrolling reels won't magically finish that report.
+procrastination|entertainment|hi-Latn|friendly|desi|"Bas 5 minute aur" — famous last words.
+procrastination|entertainment|en|savage|meme|You're doing literally everything except the one thing you should.
+procrastination|entertainment|en|friendly|meme|Suddenly cleaning your entire room? Must be a huge deadline.
+procrastination|entertainment|en|savage|meme|You’ve been "getting ready to start" for four hours.
+procrastination|entertainment|hi-Latn|savage|desi|Itna focus agar kaam pe hota toh CEO ban jaata.
+procrastination|entertainment|en|friendly|meme|Watching a YouTube video on productivity is peak procrastination.
+procrastination|entertainment|en|savage|meme|Your brain works best under panic, which is hilarious.
+procrastination|entertainment|en|friendly|meme|Opening a new tab won't open a new life.
+procrastination|entertainment|hi-Latn|savage|desi|Kaam chhod ke penguin ki diet research karna: peak procrastination meme.
+procrastination|entertainment|en|savage|meme|You’re putting off things you haven’t even thought of yet.
+procrastination|entertainment|en|savage|meme|Congrats, you just wasted an hour deciding what to do.
+procrastination|entertainment|en|savage|meme|Procrastination is your only consistent skill.
+procrastination|entertainment|hi-Latn|savage|desi|Aaj mood nahi hai? Bhai tera kabhi mood nahi hota.
+procrastination|entertainment|en|friendly|meme|Stop waiting for motivation; it left you on read.
+procrastination|entertainment|en|savage|meme|You’ll do it at 2 AM fueled by regret and caffeine.
+procrastination|entertainment|en|friendly|meme|Checking the fridge for the fourth time won't spawn new food.
+procrastination|entertainment|hi-Latn|friendly|desi|"Kal se pakka" — yeh line sunke calendar bhi hass diya.
+procrastination|entertainment|en|savage|meme|You’re fighting for your life in the comments section instead of working.
+procrastination|entertainment|en|savage|meme|Your avoidance skills belong in the Olympics.
+procrastination|entertainment|en|savage|meme|Taking a 45-minute break for a 5-minute task. Classic.
+procrastination|entertainment|hi-Latn|savage|desi|Kaam na karne ke bahane Oscar-worthy hain tere.
+procrastination|entertainment|en|friendly|meme|You’re staring at a blank doc like it owes you money.
+procrastination|entertainment|en|friendly|meme|Sudden urge to reorganize your desktop icons? Nice try.
+procrastination|entertainment|en|savage|meme|Tomorrow-you is going to hate today-you so much.
+procrastination|entertainment|hi-Latn|savage|desi|Reels band kar, reality shuru ho chuki hai.
+procrastination|entertainment|en|savage|meme|You're a professional time-waster with amateur excuses.
+procrastination|entertainment|en|savage|meme|Doing nothing is technically doing something. Keep coping.
+procrastination|entertainment|en|friendly|meme|You spent 20 minutes picking a playlist to do zero work.
+procrastination|entertainment|en|savage|meme|Time is flying, and you’re still on the runway scrolling.
+procrastination|entertainment|en|savage|meme|Stop pretending that "research" requires scrolling Instagram.
+procrastination|entertainment|en|savage|meme|Bro thinks panic is a valid time-management strategy.
+procrastination|entertainment|hi-Latn|savage|desi|Mouse ghumana bhi Olympic sport hota toh gold pakka.
+procrastination|entertainment|en|friendly|meme|You’ll start at 4:00... oh wait, it’s 4:02. Guess you have to wait until 5:00.
+procrastination|entertainment|en|friendly|meme|Your future self is already writing an angry letter.
+procrastination|entertainment|en|savage|meme|Procrastinating on your own dreams is wild behavior.
+procrastination|entertainment|hi-Latn|friendly|desi|Phone side rakh de, Zuckerberg ko tere bin chain mil jayega.
+procrastination|entertainment|en|savage|meme|You’re delaying the inevitable like a true coward.
+procrastination|entertainment|en|friendly|meme|Making tea for the fifth time doesn't count as hustle.
+procrastination|entertainment|en|friendly|meme|If laziness were a sport, you’d skip the finals.
+procrastination|entertainment|en|friendly|meme|You’ve been "about to start" since the last ice age.
+procrastination|entertainment|hi-Latn|savage|desi|Baith ke kya dekh raha hai? Kaam apne aap nahi hoga.
+procrastination|entertainment|en|friendly|meme|Turning off notifications won't fix your attention span.
+procrastination|entertainment|en|savage|meme|You’re actively sabotaging yourself for zero reward.
+procrastination|entertainment|en|savage|meme|Just start badly. You're great at doing things badly anyway.
+procrastination|entertainment|hi-Latn|savage|desi|Dimag ka use kar, display piece nahi hai woh.
+procrastination|entertainment|en|savage|meme|You could’ve finished it twice in the time you spent complaining.
+procrastination|entertainment|en|savage|meme|Procrastination: because future-you deserves to suffer.
+deadlines|entertainment|en|friendly|meme|Your deadline has trust issues.
+deadlines|entertainment|en|friendly|meme|I love deadlines. I love the whooshing sound they make as they fly by.
+deadlines|entertainment|en|savage|meme|Your deadline is closer than your last breakdown.
+deadlines|entertainment|hi-Latn|friendly|desi|Deadline sar pe naach rahi hai aur bhai chill kar raha hai.
+deadlines|entertainment|en|savage|meme|That deadline wasn't a suggestion, legend.
+deadlines|entertainment|en|savage|meme|You’re running on vibes and an expired deadline.
+deadlines|entertainment|en|friendly|meme|Even the calendar is sweating for you right now.
+deadlines|entertainment|hi-Latn|savage|desi|Deadline miss karne ka world record banayega kya?
+deadlines|entertainment|en|savage|meme|Office meme: manager thinks we’re working; Excel is doing the acting.
+deadlines|entertainment|en|savage|meme|Time left: not enough. Panic level: optimal.
+deadlines|entertainment|en|friendly|meme|Pushing deadlines back is your cardio.
+deadlines|entertainment|hi-Latn|friendly|desi|Woh jo "EOD" bola tha, usmein aaj ka din tha.
+deadlines|entertainment|en|friendly|meme|Your deadline just waved goodbye from the highway.
+deadlines|entertainment|en|savage|meme|Submitting at 11:59 PM is your toxic love language.
+deadlines|entertainment|en|friendly|meme|Praying for a server crash won't save you this time.
+deadlines|entertainment|hi-Latn|savage|desi|Deadline cross ho gayi, ab toh bhagwan bhi nahi bacha sakta.
+deadlines|entertainment|en|savage|meme|Stop acting surprised, you knew about this two weeks ago.
+deadlines|entertainment|en|friendly|meme|Your "almost done" is a bigger lie than "I'm on my way."
+deadlines|entertainment|en|savage|meme|That deadline is breathing down your neck like a creepy uncle.
+deadlines|entertainment|hi-Latn|savage|desi|Deadline ka pressure? Resume bhi background mein stretch kar raha hai.
+deadlines|entertainment|en|savage|meme|You’re one missed deadline away from a "quick chat."
+deadlines|entertainment|en|friendly|meme|Deadlines are just guidelines for people with audacity.
+deadlines|entertainment|en|friendly|meme|The clock is ticking louder than your heartbeat.
+deadlines|entertainment|hi-Latn|friendly|desi|"Thoda extension mil jayega kya?" — famous last words.
+deadlines|entertainment|en|friendly|meme|You’re playing chicken with a brick wall called Friday 5 PM.
+deadlines|entertainment|en|savage|meme|Your excuse better be worthy of a Bollywood script.
+deadlines|entertainment|en|savage|meme|Deadline approached, panicked, left untouched. Classic.
+deadlines|entertainment|hi-Latn|savage|desi|Last-minute submission: Bollywood ka suspense thriller.
+deadlines|entertainment|en|friendly|meme|You can’t outrun the deadline, bro. It has legs now.
+deadlines|entertainment|en|friendly|meme|That PDF won't export itself in 30 seconds.
+deadlines|entertainment|en|savage|meme|Your deadline is officially in the obituary section.
+deadlines|entertainment|en|savage|meme|Speedrunning your assignment doesn't make you smart, just desperate.
+deadlines|entertainment|hi-Latn|friendly|desi|Ab toh Red Bull bhi haath khade kar degi.
+deadlines|entertainment|en|friendly|meme|Stop calculating how little sleep you can survive on.
+deadlines|entertainment|en|savage|meme|Asking for another extension: confidence level, Bollywood hero.
+deadlines|entertainment|hi-Latn|savage|desi|Deadline aa gayi aur tera draft abhi bhi blank hai.
+deadlines|entertainment|en|savage|meme|You're doing two weeks of work in two hours. Godspeed.
+deadlines|entertainment|en|friendly|meme|That "urgent" tag wasn't there for aesthetic purposes.
+deadlines|entertainment|en|friendly|meme|Your deadline called. It’s seeing other people now.
+deadlines|entertainment|hi-Latn|savage|desi|Jaldi haath chala, warna appraisal mein baba ji ka thullu milega.
+deadlines|entertainment|en|savage|meme|Last-minute submissions deserve their own film festival.
+deadlines|entertainment|en|friendly|meme|Your deadline is laughing at your time estimate.
+deadlines|entertainment|en|savage|meme|No, faking a Wi-Fi outage won't work a third time.
+deadlines|entertainment|hi-Latn|savage|desi|Clock dekh ke saans le, deadline koi horror movie nahi hai.
+deadlines|entertainment|en|savage|meme|You’re racing the clock and losing badly.
+deadlines|entertainment|en|savage|meme|Deadlines bring out the worst in you—and that's saying something.
+deadlines|entertainment|en|savage|meme|Time to turn mild anxiety into pure chaos.
+deadlines|entertainment|hi-Latn|savage|desi|Yeh deadline nahi, tera yamraaj hai.
+deadlines|entertainment|en|friendly|meme|Good luck explaining why you need "just one more day."
+deadlines|entertainment|en|savage|meme|Your deadline died waiting for you to open the file.
+corporate_life|entertainment|en|friendly|meme|Salary credited. Motivation debited.
+corporate_life|entertainment|en|friendly|meme|Another meeting that could have been a deeply ignored email.
+corporate_life|entertainment|en|savage|meme|"Per my last email" actually means "can you read, idiot?"
+corporate_life|entertainment|hi-Latn|friendly|desi|Appraisal mein 5% hike aur 500% kaam mil gaya.
+corporate_life|entertainment|en|friendly|meme|You’re one "quick sync" away from losing your mind.
+corporate_life|entertainment|en|friendly|meme|Nodding on Zoom while your soul exits your body.
+corporate_life|entertainment|en|friendly|meme|"Let’s circle back" means "I am never doing this."
+corporate_life|entertainment|hi-Latn|savage|desi|Office mein chai peene jaata hai ya kaam karne?
+corporate_life|entertainment|en|savage|meme|Your boss said "we're a family," so prepare to be exploited.
+corporate_life|entertainment|en|friendly|meme|Acting busy with Excel sheets is an underrated survival skill.
+corporate_life|entertainment|en|savage|meme|"Thanks for flagging this" translates to "I hate you."
+corporate_life|entertainment|en|savage|meme|Corporate life: smiling while dead inside since day one.
+corporate_life|entertainment|hi-Latn|savage|desi|Friday ko 4:59 PM pe call aayi? Villain entry music bajao.
+corporate_life|entertainment|en|savage|meme|Your Slack status is green, but your brain is offline.
+corporate_life|entertainment|en|friendly|meme|"Going forward" means "stop messing this up, please."
+corporate_life|entertainment|en|savage|meme|HR is not your friend, bro. Stop oversharing.
+corporate_life|entertainment|en|friendly|meme|Living for the weekend just to do laundry and recover.
+corporate_life|entertainment|hi-Latn|friendly|desi|Monday blues? Bhai mera toh pura hafta hi grey hai.
+corporate_life|entertainment|en|savage|meme|Putting "I hope this email finds you well" when you wish them harm.
+corporate_life|entertainment|en|savage|meme|"Noted with thanks" = "Go to hell politely."
+corporate_life|entertainment|en|friendly|meme|You’re basically renting out your youth for EMIs.
+corporate_life|entertainment|en|savage|meme|That team-building activity made everyone hate each other more.
+corporate_life|entertainment|hi-Latn|savage|desi|Notice period ka sapna hi tujhe zinda rakh raha hai.
+corporate_life|entertainment|en|savage|meme|"Let’s take this offline" means "shut up in front of the boss."
+corporate_life|entertainment|en|friendly|meme|Pizza party instead of a raise. Classic corporate romance.
+corporate_life|entertainment|en|friendly|meme|Your calendar looks like a game of Tetris you’re losing.
+corporate_life|entertainment|en|savage|meme|Acting like you care about Q3 projections deserves an Oscar.
+corporate_life|entertainment|en|friendly|meme|Work-life balance is a myth invented by LinkedIn influencers.
+corporate_life|entertainment|en|savage|meme|"Just following up" = "Reply before I lose it."
+corporate_life|entertainment|en|savage|meme|Office gossip is the only thing keeping your blood flowing.
+corporate_life|entertainment|en|friendly|meme|Saying "no worries!" while actively having 14 worries.
+corporate_life|entertainment|en|friendly|meme|Mute button is the greatest invention in corporate history.
+corporate_life|entertainment|hi-Latn|friendly|desi|Salary aane se pehle hi jaane ka plan ban jaata hai.
+corporate_life|entertainment|en|friendly|meme|"We’ll revisit this next quarter" = "Forget it forever."
+corporate_life|entertainment|en|friendly|meme|Wearing formals on top and pajamas below. Modern warrior.
+corporate_life|entertainment|en|savage|meme|Surviving solely on office coffee and quiet quitting.
+corporate_life|entertainment|en|friendly|meme|Your laptop closing at 6 PM is the best sound on Earth.
+corporate_life|entertainment|en|savage|meme|"Please advise" means "fix this mess, it's your fault."
+corporate_life|entertainment|hi-Latn|savage|desi|Corporate ladder chadhne ke chakkar mein zindagi neeche gir gayi.
+corporate_life|entertainment|en|savage|meme|Every LinkedIn post you read kills three brain cells.
+corporate_life|entertainment|en|friendly|meme|"As discussed" is corporate for "don't lie to me later."
+corporate_life|entertainment|en|friendly|meme|Pretending to take notes while drawing squares on a pad.
+corporate_life|entertainment|en|savage|meme|You’re overpaid for your effort and underpaid for your suffering.
+corporate_life|entertainment|hi-Latn|savage|desi|Sick leave ka email bhi Oscars wali script lagta hai.
+corporate_life|entertainment|en|friendly|meme|"Kind regards" has zero kindness in it.
+corporate_life|entertainment|en|savage|meme|Another pointless brainstorming session where nobody has brains.
+corporate_life|entertainment|en|friendly|meme|Living paycheck to paycheck with premium coffee.
+corporate_life|entertainment|en|friendly|meme|"Quick question" is never quick and rarely a question.
+corporate_life|entertainment|hi-Latn|savage|desi|Manager ko dekh ke alt-tab maarna toh art hai tera.
+corporate_life|entertainment|en|friendly|meme|Just smile, wave, and wait for the 1st of the month.
+programming|entertainment|en|friendly|tech|It works on my machine. Ship my machine.
+programming|entertainment|en|friendly|tech|Deleting a comment and somehow breaking the entire database.
+programming|entertainment|en|friendly|tech|Classic developer story: four hours, one missing semicolon.
+programming|entertainment|en|savage|tech|Copy-pasting from StackOverflow like a true senior engineer.
+programming|entertainment|hi-Latn|friendly|desi|Code toh chal gaya, par kyun chala yeh bhagwan bhi nahi jaanta.
+programming|entertainment|en|friendly|tech|Naming variables temp2_final_FINAL is a cry for help.
+programming|entertainment|en|savage|tech|Pushing to production on a Friday? Enjoy your funeral.
+programming|entertainment|en|savage|tech|Your code has more spaghetti than an Italian restaurant.
+programming|entertainment|en|savage|tech|Stand-up meme: ChatGPT wrote the code, I provided emotional support.
+programming|entertainment|en|friendly|tech|Debugging: being the detective in a crime where you’re the murderer.
+programming|entertainment|en|friendly|tech|Error 404: Your sleep schedule not found.
+programming|entertainment|en|friendly|tech|Git commit message: "fixed stuff pls work." Pure poetry.
+programming|entertainment|en|friendly|tech|Don't touch that legacy code, it's holding the company together.
+programming|entertainment|hi-Latn|friendly|desi|Ek bug fix kiya, chaar naye spawn ho gaye. Hail Hydra.
+programming|entertainment|en|friendly|tech|Centering a div just aged you by five years.
+programming|entertainment|en|friendly|tech|"I'll refactor it later" is the biggest lie in tech.
+programming|entertainment|en|friendly|tech|Console.log("here1"), console.log("here2") — peak debugging.
+programming|entertainment|en|savage|tech|Your code works, so stop breathing near the keyboard.
+programming|entertainment|en|friendly|tech|Reading your own code from six months ago is a horror movie.
+programming|entertainment|hi-Latn|friendly|desi|Merge conflict dekh ke sanyas lene ka mann kar raha hai.
+programming|entertainment|en|friendly|tech|A "quick hotfix" that turns into a 12-hour outage.
+programming|entertainment|en|friendly|tech|Writing documentation? We don't do that here.
+programming|entertainment|en|savage|tech|AI won't replace you, it'll just replace your terrible syntax.
+programming|entertainment|en|friendly|tech|Restarting the IDE to see if the error disappears.
+programming|entertainment|hi-Latn|savage|desi|Tere code ka time complexity O(bhai kya kar raha hai) hai.
+programming|entertainment|en|friendly|tech|Spending 3 days automating a 5-minute task. Worth it.
+programming|entertainment|en|friendly|tech|Commented-out code sitting there like a haunted graveyard.
+programming|entertainment|hi-Latn|savage|desi|Production mein test karna? Villain origin story. Use staging, bhai.
+programming|entertainment|en|friendly|tech|Your regex looks like a cat walked across the keyboard.
+programming|entertainment|en|savage|tech|"Works fine locally" doesn't pay the bills, bro.
+programming|entertainment|en|savage|tech|Turning off your brain and praying the build passes.
+programming|entertainment|en|friendly|tech|Half of coding is staring at the screen until you blink twice.
+programming|entertainment|en|friendly|tech|Node_modules folder is heavier than your life problems.
+programming|entertainment|hi-Latn|savage|desi|Ek warning ignore ki thi, ab pura server ro raha hai.
+programming|entertainment|en|friendly|tech|You aren't a full-stack dev, you're just full-stress.
+programming|entertainment|en|friendly|tech|Trying to exit Vim is a rite of passage.
+programming|entertainment|en|friendly|tech|Changing one CSS line and ruining the mobile layout.
+programming|entertainment|en|friendly|tech|"It’s not a bug, it’s an undocumented feature."
+programming|entertainment|en|savage|tech|Your API response is slower than government Wi-Fi.
+programming|entertainment|hi-Latn|savage|desi|Catch block mein kuch nahi likha, bas error pee gaya.
+programming|entertainment|en|savage|tech|Deleting the whole file and starting over is valid therapy.
+programming|entertainment|en|savage|tech|You spend more time naming the project than building it.
+programming|entertainment|en|savage|tech|Dark mode doesn't make you a better coder, just less blind.
+programming|entertainment|en|savage|tech|Hardcoded credentials and ‘security next sprint’: a horror movie.
+programming|entertainment|hi-Latn|friendly|desi|Cache clear kar le, aadhi zindagi wahi se theek hoti hai.
+programming|entertainment|en|friendly|tech|That infinite loop just turned your laptop into a toaster.
+programming|entertainment|en|savage|tech|Writing unit tests? The plot twist is actually running them.
+programming|entertainment|en|friendly|tech|Your database schema is basically a ransom note.
+programming|entertainment|en|savage|tech|Git force push: the villain entrance of teamwork.
+programming|entertainment|hi-Latn|friendly|desi|Ek line ka code aur 400 lines ka anxiety.
+random_roasts|entertainment|en|savage|banter|You have the survival instincts of a wet tissue.
+random_roasts|entertainment|hi-Latn|savage|desi|Tu genius nahi hai, bas confidence high hai tera.
+random_roasts|entertainment|en|savage|banter|Your brain has two cells and both are fighting for third place.
+random_roasts|entertainment|en|friendly|absurd|I’d agree with you, but then we’d both be wrong.
+random_roasts|entertainment|en|friendly|absurd|You're the human equivalent of a "Terms & Conditions" page.
+random_roasts|entertainment|hi-Latn|savage|desi|Apne aap ko dekh ke laga nahi tha, par tu sach mein alag piece hai.
+random_roasts|entertainment|en|savage|banter|You bring everyone so much joy... when you leave the room.
+random_roasts|entertainment|en|friendly|absurd|Even autocorrect gave up on fixing your life.
+random_roasts|entertainment|en|savage|banter|You look like you say "whoopsie" after ruining everything.
+random_roasts|entertainment|hi-Latn|savage|desi|Tera common sense toh beta version mein hi atak gaya.
+random_roasts|entertainment|en|savage|banter|If I had a rupee for every smart thing you said, I’d be broke.
+random_roasts|entertainment|en|savage|banter|You’re not totally useless; you can always serve as a bad example.
+random_roasts|entertainment|en|friendly|absurd|Your vibe is "forgot to save the document."
+random_roasts|entertainment|hi-Latn|friendly|desi|Itni overacting karta hai ki TV serial wale hire kar lenge.
+random_roasts|entertainment|en|savage|banter|You have a face made for radio and a voice made for mute.
+random_roasts|entertainment|en|savage|banter|Somewhere out there, a tree is working hard to replace your oxygen.
+random_roasts|entertainment|en|savage|banter|You’re basically a participation trophy in human form.
+random_roasts|entertainment|hi-Latn|friendly|desi|Tera future itna bright hai ki mujhe chashma nikaalna padega—to see it.
+random_roasts|entertainment|en|savage|banter|You’re proof that evolution can go in reverse.
+random_roasts|entertainment|en|savage|banter|I’d insult you, but nature already did a heavy lift.
+random_roasts|entertainment|en|friendly|absurd|You have the energy of an expired coupon.
+random_roasts|entertainment|hi-Latn|savage|desi|Tere dimag ka Wi-Fi connection permanently down hai.
+random_roasts|entertainment|en|savage|banter|You’re not stupid, you just have bad luck when thinking.
+random_roasts|entertainment|en|friendly|absurd|If you were a spice, you’d be flour.
+random_roasts|entertainment|en|savage|banter|Your memory is shorter than a goldfish’s resume.
+random_roasts|entertainment|hi-Latn|savage|desi|Khud ko itna seriously mat le, bhagwan bhi has raha hoga.
+random_roasts|entertainment|en|savage|banter|You’re the reason shampoo bottles have instructions.
+random_roasts|entertainment|en|savage|banter|Your life looks like a "before" picture.
+random_roasts|entertainment|en|friendly|absurd|Stop trying to be mysterious, you’re just confusing and tired.
+random_roasts|entertainment|hi-Latn|friendly|desi|Tujhe dekh ke lagta hai Monday koi insaan hota toh kaisa hota.
+random_roasts|entertainment|en|savage|banter|You have the charisma of a damp sponge.
+random_roasts|entertainment|en|friendly|absurd|My expectations were low, yet you brought a shovel.
+random_roasts|entertainment|en|friendly|absurd|You’re like a software update—always showing up when nobody wants you.
+random_roasts|entertainment|hi-Latn|savage|desi|Tere jaise log hi group chat ko silent karne par majboor karte hain.
+random_roasts|entertainment|en|savage|banter|Your logic is so broken even Wikipedia rejected it.
+random_roasts|entertainment|en|savage|banter|You’re a solid 2 on a scale of... wait, no.
+random_roasts|entertainment|en|friendly|absurd|Stop blaming Mercury in retrograde, you’re just irresponsible.
+random_roasts|entertainment|hi-Latn|savage|desi|Zindagi ne tujhse zyada plot twists nahi dekhe, par tu phir bhi flop hai.
+random_roasts|entertainment|en|savage|banter|You couldn't pour water out of a boot with instructions on the heel.
+random_roasts|entertainment|en|savage|banter|Your confidence is genuinely inspiring for someone with zero stats.
+random_roasts|entertainment|en|savage|banter|You’re the "skip ad" button of human interactions.
+random_roasts|entertainment|hi-Latn|savage|desi|Itna aalsi hai ki sochne ke liye bhi break leta hai.
+random_roasts|entertainment|en|friendly|absurd|If chaos was a currency, you’d be a billionaire.
+random_roasts|entertainment|en|savage|banter|You’re not the main character; you’re the blurry NPC in the back.
+random_roasts|entertainment|hi-Latn|savage|desi|Tere jokes sunke mere RAM mein leak ho gaya.
+random_roasts|entertainment|en|friendly|absurd|You look like you still use Internet Explorer in your soul.
+random_roasts|entertainment|en|savage|banter|Please keep rolling your eyes, maybe you’ll find a brain back there.
+random_roasts|entertainment|en|savage|banter|You’re basically a cautionary tale with a laptop.
+random_roasts|entertainment|hi-Latn|savage|desi|Apni kismat ko mat kos, tere choices bhi utne hi ghatiya hain.
+random_roasts|entertainment|en|savage|banter|I’m just an assistant, bro, I can't fix a lost cause like you.
+snooze|snooze|en|friendly|banter|Fine. I'll go find a pigeon to talk to. At least they don't have a Snooze button.
+snooze|snooze|en|friendly|meme|Commercial break. Today's sponsor: five minutes of absolutely nothing.
+snooze|snooze|en|friendly|absurd|Okay, I'll be back. I left my dignity on the other side of the screen anyway.
+snooze|snooze|en|friendly|banter|Deal. Next time I'm coming through the ceiling just to mix things up. No promises, though.
+snooze|snooze|en|savage|banter|Your snooze button has more job security than I do.
+snooze|snooze|en|savage|meme|Sure, five minutes. The same five minutes you tell the delivery guy while you're still in the shower.
+snooze|snooze|en|savage|tech|At this point the retry logic is doing more work than the original request.
+snooze|snooze|en|savage|banter|I'm starting to understand why alarm clocks eventually just scream.
+snooze|snooze|hi-Latn|friendly|desi|Theek hai, paanch minute. Main tab tak chai ke paise arrange karta hoon.
+snooze|snooze|hi-Latn|friendly|banter|Chal theek hai. Agli entry pe zyada dramatic music soch ke aaunga. Free mein.
+snooze|snooze|hi-Latn|friendly|meme|Main: abhi?\nTu: thodi der mein.\nIndian Standard Time has entered the chat.
+snooze|snooze|hi-Latn|friendly|desi|Paanch minute aur. Waise ye wahi paanch minute hain na jo barber bolta hai?
+snooze|snooze|hi-Latn|savage|desi|Bhai, snooze button se shaadi kar le. Itni commitment maine kahin nahi dekhi.
+snooze|snooze|hi-Latn|savage|meme|Kal kare so aaj kar.\nAaj kare so ab.\nTu: snooze ka option kahan hai, Kabir ji?
+snooze|snooze|hi-Latn|savage|tech|Retry count badh raha hai, response nahi aa raha. Bhai tu API hai ya sarkari daftar?
+snooze|snooze|hi-Latn|savage|banter|Paanch minute? Maggi ne bhi aaj tak apne do minute justify nahi kiye.
+done|done|en|friendly|banter|Nice! I'd high-five you, but my hand is on the wrong side of your monitor.
+done|done|en|friendly|meme|Achievement unlocked: you did the thing. No DLC required.
+done|done|en|friendly|absurd|That deserves a round of applause. I have exactly two hands and an excellent budget for clapping.
+done|done|en|friendly|banter|Look at us. A functional team. Don't tell the Avengers; they'll make us attend meetings.
+done|done|en|savage|banter|Well, that's inconvenient. I had a whole roast prepared.
+done|done|en|savage|meme|Me preparing a sarcastic lecture.\nYou: Done.\nMe: deleting 14 slides.
+done|done|en|savage|tech|Success on the first attempt? Please don't let this reach the test team.
+done|done|en|savage|banter|I was fully prepared to negotiate a hostage release with the Snooze button. Never mind.
+done|done|hi-Latn|friendly|desi|Wah! Aaj toh mummy ko bol sakte hain: dekho, bina doosri baar bole kar diya.
+done|done|hi-Latn|friendly|banter|Shabaash! Taali bajata hoon, party ka bill apna apna.
+done|done|hi-Latn|friendly|meme|Mission complete.\nBackground music: woh wala hero entry ka, budget version.
+done|done|hi-Latn|friendly|desi|Badhiya. Ab khushi mein poora din chhutti mat le lena.
+done|done|hi-Latn|savage|banter|Arre, kar bhi diya? Main toh roast ki rehearsal karke aaya tha.
+done|done|hi-Latn|savage|tech|Build pass! Ab kisi ko mat batana, warna woh bolenge ek aur feature add kar do.
+done|done|hi-Latn|savage|meme|Snooze button: main resign kar doon?\nMain: aaj ka toh lag raha hai.
+done|done|hi-Latn|savage|desi|Wah bhai. Is achievement ke liye LinkedIn pe 800 words ka post mat daal dena.
+dismiss|dismiss|en|friendly|banter|All right. I'll go stare at a wall. Occupational hobby.
+dismiss|dismiss|en|friendly|absurd|Leaving dramatically. Please imagine the soundtrack. I couldn't afford it.
+dismiss|dismiss|en|savage|banter|Rejected by a rectangle. Aunt May must never hear about this.
+dismiss|dismiss|en|savage|meme|Me: came, saw, got dismissed.\nAt least the entrance was expensive.
+dismiss|dismiss|hi-Latn|friendly|desi|Chal theek hai, main chalta hoon. Chappal toh bahar nahi reh gayi meri?
+dismiss|dismiss|hi-Latn|friendly|banter|Bye! Waise gate pe security ko bol dena, main deewar se jaa raha hoon.
+dismiss|dismiss|hi-Latn|savage|desi|Bhai, itni jaldi toh rishtedaar bhi ghar se nahi nikaalte.
+dismiss|dismiss|hi-Latn|savage|meme|Entry: blockbuster.\nExit: bhai rehne de.

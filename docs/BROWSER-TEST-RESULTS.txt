@@ -1,0 +1,3 @@
+backend CPU 3D
+Browser localStorage available: False
+PASS: advanced preview, skinned rig, left swing, inverted descent, labels, language/humour, responses, two anchors, history and reset; no JS exceptions.
