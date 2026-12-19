@@ -1,6 +1,6 @@
 # Architecture
 
-**Baseline:** V1.0.9 consolidated. DexMate is a local-first, single-user
+**Baseline:** Quipmigo V2.0.0. Quipmigo is a local-first, single-user
 Windows desktop application written in Python/PySide6, with an embedded local
 HTML 3D renderer and SQLite storage.
 
@@ -70,7 +70,7 @@ released after inactivity; CPU/GPU behavior still depends on the target.
 | `tasks.sqlite3` schema 3 | Tasks, projects, daily plan items, deadline notices, water log, daily reviews, skips, last-shown and deferred-review records |
 | `settings.json` | Themes, triggers, interval controls, shortcut and language/humour |
 | `comedy-history.json` | Recently used dialogue IDs |
-| `dexmate.log` | Rotating technical diagnostics |
+| `quipmigo.log` | Rotating technical diagnostics |
 | renderer integrity manifest | Exact expected renderer size and SHA-256 |
 
 Initialization adds migrations and review tables without resetting existing
@@ -79,6 +79,16 @@ scheduled acknowledgments. Database access uses parameterized queries, foreign
 keys and local calendar date keys. Settings are validated and atomically
 replaced. Review snapshots and deferrals are durable; the host never replaces
 an OS logout with a prolonged modal block.
+
+## Installation and versioning
+
+The self-contained PyInstaller application is installed per user into
+%LOCALAPPDATA%\Programs\Quipmigo; user data remains in
+%LOCALAPPDATA%\Quipmigo. The Inno Setup definition uses a fixed AppId and
+reuses the installation directory. A named running-app mutex prevents setup
+or uninstall while the app is running. The first-launch legacy migration
+uses a SQLite backup, staged publication and the old instance lock. It never
+overwrites an existing Quipmigo data folder.
 
 ## Trust boundaries and limits
 

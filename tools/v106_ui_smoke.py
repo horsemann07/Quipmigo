@@ -32,7 +32,7 @@ def d(offset=0):
 with tempfile.TemporaryDirectory() as root:
     h=Host(app,Path(root),False)
     h.schedule_timer.stop()
-    p=h.tasks.add_project('DexMate');q=h.tasks.add_project('RideCast')
+    p=h.tasks.add_project('Quipmigo');q=h.tasks.add_project('RideCast')
     h.tasks.add('Validate STM32 UART connection',d(-1),'high',project_id=q)
     h.tasks.add('Verify Windows build',d(),'high',project_id=p)
     h.tasks.add('Test character animation',d(1),'medium',project_id=p)

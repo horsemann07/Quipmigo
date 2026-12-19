@@ -58,4 +58,4 @@ def tray_text(rows):
         if 'skipped' in s.lower():return 'Skipped'
         if event in ('water','movement'):return ('Due' if s.startswith('Due') else r['next'])+(' snoozed' if s=='Snoozed' else '')
         return 'Deferred' if 'deferred' in s.lower() else 'Pending' if 'pending' in s.lower() else 'Waiting'
-    return 'DexMate\nWater: '+short('water')+' | Walk/stretch: '+short('movement')+'\nMorning: '+short('morning')+' | Evening: '+short('evening')
+    return 'Quipmigo\nWater: '+short('water')+' | Walk/stretch: '+short('movement')+'\nMorning: '+short('morning')+' | Evening: '+short('evening')

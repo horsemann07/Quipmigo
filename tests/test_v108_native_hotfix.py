@@ -98,7 +98,7 @@ class TestNativeHotfix(unittest.TestCase):
         host = SimpleNamespace(quitting=False, hotkey=Mock())
         host.hotkey.handle_message.side_effect=RuntimeError('test callback')
         m=msg(1234,0x0312,QuickHotkey.ID)
-        with self.assertLogs('dexmate', level='ERROR') as logged:
+        with self.assertLogs('quipmigo', level='ERROR') as logged:
             for _ in range(2):
                 self.assertEqual(dispatch_native_event(host,b'windows_generic_MSG',ctypes.addressof(m)),(False,0))
         self.assertEqual(len(logged.output),1)

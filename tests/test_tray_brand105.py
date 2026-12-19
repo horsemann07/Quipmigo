@@ -32,5 +32,5 @@ class TrayBrand105(unittest.TestCase):
         p=ROOT/'assets/branding'
         self.assertTrue((p/'logo.png').read_bytes().startswith(b'\x89PNG'))
         self.assertTrue((p/'symbol.png').read_bytes().startswith(b'\x89PNG'))
-        ico=(p/'dexmate.ico').read_bytes();self.assertEqual(ico[:4],b'\x00\x00\x01\x00');self.assertGreaterEqual(int.from_bytes(ico[4:6],'little'),7)
-        s=(ROOT/'scripts/build.cmd').read_text(encoding='utf-8');self.assertIn('--icon "%CD%\\assets\\branding\\dexmate.ico"',s);self.assertIn('assets\\branding;assets/branding',s)
+        ico=(p/'quipmigo.ico').read_bytes();self.assertEqual(ico[:4],b'\x00\x00\x01\x00');self.assertGreaterEqual(int.from_bytes(ico[4:6],'little'),7)
+        s=(ROOT/'scripts/build.cmd').read_text(encoding='utf-8');self.assertIn('--icon "%CD%\\assets\\branding\\quipmigo.ico"',s);self.assertIn('assets\\branding;assets/branding',s)

@@ -1,7 +1,6 @@
 # User guide
 
-**Applies to V1.0.9 consolidated.** For setup and packaging, see
-[Development](DEVELOPMENT.md).
+**Applies to Quipmigo V2.0.0.** For installing or updating without Git or Python, see the [Installation guide](INSTALLATION.md). For developers see [Development](DEVELOPMENT.md).
 
 ## Dashboard and tray
 
@@ -9,7 +8,7 @@ The Overview displays pending/completed/overdue tasks, water logged today,
 four reminder statuses and the available actions. The application stays in
 the system tray when its dashboard is hidden. Double-click its tray icon to
 open the dashboard. Hover shows reminder status where supported; right-click
-offers shortcuts. Use Exit DexMate to stop the application, not merely hide it.
+offers shortcuts. Use Exit Quipmigo to stop the application, not merely hide it.
 
 ## Tasks and projects
 
@@ -76,7 +75,7 @@ does not itself create one.
 
 **Windows lock and logout:** Normal Win+L is not intercepted or delayed.
 Normal sign-out/shutdown may end the session before a popup can be displayed.
-If DexMate receives and saves the qualifying OS event, the review is queued for
+If Quipmigo receives and saves the qualifying OS event, the review is queued for
 the next available session. Use Review & lock to review before requesting a
 lock, and Review now before manually signing out or shutting down.
 
@@ -169,17 +168,17 @@ record hydration or alter reminder timers.
 
 ## Local data and backup
 
-Data lives under `%LOCALAPPDATA%\DexMate`, outside the source repository. The
+Data lives under `%LOCALAPPDATA%\Quipmigo`, outside the source repository. The
 SQLite database contains tasks, projects, plans, review/deferral and water
 history. Settings and comedy history are stored separately in local files.
-Copying source between laptops does not transfer these records.
+Copying source between laptops does not transfer these records. The first normal launch after renaming can import the previous DexMate tasks, settings and comedy history if the new data directory does not yet exist. Exit the old application and disable its sign-in startup first. The original folder remains intact; if both folders exist they are not merged. See [Installation](INSTALLATION.md).
 
 Create a database backup using a new filename:
 
 ```powershell
-.\scripts\run.cmd --backup "$env:USERPROFILE\Documents\DexMate-backup.sqlite3"
+.\scripts\run.cmd --backup "$env:USERPROFILE\Documents\Quipmigo-backup.sqlite3"
 ```
 
-Do not overwrite the live database. Keep backup files private; DexMate does
+Do not overwrite the live database. Keep backup files private; Quipmigo does
 not encrypt them. Before manually copying settings or database files, exit
-DexMate. See [Security](../SECURITY.md) and [Troubleshooting](TROUBLESHOOTING.md).
+Quipmigo. See [Security](../SECURITY.md) and [Troubleshooting](TROUBLESHOOTING.md).

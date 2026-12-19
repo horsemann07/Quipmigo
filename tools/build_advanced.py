@@ -105,7 +105,7 @@ for p in parts:
 inv=[]
 for b in B:
     m=np.eye(4);m[:3,3]=-b;inv.append(m.T.ravel())
-skins=[dict(name='DexMate connected body',inverseBindMatrices=acc(inv,'MAT4'),joints=list(range(len(J))),skeleton=0)]
+skins=[dict(name='Quipmigo connected body',inverseBindMatrices=acc(inv,'MAT4'),joints=list(range(len(J))),skeleton=0)]
 def quat(e):
     x,y,z=[a*math.pi/360 for a in e];s,c=math.sin,math.cos;return [s(x)*c(y)*c(z)+c(x)*s(y)*s(z),c(x)*s(y)*c(z)-s(x)*c(y)*s(z),c(x)*c(y)*s(z)+s(x)*s(y)*c(z),c(x)*c(y)*c(z)-s(x)*s(y)*s(z)]
 animations=[]
@@ -117,5 +117,5 @@ for name,frames in clips.items():
 for n0 in nodes:
     if n0.get('children')==[]:n0.pop('children')
 while len(buf)%4:buf.append(0)
-g=dict(asset=dict(version='2.0',generator='DexMate experimental connected skin'),scene=0,scenes=[dict(nodes=[0,skin_node])],nodes=nodes,meshes=meshes,skins=skins,materials=materials,animations=animations,accessors=access,bufferViews=views,buffers=[dict(byteLength=len(buf))]);b=json.dumps(g,separators=(',',':')).encode();b+=b' '*((-len(b))%4);(ROOT/'assets/spider_man_advanced.glb').write_bytes(struct.pack('<4sII',b'glTF',2,28+len(b)+len(buf))+struct.pack('<I4s',len(b),b'JSON')+b+struct.pack('<I4s',len(buf),b'BIN\0')+buf)
+g=dict(asset=dict(version='2.0',generator='Quipmigo experimental connected skin'),scene=0,scenes=[dict(nodes=[0,skin_node])],nodes=nodes,meshes=meshes,skins=skins,materials=materials,animations=animations,accessors=access,bufferViews=views,buffers=[dict(byteLength=len(buf))]);b=json.dumps(g,separators=(',',':')).encode();b+=b' '*((-len(b))%4);(ROOT/'assets/spider_man_advanced.glb').write_bytes(struct.pack('<4sII',b'glTF',2,28+len(b)+len(buf))+struct.pack('<I4s',len(b),b'JSON')+b+struct.pack('<I4s',len(buf),b'BIN\0')+buf)
 print(f'{len(J)} joints; {len(v)} vertices, {len(f)} triangles; {len(clips)} clips')

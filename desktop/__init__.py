@@ -1,1 +1,1 @@
-"""DexMate desktop host."""
+"""Quipmigo desktop host."""

@@ -1,22 +1,23 @@
 # Testing and release verification
 
-## Current result — V1.0.9 consolidated
+## Current result — Quipmigo V2.0.0
 
 | Verification | Result | Scope |
 |---|---|---|
-| Source regression suite | 166/166 passed | Python / PySide6 6.8.3 in Linux |
+| Source regression suite | 174/174 passed | Python / PySide6 6.8.3 in Linux |
 | Task UI & cream theme smoke | Passed | Offscreen Qt, 940×650, 1120×730, 1700×900 |
 | Schedule and settings smoke | Passed | Trigger order, retired evening options, persistence, session thresholds with simulated events |
-| Renderer manifest | Passed in consolidated delivery | Bundled HTML size/hash checked |
-| Other V1.0.6–V1.0.9 UI smokes | Passed in consolidated delivery | Projects, deadline flow, water, review/deferral and startup dispatch; simulated Windows events |
+| Renderer manifest | Passed after branding reseal | Bundled HTML size/hash checked |
+| Other V1.0.6–V1.0.9 UI smokes | Four Qt UI smoke scripts passed | Updated branding, compact filters, schedule, review, startup dispatch; simulated Windows events |
+| Installer/migration source contracts | Passed | Local SQLite backup, retained data, fixed installer identity, version resource |
+| Installer compiler and actual installation/reinstallation/uninstall | Pending | Windows CI smoke recipe supplied; no Windows compiler in this environment |
 | Native Windows, tray, DPI, lock/power event delivery | Pending full local acceptance | Physical Windows desktop |
 | Full current renderer browser animation and FPS | Not certified | Dedicated browser/native performance test |
 | Dependency vulnerability audit and distribution rights | Pending | Independent release gate |
 
 The supplied historical test reports are retained in the [archive](archive/README.md).
 They describe different source revisions and their counts must not be combined.
-The latest regression and two UI smoke results were rerun on the retained
-consolidated source during documentation preparation. Synthetic tasks only.
+The current regression and four Qt offscreen UI smoke scripts were rerun on the rebranded source. Synthetic tasks only.
 
 ## Run verification
 
@@ -62,7 +63,7 @@ Test using synthetic projects/task data or a backup.
 | Comedy | No excessive repetition, chosen language/category, native fallback | [ ] |
 | Character | Entrances, dialogue, exit, click-through, stop, no lingering renderer | [ ] |
 | Security | Local integrity check, privacy-safe diagnostics, dependency audit, no unsafe sandbox flags | [ ] |
-| Packaging | Build portable Windows executable and run from output; retain local data | [ ] |
+| Packaging | Build portable Windows executable and installer; test fresh install, in-place reinstall, real version upgrade, uninstall and retained data | [ ] |
 
 ## Release gate
 

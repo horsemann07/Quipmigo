@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QApplication
 from .hover_logic import HoverGate, popup_location
 from .polish import TraySummary
 
-log = logging.getLogger('dexmate')
+log = logging.getLogger('quipmigo')
 
 class ShellSurface:
     """Reject stale tray rectangles when the overflow window is closed."""
@@ -66,7 +66,7 @@ class TrayHover(QObject):
         self.gate = HoverGate()
         self.rows = None
         self.theme = 'dark'
-        self.plain_text = 'DexMate'
+        self.plain_text = 'Quipmigo'
         self.surface = None
         self.window = None
         self.summary = None

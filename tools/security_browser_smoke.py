@@ -8,7 +8,7 @@ with sync_playwright() as p:
  page=b.new_page(); requests=[]
  def route(r):
   requests.append(r.request.url)
-  if r.request.url=='https://dexmate.invalid/':r.fulfill(status=200,content_type='text/html; charset=utf-8',body=(ROOT/'assets/desktop_overlay.html').read_text(encoding='utf-8'))
+  if r.request.url=='https://quipmigo.invalid/':r.fulfill(status=200,content_type='text/html; charset=utf-8',body=(ROOT/'assets/desktop_overlay.html').read_text(encoding='utf-8'))
   else:r.abort()
  page.route('**/*',route);page.set_content((ROOT/'assets/desktop_overlay.html').read_text(encoding='utf-8'));assert page.evaluate('typeof dexDesktop === "object"')
  result=page.evaluate('''async()=>{let violations=[];document.addEventListener('securitypolicyviolation',e=>violations.push(e.violatedDirective));let s=document.createElement('script');s.textContent='window.__injected=true';document.body.append(s);let remote=document.createElement('script');remote.src='https://blocked.invalid/script.js';document.body.append(remote);let blocked=false;try{await fetch('https://blocked.invalid/data')}catch{blocked=true}await new Promise(r=>setTimeout(r,200));return {injected:!!window.__injected,blocked,violations}}''')

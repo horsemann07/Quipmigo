@@ -1,21 +1,70 @@
-MIT License
+# Quipmigo Community License v1.0
 
 Copyright (c) 2026 Raghav Jha
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. Permission
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, study, modify, and distribute the Software for personal, educational, research, and non-commercial purposes, subject to the following conditions.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## 2. Copyright and Attribution
+
+The original copyright notice, author attribution, and this license shall be included in all copies, modified versions, and substantial portions of the Software.
+
+## 3. Modifications and Contributions
+
+Any modifications, enhancements, bug fixes, or additional features made to the Software must:
+
+- Be made available in source code form.
+- Include documentation describing the changes.
+- Be submitted to the official Quipmigo repository through a pull request or another contribution mechanism approved by the copyright holder.
+- Remain subject to the terms of this license.
+
+Submission does not guarantee acceptance or merging into the official project.
+
+Official repository:
+https://github.com/horsemann07/Quipmigo
+
+## 4. Commercial Use
+
+Commercial use of the Software, whether modified or unmodified, is prohibited without prior written permission from the copyright holder.
+
+Commercial use includes, but is not limited to:
+
+- Selling or licensing the Software.
+- Including the Software in commercial products or services.
+- Offering paid subscriptions or hosted services using the Software.
+- Using the Software for internal business or commercial operations.
+- Monetizing the Software or its modified versions.
+
+Separate commercial licensing arrangements may be granted by the copyright holder.
+
+## 5. Redistribution
+
+Non-commercial redistribution of the original or modified Software is permitted, provided that:
+
+- This license and the original copyright notice are retained.
+- Modified source code is made available to recipients.
+- Modifications are clearly identified.
+- No additional restrictions are imposed that conflict with this license.
+
+## 6. Branding and Intellectual Property
+
+The Quipmigo name, logo, and official branding remain the property of the copyright holder.
+
+Modified versions must not be represented as official Quipmigo releases without prior written permission.
+
+## 7. Termination
+
+Any rights granted under this license terminate automatically upon violation of its terms.
+
+## 8. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## 9. Commercial Licensing and Permissions
+
+For commercial licensing, distribution permissions, or other inquiries, contact the copyright holder through the official Quipmigo GitHub repository.
+
+All rights not expressly granted under this license are reserved.

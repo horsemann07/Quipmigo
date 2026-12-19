@@ -1,33 +1,22 @@
-
-name: DexMate CI-CD
+name: Quipmigo CI-CD
 
 on:
   push:
-    branches:
-      - main
-      - master
-    tags:
-      - 'v*'
-
+    branches: [main, master]
+    tags: ['v*']
   pull_request:
-    branches:
-      - main
-      - master
-
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-
   build:
-    name: Windows Build and Test
+    name: Windows Build, Test and Installer
     runs-on: windows-2022
-    timeout-minutes: 30
-
+    timeout-minutes: 45
     steps:
-
       - name: Checkout source code
         uses: actions/checkout@v6
         with:
@@ -37,6 +26,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12.10'
+
+      - name: Verify release version
+        shell: pwsh
+        run: |
+          $version = (python -c "from desktop.core import VERSION; print(VERSION)").Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Could not read version." }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag must match application version v$version"
+          }
+          "APP_VERSION=$version" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Install dependencies
         shell: cmd
@@ -50,66 +49,61 @@ jobs:
         shell: cmd
         run: call scripts\diagnostics.cmd
 
-      - name: Build Windows executable
+      - name: Build Windows executable and installer
         shell: cmd
-        run: call scripts\build.cmd
+        run: call scripts\installer.cmd
+
+      - name: Smoke test installation and data-preserving reinstall
+        shell: pwsh
+        run: ./tools/verify_installer.ps1
 
       - name: Package Windows application
         shell: pwsh
         run: |
-          if (!(Test-Path "output/portable/DexMate/DexMate.exe")) {
-            throw "DexMate executable not found."
+          $setup = "output/installer/Quipmigo-v$env:APP_VERSION-Windows-x64-Setup.exe"
+          if (!(Test-Path "output/portable/Quipmigo/Quipmigo.exe") -or !(Test-Path $setup)) {
+            throw "Quipmigo executable or installer not found."
           }
-
-          New-Item -ItemType Directory -Force release
-
-          Compress-Archive `
-            -Path "output/portable/DexMate" `
-            -DestinationPath "release/DexMate-Windows.zip" `
-            -Force
-
-          $hash = Get-FileHash `
-            "release/DexMate-Windows.zip" `
-            -Algorithm SHA256
-
-          "$($hash.Hash.ToLower())  DexMate-Windows.zip" |
-            Set-Content "release/SHA256.txt" -Encoding ascii
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item $setup -Destination release/
+          Compress-Archive -Path "output/portable/Quipmigo" -DestinationPath "release/Quipmigo-Windows.zip" -Force
+          Get-ChildItem release -File | Sort-Object Name | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
+          } | Set-Content "release/SHA256.txt" -Encoding ascii
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: DexMate-Windows
+          name: Quipmigo-Windows
           path: release/
           if-no-files-found: error
           retention-days: 7
 
   release:
-    name: Create GitHub Release
+    name: Create GitHub draft release
     needs: build
     runs-on: ubuntu-latest
-
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-
     permissions:
       contents: write
-
     steps:
-
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: DexMate-Windows
+          name: Quipmigo-Windows
           path: release
 
-      - name: Create draft release
+      - name: Create draft release without overwriting existing releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            release/DexMate-Windows.zip \
-            release/SHA256.txt \
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::Release already exists; leaving it and its assets unchanged."
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" release/* \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
-            --title "DexMate $GITHUB_REF_NAME" \
+            --title "Quipmigo $GITHUB_REF_NAME" \
             --generate-notes \
             --draft

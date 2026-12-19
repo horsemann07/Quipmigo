@@ -25,7 +25,7 @@ def label(text,role=None):
     if role:w.setObjectName(role)
     return w
 
-def failure(parent,e): QMessageBox.warning(parent,'DexMate tasks',str(e))
+def failure(parent,e): QMessageBox.warning(parent,'Quipmigo tasks',str(e))
 
 class TaskDialog(QDialog):
     def __init__(self,store,task=None,parent=None,project_id=None):

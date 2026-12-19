@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../images/dexmate-logo.png" alt="DexMate logo" width="380">
+  <img src="dexmate-logo.png" alt="DexMate logo" width="380">
 </p>
 
 <h1 align="center">DexMate — Your Personal Desktop Companion</h1>

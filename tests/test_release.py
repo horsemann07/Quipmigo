@@ -20,8 +20,8 @@ class ReleaseTests(unittest.TestCase):
  def test_file_allowlist(self):
   p=self.root/'overlay.html';self.assertTrue(local_renderer_allowed(p,p));self.assertFalse(local_renderer_allowed(p,self.root/'settings.json'));self.assertFalse(local_renderer_allowed(p,p,local=False));self.assertFalse(local_renderer_allowed(p,p,query='secret'));self.assertFalse(local_renderer_allowed(p,p,host='remote'))
  def test_env_overrides(self):
-  with patch.dict(os.environ,{'QTWEBENGINE_DISABLE_SANDBOX':'1','QTWEBENGINE_CHROMIUM_FLAGS':'--no-sandbox','QTWEBENGINE_REMOTE_DEBUGGING':'9222','QTWEBENGINEPROCESS_PATH':'untrusted','DEXMATE_TEST':'keep'},clear=True):
-   self.assertEqual(len(secure_environment()),4);self.assertEqual(dict(os.environ),{'DEXMATE_TEST':'keep'})
+  with patch.dict(os.environ,{'QTWEBENGINE_DISABLE_SANDBOX':'1','QTWEBENGINE_CHROMIUM_FLAGS':'--no-sandbox','QTWEBENGINE_REMOTE_DEBUGGING':'9222','QTWEBENGINEPROCESS_PATH':'untrusted','QUIPMIGO_TEST':'keep'},clear=True):
+   self.assertEqual(len(secure_environment()),4);self.assertEqual(dict(os.environ),{'QUIPMIGO_TEST':'keep'})
  def test_backup_and_reopen(self):
   p=self.root/'tasks.sqlite3';t=TaskStore(p);r=ReviewStore(t);a=t.add('private task',priority='high');t.save_plan([a]);r.request(datetime.now().date().isoformat(),'shutdown');b=self.root/'backup.sqlite3';backup_database(p,b);self.assertEqual(db_health(b)['status'],'ok');copy=TaskStore(b);self.assertEqual(copy.get(a)['description'],'private task');self.assertIsNotNone(ReviewStore(copy).pending());t.set_status(a,'done');self.assertEqual(copy.get(a)['status'],'todo')
   with self.assertRaises(FileExistsError):backup_database(p,b)

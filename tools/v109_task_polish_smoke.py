@@ -21,7 +21,7 @@ def due(n):return (date.today()+timedelta(days=n)).isoformat()
 with tempfile.TemporaryDirectory() as tmp:
     h=Host(app,Path(tmp),False);h.schedule_timer.stop();d=h.dashboard
     a=h.tasks.add_project('Platform')
-    b=h.tasks.add_project('DexMate')
+    b=h.tasks.add_project('Quipmigo')
     x=h.tasks.add('Verify RTOS migration',due(-1),priority='high',project_id=a)
     for name,days,priority,status,project in [
       ('Update signature UI',0,'high','in_progress',b),

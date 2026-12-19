@@ -1,5 +1,14 @@
 # Changelog
 
+## V2.0.0 — Quipmigo rebrand and Windows installer source
+
+- Apply the approved smiling, winking Q logo to the executable, window, tray, README and refreshed Qt screenshots.
+- Synchronize the internal runtime version and Windows metadata with V2.0.0.
+- Add a per-user Inno Setup installer definition, Start menu/optional desktop shortcuts, stable upgrade identity and running-app protection.
+- Keep local user data outside installed binaries. First launch imports previous DexMate task database, settings and comedy history without overwriting existing data.
+- Extend Windows CI to build installer and portable ZIP, calculate hashes, test reinstall/uninstall and create a draft release only on new matching tags.
+- 174 source tests and four Qt UI smoke tests passed locally. Windows installer compilation and install acceptance remain pending. Existing Git tags are unchanged.
+
 ## V1.0.9 — Documentation organization (no runtime change)
 
 - Separate the project overview, user instructions, architecture, development/build, verification, troubleshooting and roadmap.

@@ -162,6 +162,6 @@ for name,frames in clips.items():
 for node in nodes:
     if node.get('children')==[]:node.pop('children')
 while len(buf)%4:buf.append(0)
-gltf=dict(asset=dict(version='2.0',generator='DexMate Task01 procedural proxy'),scene=0,scenes=[dict(nodes=[0])],nodes=nodes,meshes=meshes,materials=materials,animations=animations,accessors=access,bufferViews=views,buffers=[dict(byteLength=len(buf))]);js=json.dumps(gltf,separators=(',',':')).encode();js+=b' '*((-len(js))%4)
+gltf=dict(asset=dict(version='2.0',generator='Quipmigo Task01 procedural proxy'),scene=0,scenes=[dict(nodes=[0])],nodes=nodes,meshes=meshes,materials=materials,animations=animations,accessors=access,bufferViews=views,buffers=[dict(byteLength=len(buf))]);js=json.dumps(gltf,separators=(',',':')).encode();js+=b' '*((-len(js))%4)
 (ROOT/'assets/spider_man_proxy.glb').write_bytes(struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(buf))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(buf),b'BIN\0')+buf)
 print(f'{len(J)} articulated joints; {len(P)} mesh batches; {len(clips)} motion clips; {len(scenes)} sequences')

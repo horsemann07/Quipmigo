@@ -9,7 +9,7 @@ import random
 import tempfile
 from pathlib import Path
 
-log = logging.getLogger('dexmate')
+log = logging.getLogger('quipmigo')
 EVENTS = ('water', 'movement', 'morning', 'evening', 'entertainment',
           'done', 'snooze', 'dismiss')
 

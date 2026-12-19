@@ -1,14 +1,14 @@
 # Roadmap
 
-DexMate is a hobby project using a T-shaped strategy: complete one character
+Quipmigo is a hobby project using a T-shaped strategy: complete one character
 and the shared desktop workflows before adding more character packages.
 
 | Milestone | State |
 |---|---|
-| V1.0.9 consolidated | Current source baseline |
+| V1.0.9 consolidated | Historical functional baseline |
 | Documentation organization | Complete for the current baseline |
 | Native Windows acceptance and bug fixes | Validate locally |
-| V2.0.0 | Planned final release; version/tag only upon approval |
+| V2.0.0 Quipmigo | Rebrand and installer source complete; Windows installer acceptance pending |
 | Future characters | Planned; original or rights-cleared models and animations |
 | Optional future integrations | Evaluate separately; no commitment to cloud sync |
 
@@ -17,10 +17,8 @@ and the shared desktop workflows before adding more character packages.
 - Confirm task and reminder behavior using the current Windows source build.
 - Confirm overlay animation quality, exit behavior, system tray and performance.
 - Complete dependency/security review and rights/licensing review.
-- Build/test the portable package, update current screenshots and documentation
-  from the accepted build.
-- Update version and changelog together, then create the intended release tag
-  using existing tag-only publishing workflow after approval.
+- Compile and verify portable package and installer on Windows; test in-place upgrade and retained data.
+- Keep the existing version/tag policy; do not silently move the existing v2.0.0 tag. Future versions follow the tag-only draft-release workflow.
 
 ## Longer-term work
 

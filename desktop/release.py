@@ -81,3 +81,39 @@ def secure_environment():
         if key in os.environ:
             os.environ.pop(key);removed.append(key)
     return removed
+
+
+def migrate_legacy_data(target, legacy=None):
+    """Copy the previous brand's user data once; never overwrite either store.
+
+    The desktop launcher holds the legacy QLockFile before calling this.
+    A SQLite backup includes committed WAL transactions. Publish a staged
+    directory only after all copies succeed; prior data remains untouched.
+    """
+    import shutil
+    target = Path(target)
+    legacy = Path(legacy) if legacy is not None else target.with_name('DexMate')
+    if target.exists() or not legacy.is_dir():
+        return False
+    if legacy.is_symlink():
+        raise ValueError('Legacy data directory is a symbolic link; migrate manually.')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.quipmigo-migration-', dir=target.parent) as tmp:
+        stage = Path(tmp) / 'data'
+        stage.mkdir()
+        for name in ('tasks.sqlite3', 'settings.json', 'comedy-history.json'):
+            source = legacy / name
+            if source.is_symlink():
+                raise ValueError('Legacy data file is a symbolic link; migrate manually.')
+            if not source.exists():
+                continue
+            if not source.is_file():
+                raise ValueError('Legacy data entry is not a regular file.')
+            if name == 'tasks.sqlite3':
+                backup_database(source, stage / name)
+            else:
+                shutil.copy2(source, stage / name)
+        if target.exists():
+            return False
+        stage.rename(target)
+    return True

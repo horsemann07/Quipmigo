@@ -25,13 +25,13 @@ from .hotkey import QuickHotkey
 from .reminder_status import overview, tray_text
 from .polish import ScheduleTime, controls_style, ReminderCard, TimeoutControl, COLORS, accent, reminder_graphic, set_reminder_graphic
 from .tray_hover import TrayHover
-log=logging.getLogger('dexmate')
+log=logging.getLogger('quipmigo')
 F=Qt.WindowType
 
 def icon():
- branded=QIcon(str(ROOT/'assets/branding/dexmate.ico'))
+ branded=QIcon(str(ROOT/'assets/branding/quipmigo.ico'))
  if not branded.isNull():return branded
- p=QPixmap(64,64);p.fill(Qt.GlobalColor.transparent);q=QPainter(p);q.setRenderHint(QPainter.RenderHint.Antialiasing);q.setBrush(QColor('#dc354f'));q.setPen(Qt.PenStyle.NoPen);q.drawRoundedRect(3,3,58,58,15,15);q.setPen(QColor('white'));q.setFont(QFont('Segoe UI',32,QFont.Weight.Bold));q.drawText(p.rect(),Qt.AlignmentFlag.AlignCenter,'D');q.end();return QIcon(p)
+ p=QPixmap(64,64);p.fill(Qt.GlobalColor.transparent);q=QPainter(p);q.setRenderHint(QPainter.RenderHint.Antialiasing);q.setBrush(QColor('#dc354f'));q.setPen(Qt.PenStyle.NoPen);q.drawRoundedRect(3,3,58,58,15,15);q.setPen(QColor('white'));q.setFont(QFont('Segoe UI',32,QFont.Weight.Bold));q.drawText(p.rect(),Qt.AlignmentFlag.AlignCenter,'Q');q.end();return QIcon(p)
 
 def plain(text='',role=''):
  l=QLabel(text);l.setTextFormat(Qt.TextFormat.PlainText);l.setWordWrap(True)
@@ -160,15 +160,15 @@ class ReminderPopup(QWidget):
 
 class Dashboard(QMainWindow):
  def __init__(self,host):
-  super().__init__();self.host=host;self.setWindowTitle(f'DexMate · {VERSION}');self.setWindowIcon(host.icon);self.resize(1120,730);self.setMinimumSize(940,650)
+  super().__init__();self.host=host;self.setWindowTitle(f'Quipmigo · {VERSION}');self.setWindowIcon(host.icon);self.resize(1120,730);self.setMinimumSize(940,650)
   main=QWidget();main.setObjectName('dashboard');self.setCentralWidget(main);outer=QHBoxLayout(main);outer.setContentsMargins(14,14,14,14);outer.setSpacing(12)
-  nav=QFrame();nav.setObjectName('nav');nav.setFixedWidth(170);nv=QVBoxLayout(nav);nv.setContentsMargins(14,20,14,16);nv.setSpacing(9);nv.addWidget(plain('DEXMATE','sectionTitle'));nv.addSpacing(14);self.stack=QStackedWidget();outer.addWidget(nav);outer.addWidget(self.stack,1)
+  nav=QFrame();nav.setObjectName('nav');nav.setFixedWidth(170);nv=QVBoxLayout(nav);nv.setContentsMargins(14,20,14,16);nv.setSpacing(9);nv.addWidget(plain('QUIPMIGO','sectionTitle'));nv.addSpacing(14);self.stack=QStackedWidget();outer.addWidget(nav);outer.addWidget(self.stack,1)
   self.nav_buttons=[]
   for i,name in enumerate(['⌂  Overview','✓  Tasks','✦  Character skills','⚙  Settings','◉  Diagnostics']):
    b=button(name,lambda checked=False,i=i:self.stack.setCurrentIndex(i));b.setObjectName('navButton');b.setCheckable(True);
    if i==4:nv.addStretch()
    nv.addWidget(b);self.nav_buttons.append(b)
-  nv.addSpacing(6);nv.addWidget(plain('v'+VERSION,'smallMuted'));nv.addWidget(button('Hide to tray',self.close));nv.addWidget(button('Exit DexMate',host.quit))
+  nv.addSpacing(6);nv.addWidget(plain('v'+VERSION,'smallMuted'));nv.addWidget(button('Hide to tray',self.close));nv.addWidget(button('Exit Quipmigo',host.quit))
   self.status=plain('Ready','accent');self.backend=plain('Renderer not loaded','muted');self.status2=plain('No performance running','muted');self.home();self.tasks_page();self.character();self.settings_page();self.diagnostics();self.stack.currentChanged.connect(self.page_changed);self.page_changed(0);self.task_page.refresh()
  def page_changed(self,i):
   for index,b in enumerate(self.nav_buttons):b.setChecked(index==i)
@@ -258,7 +258,7 @@ class Dashboard(QMainWindow):
   else:selected.discard(key)
   self.host.change(event+'_triggers',[k for k in allowed if k in selected])
  def diagnostics(self):
-  v=self.page('Diagnostics','Local diagnostics for the desktop integration.');f,c=card('Runtime status');c.addWidget(self.status2);c.addWidget(plain('Data folder: '+str(self.host.data),'muted'));c.addWidget(plain('Log: dexmate.log · no screen capture or keystroke logging','muted'));c.addWidget(button('Stop current performance',self.host.stop));v.addWidget(f);f,c=card('Verification scope','Windows transparency, click-through, multi-monitor DPI, tray behaviour and GPU performance require local acceptance testing. Task storage is local SQLite. Automatic reminder scheduling is enabled; session notifications and idle detection need Windows acceptance.');v.addWidget(f);v.addStretch()
+  v=self.page('Diagnostics','Local diagnostics for the desktop integration.');f,c=card('Runtime status');c.addWidget(self.status2);c.addWidget(plain('Data folder: '+str(self.host.data),'muted'));c.addWidget(plain('Log: quipmigo.log · no screen capture or keystroke logging','muted'));c.addWidget(button('Stop current performance',self.host.stop));v.addWidget(f);f,c=card('Verification scope','Windows transparency, click-through, multi-monitor DPI, tray behaviour and GPU performance require local acceptance testing. Task storage is local SQLite. Automatic reminder scheduling is enabled; session notifications and idle detection need Windows acceptance.');v.addWidget(f);v.addStretch()
  def nativeEvent(self,eventType,message):
   # Use a concrete widget override, not QAbstractNativeEventFilter.
   return dispatch_native_event(self.host,eventType,message) if hasattr(self,"host") else (False,0)
@@ -271,11 +271,11 @@ class Host:
   self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=QSystemTrayIcon.isSystemTrayAvailable()
   self.reclaim_timer=QTimer();self.reclaim_timer.setSingleShot(True);self.reclaim_timer.setInterval(90000);self.reclaim_timer.timeout.connect(self.reclaim_overlay);self.timer=QTimer();self.timer.setInterval(200);self.timer.timeout.connect(self.poll);self.popup=ReminderPopup(self);self.dashboard=Dashboard(self);self.dashboard.task_page.refresh();self.tray=None;self.tray_hover=None;self.dnd_action=None;self.quick_action=None;self.last_idle=None;self.last_blocked=False
   if self.tray_available:
-   self.tray=QSystemTrayIcon(self.icon,app);self.tray.setToolTip('DexMate · running in background');self.menu=QMenu();self.menu.aboutToShow.connect(lambda:self.refresh_reminders())
+   self.tray=QSystemTrayIcon(self.icon,app);self.tray.setToolTip('Quipmigo · running in background');self.menu=QMenu();self.menu.aboutToShow.connect(lambda:self.refresh_reminders())
    self.menu.addAction('Open dashboard',self.show_dashboard);self.quick_action=self.menu.addAction('Quick add task',self.quick_task);self.menu.addAction('Today’s priorities',self.choose_plan)
    self.menu.addSeparator();self.menu.addAction('Review now',self.manual_review);self.menu.addAction('Review && lock',self.review_and_lock)
    self.menu.addSeparator();self.dnd_action=QAction('Do not disturb',self.menu);self.dnd_action.setCheckable(True);self.dnd_action.setChecked(self.settings.dnd);self.dnd_action.toggled.connect(lambda x:self.change('dnd',x));self.menu.addAction(self.dnd_action)
-   self.stop_action=self.menu.addAction('Stop performance',self.stop);self.stop_action.setVisible(False);self.menu.addAction('Exit DexMate',self.quit);self.tray.setContextMenu(self.menu);self.tray.activated.connect(lambda reason:self.show_dashboard() if reason==QSystemTrayIcon.ActivationReason.DoubleClick else None);self.tray.show();self.tray_hover=TrayHover(self.tray,self.menu,app,enabled=not self.safe)
+   self.stop_action=self.menu.addAction('Stop performance',self.stop);self.stop_action.setVisible(False);self.menu.addAction('Exit Quipmigo',self.quit);self.tray.setContextMenu(self.menu);self.tray.activated.connect(lambda reason:self.show_dashboard() if reason==QSystemTrayIcon.ActivationReason.DoubleClick else None);self.tray.show();self.tray_hover=TrayHover(self.tray,self.menu,app,enabled=not self.safe)
 
   self.hotkey=QuickHotkey(self.dashboard,self.quick_task,self.settings.quick_hotkey and not self.safe,self.settings.hotkey_chord);self.apply_theme();self.status('Running in background' if self.tray_available else 'System tray unavailable — dashboard mode');
   if sys.platform=='win32' and self.settings.quick_hotkey and not self.hotkey.registered:self.status('Quick task shortcut unavailable — use tray menu')
@@ -412,11 +412,11 @@ class Host:
  def release_deferred_reviews(self):
   for date in self.reviews.release_deferred():self.scheduler.retry.pop(Reminder('evening',date),None)
  def request_lock(self,defer_current_lock=False):
-  # Never intercept Win+L. This is the explicit DexMate action only.
+  # Never intercept Win+L. This is the explicit Quipmigo action only.
   self._defer_lock_until=time.monotonic()+30 if defer_current_lock else 0
   if not lock_workstation():
    self._defer_lock_until=0;self.status('Windows lock could not be requested')
-   if self.tray:self.tray.showMessage('DexMate','Windows lock could not be requested.')
+   if self.tray:self.tray.showMessage('Quipmigo','Windows lock could not be requested.')
  def review_and_lock(self,checked=False):
   if self.task_dialog or self.plan_dialog or self.review_dialog:
    self.status('Close the current dialog before starting Review & lock');return
@@ -437,7 +437,7 @@ class Host:
  def session_changed(self,kind):
   local=datetime.now()
   # Normal Windows lock/end-session cannot be delayed by this application.
-  # A review deferred immediately before DexMate's own lock waits for a
+  # A review deferred immediately before Quipmigo's own lock waits for a
   # subsequent exit, not the lock just requested by the same button.
   if kind in EVENING_SESSION_TRIGGERS:
    suppress=kind=='lock' and time.monotonic()<self._defer_lock_until
@@ -488,7 +488,7 @@ class Host:
   self.reclaim_timer.stop()
   if self.overlay:return
   if self.profile is None:
-   self.profile=QWebEngineProfile('DexMateLocal',self.app);self.profile.setPersistentStoragePath(str(self.data/'web-storage'));self.profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.NoCache);self.profile.downloadRequested.connect(lambda request:request.cancel());self.policy=LocalOnly(ROOT/'assets/desktop_overlay.html',self.profile);self.profile.setUrlRequestInterceptor(self.policy)
+   self.profile=QWebEngineProfile('QuipmigoLocal',self.app);self.profile.setPersistentStoragePath(str(self.data/'web-storage'));self.profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.NoCache);self.profile.downloadRequested.connect(lambda request:request.cancel());self.policy=LocalOnly(ROOT/'assets/desktop_overlay.html',self.profile);self.profile.setUrlRequestInterceptor(self.policy)
   self.overlay=Overlay(self.profile,self.policy,self.cpu);self.overlay.loaded.connect(self.loaded);self.overlay.failed.connect(self.renderer_failed);self.ready=False
  def start_deadlines(self,rows,for_day):
   if blocked(self.settings,self.busy,fullscreen_active()) or not rows:return False
@@ -515,7 +515,7 @@ class Host:
   gen=self.generation;self.overlay.js('typeof window.dexDesktop === "object"',lambda ok:self.bridge_ready(gen,ok))
  def bridge_ready(self,gen,ok):
   if not self.busy or gen!=self.generation:return
-  if not ok:self.renderer_failed('Renderer initialization failed; see dexmate.log. Try --cpu.');return
+  if not ok:self.renderer_failed('Renderer initialization failed; see quipmigo.log. Try --cpu.');return
   self.ready=True;self.last_snapshot=time.monotonic();QTimer.singleShot(120,lambda:self.begin(gen))
  def begin(self,gen):
   if not self.busy or gen!=self.generation:return

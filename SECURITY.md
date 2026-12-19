@@ -1,6 +1,6 @@
 # Security and privacy
 
-**Scope:** DexMate V1.0.9 consolidated source. This is a description of intended controls and recorded verification, not a security certification.
+**Scope:** Quipmigo V1.0.9 consolidated source. This is a description of intended controls and recorded verification, not a security certification.
 
 - Local desktop utility. No network connection is needed at runtime. Installation of Python packages and optional audits may use the internet.
 - Runtime renderer is the exact bundled HTML file, restricted by Qt request interception and hash-based CSP. No remote fetch, external scripts, plugins, popups, clipboard access or downloads are intended. The Qt controls require Windows testing; CSP negative tests passed in Chromium.
@@ -17,3 +17,7 @@
 Use the maintainer’s private contact channel if available; do not post credentials, private task data, detailed exploit instructions or full diagnostic logs publicly. Include affected version, environment, reproduction steps with synthetic data and impact. No response SLA is promised for this personal project.
 
 For data backup and local troubleshooting, see [User guide](docs/USER-GUIDE.md) and [Troubleshooting](docs/TROUBLESHOOTING.md).
+
+## Installer and upgrade safety
+
+The installer runs per-user without requesting elevation. Program files and user data use separate locations; uninstall does not delete the database or settings. The running-app mutex asks users to exit cleanly before an upgrade. The legacy migration creates a verified SQLite backup and does not overwrite existing data. This is a first-launch local migration, not cloud sync. Installer signing, Windows build acceptance and distribution rights remain pending.

@@ -41,7 +41,7 @@ def startup_enabled():
  import winreg
  try:
   with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r'Software\Microsoft\Windows\CurrentVersion\Run') as k:
-   value,_=winreg.QueryValueEx(k,'DexMate')
+   value,_=winreg.QueryValueEx(k,'Quipmigo')
    return value==startup_command()
  except OSError:return False
 
@@ -49,9 +49,9 @@ def set_startup(enabled):
  if sys.platform!='win32':raise OSError('Windows only')
  import winreg
  with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER,r'Software\Microsoft\Windows\CurrentVersion\Run',0,winreg.KEY_SET_VALUE|winreg.KEY_QUERY_VALUE) as k:
-  if enabled:winreg.SetValueEx(k,'DexMate',0,winreg.REG_SZ,startup_command())
+  if enabled:winreg.SetValueEx(k,'Quipmigo',0,winreg.REG_SZ,startup_command())
   else:
-   try:winreg.DeleteValue(k,'DexMate')
+   try:winreg.DeleteValue(k,'Quipmigo')
    except FileNotFoundError:pass
 
 def lock_workstation():
@@ -65,3 +65,50 @@ def lock_workstation():
   user.LockWorkStation.restype=w.BOOL
   return bool(user.LockWorkStation())
  except (OSError,AttributeError):return False
+
+
+# Identity is shared with packaging/Quipmigo.iss and must remain stable
+# across versions. The mutex is held only while the application is running.
+INSTALL_MUTEX = 'Quipmigo.Desktop.Running.5D01C4EF'
+
+
+def installation_guard():
+    """Return a context manager that advertises the running application to Setup."""
+    from contextlib import contextmanager
+
+    @contextmanager
+    def guard():
+        if sys.platform != 'win32':
+            yield
+            return
+        import ctypes as c
+        from ctypes import wintypes as w
+        kernel = c.WinDLL('kernel32', use_last_error=True)
+        kernel.CreateMutexW.argtypes = [c.c_void_p, w.BOOL, w.LPCWSTR]
+        kernel.CreateMutexW.restype = w.HANDLE
+        kernel.CloseHandle.argtypes = [w.HANDLE]
+        kernel.CloseHandle.restype = w.BOOL
+        handle = kernel.CreateMutexW(None, False, INSTALL_MUTEX)
+        if not handle:
+            raise c.WinError(c.get_last_error())
+        try:
+            yield
+        finally:
+            kernel.CloseHandle(handle)
+    return guard()
+
+
+def set_app_identity():
+    """Set an explicit Windows taskbar identity before any Qt window is created."""
+    if sys.platform != 'win32':
+        return
+    import ctypes as c
+    from ctypes import wintypes as w
+    try:
+        shell = c.WinDLL('shell32')
+        set_id = shell.SetCurrentProcessExplicitAppUserModelID
+        set_id.argtypes = [w.LPCWSTR]
+        set_id.restype = c.c_long
+        set_id('Quipmigo.Desktop')
+    except (OSError, AttributeError):
+        pass

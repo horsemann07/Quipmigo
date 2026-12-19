@@ -9,14 +9,21 @@ fixes; do not reapply their older patch files.
 | Symptom | Action |
 |---|---|
 | Dashboard does not open | Exit any existing tray instance; run `scripts\run.cmd --show`. Check local log. |
-| QAbstractNativeEventFilter pure virtual / TrayHover::tick slot exception | Verify source is consolidated V1.0.9 (includes concrete window event dispatch and slot hotfix). Run `scripts\run.cmd --safe --show` to isolate optional Windows integration. |
+| QAbstractNativeEventFilter pure virtual / TrayHover::tick slot exception | Verify source is Quipmigo V2.0.0 or later (includes concrete window event dispatch and slot hotfix). Run `scripts\run.cmd --safe --show` to isolate optional Windows integration. |
 | No character dialogue / stuck animation | Stop performance from tray/dashboard; test another skill, then `--cpu --show` if GPU/WebGL issue. Current watchdog can show native fallback and release stuck renderer. CPU path may be slower. |
 | Renderer integrity failed | Restore trusted renderer and its matching manifest. Verify .gitattributes preserves LF; do not bypass checksum or automatically re-seal corrupt assets. |
 | Missing dependency / venv | Run `scripts\setup.cmd` using Python 3.12 x64. |
 | Build missing assets | Run `scripts\build.cmd` from correct checkout; use bundled script with absolute paths. Do not reuse stale spec. |
-| EXE/DLL locked | Exit DexMate completely; inspect `Get-Process DexMate -ErrorAction SilentlyContinue`; rebuild only after process exits. |
+| EXE/DLL locked | Exit Quipmigo completely; inspect `Get-Process Quipmigo -ErrorAction SilentlyContinue`; rebuild only after process exits. |
 | Shortcut unavailable | Check General shortcut registration status and choose another combination; try Quick add from tray. |
 | Tray not available | Dashboard mode is used when system tray is unavailable; check Windows taskbar and hidden icons. |
+
+## Installer and upgrade issues
+
+- If Setup says the app is running, right-click the Quipmigo tray icon and choose Exit. Do not merely hide the dashboard.
+- If the first launch cannot import legacy data, close the old DexMate process and retry; do not delete either data folder. If both folders exist, back them up separately before any manual import.
+- If Windows shows a publisher warning, this is an unsigned hobby-project build. Verify the release source and SHA-256; do not disable security features.
+- See [Installation](INSTALLATION.md) for storage paths and reinstall procedures.
 
 ## Reminder and data issues
 
@@ -46,7 +53,7 @@ fixes; do not reapply their older patch files.
 
 The diagnostics output reports package versions, platform, SQLite/runtime
 integrity status and unsafe override presence without task descriptions,
-usernames or log details. Inspect `%LOCALAPPDATA%\DexMate\dexmate.log`
+usernames or log details. Inspect `%LOCALAPPDATA%\Quipmigo\quipmigo.log`
 locally. Redact usernames, paths, credentials, task descriptions and other
 private content before sharing any traceback or log.
 

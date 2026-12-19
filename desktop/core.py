@@ -2,7 +2,7 @@
 from dataclasses import dataclass, asdict, fields, field
 from pathlib import Path
 import json, os, tempfile, sys
-VERSION='1.0.9'
+VERSION='2.0.0'
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
 SKILLS={'random':'Surprise me (shuffle)', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics'}
 EVENTS={'water':'Water reminder','morning':'Morning task planning','evening':'Evening task review','movement':'Walking / stretching reminder','entertainment':'Just for fun'}
@@ -32,7 +32,7 @@ def hotkey_codes(chord):
 def response_expired(now,shown_at,seconds):
  return seconds>0 and shown_at is not None and now-shown_at>=seconds
 def data_dir():
- return Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local/share')))/'DexMate'
+ return Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local/share')))/'Quipmigo'
 @dataclass
 class Settings:
  theme:str='dark'

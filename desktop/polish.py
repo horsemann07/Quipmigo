@@ -146,7 +146,7 @@ class ReminderCard(QFrame):
 
 class TraySummary(QFrame):
     def __init__(self):
-        super().__init__();self.setObjectName('polishCard');self.setMinimumWidth(260);v=QVBoxLayout(self);v.setContentsMargins(13,10,13,10);header=QHBoxLayout();mark=QLabel();mark.setPixmap(QPixmap(str(ROOT/'assets/branding/symbol.png')).scaled(24,24,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation));header.addWidget(mark);header.addWidget(text('DexMate  ·  Reminders','sectionTitle'),1);v.addLayout(header);self.labels={}
+        super().__init__();self.setObjectName('polishCard');self.setMinimumWidth(260);v=QVBoxLayout(self);v.setContentsMargins(13,10,13,10);header=QHBoxLayout();mark=QLabel();mark.setPixmap(QPixmap(str(ROOT/'assets/branding/symbol.png')).scaled(24,24,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation));header.addWidget(mark);header.addWidget(text('Quipmigo  ·  Reminders','sectionTitle'),1);v.addLayout(header);self.labels={}
         for e,name in [('water','Water'),('movement','Walk / stretch'),('morning','Morning'),('evening','Evening')]:
             r=QHBoxLayout();r.addWidget(reminder_graphic(e,23));l=text(name);val=text('…');r.addWidget(l,1);r.addWidget(val);v.addLayout(r);self.labels[e]=(l,val)
     def update_rows(self,rows,theme):

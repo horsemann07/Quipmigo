@@ -1,4 +1,4 @@
-"""Native Qt reminder-card smoke test; run with DexMate's virtual environment."""
+"""Native Qt reminder-card smoke test; run with Quipmigo's virtual environment."""
 import sys
 from pathlib import Path
 from types import SimpleNamespace

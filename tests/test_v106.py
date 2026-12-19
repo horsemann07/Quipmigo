@@ -50,7 +50,7 @@ class ProjectAndDeadlineTests(unittest.TestCase):
 
     def test_project_crud_and_safe_remove(self):
         p = self.store.add_project(' RideCast ')
-        q = self.store.add_project('DexMate')
+        q = self.store.add_project('Quipmigo')
         with self.assertRaises(ValueError):
             self.store.add_project('RIDECAST')
         with self.assertRaises(ValueError):

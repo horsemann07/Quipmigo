@@ -1,7 +1,7 @@
-; DexMate native 3D model inspector (experimental)
+; Quipmigo native 3D model inspector (experimental)
 config_version=5
 [application]
-config/name="DexMate 3D Inspector"
+config/name="Quipmigo 3D Inspector"
 run/main_scene="res://main.tscn"
 [display]
 window/size/viewport_width=1000

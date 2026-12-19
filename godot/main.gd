@@ -33,7 +33,7 @@ func _ready() -> void:
 	panel.position = Vector2(18,18)
 	status = Label.new()
 	panel.add_child(status)
-	status.text = "DexMate | Experimental connected skin (not final artwork)"
+	status.text = "Quipmigo | Experimental connected skin (not final artwork)"
 	clips = OptionButton.new()
 	panel.add_child(clips)
 	var play := Button.new()

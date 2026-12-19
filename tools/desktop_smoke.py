@@ -19,7 +19,7 @@ with sync_playwright() as p:
  assert not page.evaluate('dexDesktop.snapshot().raf');assert page.evaluate('document.querySelector("#canvas").getBoundingClientRect().width')==1000
  skills=page.evaluate('dexDesktop.snapshot().skills');assert len(skills)==13
  for name in skills:
-  assert page.evaluate('n=>{let d=window.__dexmate;for(let i=0;i<=50;i++){let q=d.sample(n,d.duration(n)*i/50);if(!q.root.every(Number.isFinite)||!q.pose.flat().every(Number.isFinite))return false}return true}',name),name
+  assert page.evaluate('n=>{let d=window.__quipmigo;for(let i=0;i<=50;i++){let q=d.sample(n,d.duration(n)*i/50);if(!q.root.every(Number.isFinite)||!q.pose.flat().every(Number.isFinite))return false}return true}',name),name
  print('All 13 paths numerically sampled. Idle frame completely transparent.',flush=True)
  def start(name,event):
   assert page.evaluate('o=>dexDesktop.start(o)',dict(event=event,entrance=name,language='all',humour='all',speed='2'))

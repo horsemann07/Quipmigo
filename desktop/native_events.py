@@ -2,7 +2,7 @@
 from ctypes import wintypes
 import logging
 
-log = logging.getLogger('dexmate')
+log = logging.getLogger('quipmigo')
 WINDOWS_MESSAGES = (b'windows_generic_MSG', b'windows_dispatcher_MSG')
 
 
