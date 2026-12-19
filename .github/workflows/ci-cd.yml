@@ -15,6 +15,9 @@ permissions:
   contents: read
 
 jobs:
+  # ======================================================
+  # Windows Build, Test and Packaging
+  # ======================================================
   build:
     name: Windows Build, Test and Installer
     runs-on: windows-2022
@@ -22,7 +25,7 @@ jobs:
 
     steps:
       # --------------------------------------------------
-      # Checkout
+      # Checkout source code
       # --------------------------------------------------
       - name: Checkout source code
         uses: actions/checkout@v6
@@ -30,7 +33,7 @@ jobs:
           persist-credentials: false
 
       # --------------------------------------------------
-      # Python environment
+      # Setup Python
       # --------------------------------------------------
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -38,7 +41,7 @@ jobs:
           python-version: '3.12.10'
 
       # --------------------------------------------------
-      # Version verification
+      # Verify application version
       # --------------------------------------------------
       - name: Verify release version
         shell: pwsh
@@ -58,7 +61,7 @@ jobs:
           Write-Host "Application version: $version"
 
       # --------------------------------------------------
-      # Dependencies
+      # Install dependencies
       # --------------------------------------------------
       - name: Install dependencies
         shell: cmd
@@ -79,7 +82,7 @@ jobs:
         run: call scripts\diagnostics.cmd
 
       # --------------------------------------------------
-      # Build application
+      # Build Windows application
       # --------------------------------------------------
       - name: Build Windows executable
         shell: cmd
@@ -107,9 +110,9 @@ jobs:
           Get-ChildItem $buildDir
 
       # --------------------------------------------------
-      # Package build.cmd output
+      # Package complete build.cmd output
       # --------------------------------------------------
-      - name: Package Windows build output
+      - name: Package Windows portable application
         shell: pwsh
         run: |
           $version = $env:APP_VERSION
@@ -121,10 +124,10 @@ jobs:
             -DestinationPath "release/Quipmigo-v$version-Windows-x64-Portable.zip" `
             -Force
 
-          Write-Host "Portable build package created successfully."
+          Write-Host "Portable application packaged successfully."
 
       # --------------------------------------------------
-      # Build installer
+      # Build Windows installer
       # --------------------------------------------------
       - name: Build Windows installer
         shell: cmd
@@ -138,7 +141,7 @@ jobs:
         run: ./tools/verify_installer.ps1
 
       # --------------------------------------------------
-      # Package installer
+      # Package Windows installer
       # --------------------------------------------------
       - name: Package Windows installer
         shell: pwsh
@@ -153,12 +156,12 @@ jobs:
 
           New-Item -ItemType Directory -Force release | Out-Null
 
-          Copy-Item $setup -Destination release/
+          Copy-Item $setup -Destination release/ -Force
 
           Write-Host "Windows installer packaged successfully."
 
       # --------------------------------------------------
-      # Generate checksums
+      # Generate SHA256 checksums
       # --------------------------------------------------
       - name: Generate SHA256 checksums
         shell: pwsh
@@ -175,7 +178,7 @@ jobs:
           Get-Content "release/SHA256.txt"
 
       # --------------------------------------------------
-      # Verify final release package
+      # Verify final release assets
       # --------------------------------------------------
       - name: Verify final release package
         shell: pwsh
@@ -200,7 +203,8 @@ jobs:
             Format-Table Name, Length
 
       # --------------------------------------------------
-      # Upload artifacts
+      # Upload GitHub Actions artifacts
+      # Runs even when no release exists
       # --------------------------------------------------
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -228,7 +232,7 @@ jobs:
 
     steps:
       # --------------------------------------------------
-      # Download artifacts
+      # Download generated build artifacts
       # --------------------------------------------------
       - name: Download build artifacts
         uses: actions/download-artifact@v4
@@ -237,12 +241,14 @@ jobs:
           path: release
 
       # --------------------------------------------------
-      # Verify checksums
+      # Verify release assets and checksums
       # --------------------------------------------------
       - name: Verify release assets
         shell: bash
         run: |
           set -euo pipefail
+
+          echo "Generated release assets:"
 
           ls -lh release/
 
@@ -251,9 +257,9 @@ jobs:
           sha256sum -c SHA256.txt
 
       # --------------------------------------------------
-      # Create or update GitHub release
+      # Create new release or replace existing assets
       # --------------------------------------------------
-      - name: Create release or upload missing assets
+      - name: Create or update GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
@@ -262,30 +268,24 @@ jobs:
 
           TAG="$GITHUB_REF_NAME"
 
+          echo "Processing release: $TAG"
+
           if gh release view "$TAG" \
             --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
 
-            echo "Release $TAG already exists."
+            echo "Existing release found: $TAG"
+            echo "Replacing existing release assets..."
 
-            EXISTING_ASSETS=$(gh release view "$TAG" \
+            gh release upload "$TAG" release/* \
               --repo "$GITHUB_REPOSITORY" \
-              --json assets \
-              --jq '.assets[].name')
+              --clobber
 
-            for FILE in release/*; do
-              NAME=$(basename "$FILE")
-
-              if printf '%s\n' "$EXISTING_ASSETS" | grep -Fxq "$NAME"; then
-                echo "Asset already exists: $NAME"
-              else
-                gh release upload "$TAG" "$FILE" \
-                  --repo "$GITHUB_REPOSITORY"
-              fi
-            done
+            echo "Release assets updated successfully."
 
           else
 
-            echo "Creating draft release $TAG"
+            echo "No existing release found."
+            echo "Creating draft release: $TAG"
 
             gh release create "$TAG" release/* \
               --repo "$GITHUB_REPOSITORY" \
@@ -294,11 +294,31 @@ jobs:
               --generate-notes \
               --draft
 
+            echo "Draft release created successfully."
+
           fi
 
-          echo "Release assets:"
+      # --------------------------------------------------
+      # Display final release information
+      # --------------------------------------------------
+      - name: Display release information
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TAG="$GITHUB_REF_NAME"
+
+          echo "Release information:"
 
           gh release view "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --json assets \
-            --jq '.assets[].name'
+            --json name,tagName,url,isDraft,assets \
+            --jq '{
+              name: .name,
+              tag: .tagName,
+              url: .url,
+              draft: .isDraft,
+              assets: [.assets[].name]
+            }'
