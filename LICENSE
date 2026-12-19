@@ -68,3 +68,32 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMA
 For commercial licensing, distribution permissions, or other inquiries, contact the copyright holder through the official Quipmigo GitHub repository.
 
 All rights not expressly granted under this license are reserved.
+
+## 10. License at a Glance
+
+Quipmigo is free for personal, educational, and non-commercial use. Modifications must be shared with the official project, and commercial usage requires prior written permission from the copyright holder.
+
+| 🟢 Allowed | 🔴 Restricted |
+|---|---|
+| ✅ Personal usage | ❌ Selling the application |
+| ✅ Educational usage | ❌ Closed-source modifications |
+| ✅ Download and install | ❌ Removing copyright notices |
+| ✅ Fork the repository | ❌ Unauthorized commercial use |
+| ✅ Modify source code | ❌ Paid subscriptions without permission |
+| ✅ Free non-commercial redistribution | ❌ Hiding source code modifications |
+| ✅ Submit new features | ❌ Impersonating official releases |
+| ✅ Submit bug fixes | ❌ Unauthorized commercial redistribution |
+
+### Contribution Requirements
+
+Any modifications, bug fixes, improvements, or new features must be shared with the official Quipmigo repository through a pull request or another approved contribution mechanism.
+
+### Commercial Permission
+
+Commercial usage, distribution, or monetization requires prior written permission from the copyright holder.
+
+**Copyright © 2026 Raghav Jha.**
+
+**Official Repository:** https://github.com/horsemann07/Quipmigo
+
+This summary is provided for convenience. The complete Quipmigo Community License v1.0 terms below govern all usage and distribution.
