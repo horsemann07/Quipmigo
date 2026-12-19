@@ -1,11 +1,14 @@
+
 name: Quipmigo CI-CD
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     tags: ['v*']
+
   pull_request:
-    branches: [main, master]
+    branches: [master]
+
   workflow_dispatch:
 
 permissions:
@@ -16,6 +19,7 @@ jobs:
     name: Windows Build, Test and Installer
     runs-on: windows-2022
     timeout-minutes: 45
+
     steps:
       - name: Checkout source code
         uses: actions/checkout@v6
@@ -31,10 +35,15 @@ jobs:
         shell: pwsh
         run: |
           $version = (python -c "from desktop.core import VERSION; print(VERSION)").Trim()
-          if ($LASTEXITCODE -ne 0) { throw "Could not read version." }
+
+          if ($LASTEXITCODE -ne 0 -or !$version) {
+            throw "Could not read application version."
+          }
+
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
             throw "Tag must match application version v$version"
           }
+
           "APP_VERSION=$version" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Install dependencies
@@ -61,15 +70,32 @@ jobs:
         shell: pwsh
         run: |
           $setup = "output/installer/Quipmigo-v$env:APP_VERSION-Windows-x64-Setup.exe"
-          if (!(Test-Path "output/portable/Quipmigo/Quipmigo.exe") -or !(Test-Path $setup)) {
-            throw "Quipmigo executable or installer not found."
+          $portable = "output/portable/Quipmigo/Quipmigo.exe"
+
+          if (!(Test-Path $portable)) {
+            throw "Quipmigo executable not found."
           }
+
+          if (!(Test-Path $setup)) {
+            throw "Quipmigo installer not found: $setup"
+          }
+
           New-Item -ItemType Directory -Force release | Out-Null
+
           Copy-Item $setup -Destination release/
-          Compress-Archive -Path "output/portable/Quipmigo" -DestinationPath "release/Quipmigo-Windows.zip" -Force
-          Get-ChildItem release -File | Sort-Object Name | ForEach-Object {
-            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
-          } | Set-Content "release/SHA256.txt" -Encoding ascii
+
+          Compress-Archive `
+            -Path "output/portable/Quipmigo" `
+            -DestinationPath "release/Quipmigo-v$env:APP_VERSION-Windows-x64-Portable.zip" `
+            -Force
+
+          Get-ChildItem release -File |
+            Sort-Object Name |
+            ForEach-Object {
+              "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
+            } | Set-Content "release/SHA256.txt" -Encoding ascii
+
+          Get-ChildItem release
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -80,12 +106,18 @@ jobs:
           retention-days: 7
 
   release:
-    name: Create GitHub draft release
+    name: Publish Windows Release Assets
     needs: build
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+
+    if: >
+      startsWith(github.ref, 'refs/tags/v') &&
+      (github.event_name == 'push' ||
+       github.event_name == 'workflow_dispatch')
+
     permissions:
       contents: write
+
     steps:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
@@ -93,17 +125,57 @@ jobs:
           name: Quipmigo-Windows
           path: release
 
-      - name: Create draft release without overwriting existing releases
+      - name: Verify release assets
+        run: |
+          ls -lh release/
+          cd release
+          sha256sum -c SHA256.txt
+
+      - name: Create release or upload missing assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "::notice::Release already exists; leaving it and its assets unchanged."
-            exit 0
+          set -euo pipefail
+
+          TAG="$GITHUB_REF_NAME"
+
+          if gh release view "$TAG" \
+            --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+
+            echo "Release $TAG already exists."
+
+            EXISTING_ASSETS=$(gh release view "$TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --json assets \
+              --jq '.assets[].name')
+
+            for FILE in release/*; do
+              NAME=$(basename "$FILE")
+
+              if printf '%s\n' "$EXISTING_ASSETS" | grep -Fxq "$NAME"; then
+                echo "Asset already exists: $NAME"
+              else
+                gh release upload "$TAG" "$FILE" \
+                  --repo "$GITHUB_REPOSITORY"
+              fi
+            done
+
+          else
+
+            echo "Creating draft release $TAG"
+
+            gh release create "$TAG" release/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --verify-tag \
+              --title "Quipmigo $TAG" \
+              --generate-notes \
+              --draft
+
           fi
-          gh release create "$GITHUB_REF_NAME" release/* \
+
+          echo "Release assets:"
+          gh release view "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
-            --title "Quipmigo $GITHUB_REF_NAME" \
-            --generate-notes \
-            --draft
+            --json assets \
+            --jq '.assets[].name'
