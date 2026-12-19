@@ -58,6 +58,10 @@ jobs:
         shell: cmd
         run: call scripts\diagnostics.cmd
 
+      - name: Build Windows executable
+        shell: cmd
+        run: call scripts\build.cmd
+
       - name: Build Windows executable and installer
         shell: cmd
         run: call scripts\installer.cmd
@@ -69,27 +73,42 @@ jobs:
       - name: Package Windows application
         shell: pwsh
         run: |
-          $setup = "output/installer/Quipmigo-v$env:APP_VERSION-Windows-x64-Setup.exe"
+          $version = $env:APP_VERSION
+
+          $setup = "output/installer/Quipmigo-v$version-Windows-x64-Setup.exe"
           $portable = "output/portable/Quipmigo/Quipmigo.exe"
+          $build = "output/build/Quipmigo.exe"
 
           if (!(Test-Path $portable)) {
-            throw "Quipmigo executable not found."
+            throw "Quipmigo portable executable not found: $portable"
           }
 
           if (!(Test-Path $setup)) {
             throw "Quipmigo installer not found: $setup"
           }
 
+          if (!(Test-Path $build)) {
+            throw "Quipmigo build executable not found: $build"
+          }
+
           New-Item -ItemType Directory -Force release | Out-Null
 
+          # Package Windows installer
           Copy-Item $setup -Destination release/
 
+          # Package standalone build executable
+          Copy-Item $build `
+            -Destination "release/Quipmigo-v$version-Windows-x64.exe"
+
+          # Package portable application
           Compress-Archive `
             -Path "output/portable/Quipmigo" `
-            -DestinationPath "release/Quipmigo-v$env:APP_VERSION-Windows-x64-Portable.zip" `
+            -DestinationPath "release/Quipmigo-v$version-Windows-x64-Portable.zip" `
             -Force
 
+          # Generate SHA256 checksums
           Get-ChildItem release -File |
+            Where-Object { $_.Name -ne "SHA256.txt" } |
             Sort-Object Name |
             ForEach-Object {
               "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
