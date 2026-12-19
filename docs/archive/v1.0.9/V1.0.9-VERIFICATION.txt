@@ -1,0 +1,6 @@
+165/165 source regression tests passed with PySide6 6.8.3.
+tools/v109_ui_smoke.py: selected row, aligned character controls, compact tray, review-and-lock choices, same-lock suppression, evening timeout exemption passed. Windows lock call mocked.
+tools/v108_ui_smoke.py: layout fit at 940x650, 1120x730 and 1700x900, scheduling controls and project filtering passed.
+tools/v108_native_hotfix_smoke.py: startup and safe mode passed.
+tools/v107_ui_smoke.py and tools/v106_ui_smoke.py: water/task/deadline regression passed.
+Windows native startup, tray, physical lock, session events and EXE acceptance pending.

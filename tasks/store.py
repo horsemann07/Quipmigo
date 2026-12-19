@@ -1,12 +1,24 @@
 """Local, versioned SQLite task store. No Qt or network dependencies."""
 from contextlib import contextmanager
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 import sqlite3
 
 PRIORITIES = {'high': 'High', 'medium': 'Medium', 'low': 'Low'}
 STATUSES = {'todo': 'To do', 'in_progress': 'In progress', 'done': 'Completed'}
 ORDER = "CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, due_date IS NULL, due_date, id"
+
+PROJECT_UNASSIGNED = 'Unassigned'
+DEADLINE_DAYS = 3
+_KEEP_PROJECT = object()
+PROJECT_SELECT = "SELECT t.*, COALESCE(p.name, 'Unassigned') AS project_name FROM tasks t LEFT JOIN projects p ON p.id=t.project_id"
+SORTS = {
+    'priority': "CASE t.priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, t.due_date IS NULL, t.due_date, t.id",
+    'due_date': "t.due_date IS NULL, t.due_date, CASE t.priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, t.id",
+    'newest': "t.id DESC",
+    'description': "t.description COLLATE NOCASE, t.id",
+    'status': "CASE t.status WHEN 'in_progress' THEN 0 WHEN 'todo' THEN 1 ELSE 2 END, t.due_date IS NULL, t.due_date, t.id",
+}
 
 def day(value=None):
     if value is None: return date.today().isoformat()
@@ -25,7 +37,7 @@ class TaskStore:
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
             version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1): raise RuntimeError('Unsupported task database version; do not overwrite it.')
+            if version not in (0, 1, 2, 3): raise RuntimeError('Unsupported task database version; do not overwrite it.')
             if version == 0:
                 for statement in (
                     """CREATE TABLE tasks(id INTEGER PRIMARY KEY, description TEXT NOT NULL CHECK(length(description) BETWEEN 1 AND 500), due_date TEXT, priority TEXT NOT NULL CHECK(priority IN ('high','medium','low')), status TEXT NOT NULL CHECK(status IN ('todo','in_progress','done')), archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1)), created_at TEXT NOT NULL, updated_at TEXT NOT NULL, completed_at TEXT)""",
@@ -34,6 +46,17 @@ class TaskStore:
                     "CREATE TABLE daily_plan_items(plan_date TEXT NOT NULL REFERENCES daily_plans(plan_date) ON DELETE CASCADE, task_id INTEGER NOT NULL REFERENCES tasks(id), rank INTEGER NOT NULL CHECK(rank BETWEEN 1 AND 5), PRIMARY KEY(plan_date,task_id), UNIQUE(plan_date,rank))",
                     'PRAGMA user_version=1',
                 ): db.execute(statement)
+            if version < 2:
+                # Atomic additive migration. Existing task IDs, plans and review rows survive.
+                db.execute("CREATE TABLE projects(id INTEGER PRIMARY KEY, name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 80), name_key TEXT NOT NULL UNIQUE)")
+                db.execute("ALTER TABLE tasks ADD COLUMN project_id INTEGER REFERENCES projects(id) ON DELETE SET NULL")
+                db.execute("CREATE INDEX tasks_project ON tasks(project_id,archived,status,due_date)")
+                db.execute("CREATE TABLE deadline_notices(task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE, due_date TEXT NOT NULL, notice_date TEXT NOT NULL, PRIMARY KEY(task_id,due_date,notice_date))")
+                db.execute('PRAGMA user_version=2')
+            if version < 3:
+                db.execute("CREATE TABLE water_log(id INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, log_date TEXT NOT NULL, amount_ml INTEGER NOT NULL CHECK(typeof(amount_ml)='integer' AND amount_ml BETWEEN 1 AND 2000), logged_at TEXT NOT NULL)")
+                db.execute("CREATE INDEX water_log_date ON water_log(log_date,id)")
+                db.execute('PRAGMA user_version=3')
     @contextmanager
     def connection(self):
         db = sqlite3.connect(self.path, timeout=5)
@@ -48,21 +71,61 @@ class TaskStore:
         if not isinstance(description,str) or not 1 <= len(description.strip()) <= 500: raise ValueError('Enter a task description (1–500 characters).')
         if priority not in PRIORITIES or status not in STATUSES: raise ValueError('Invalid priority or status.')
         return description.strip(), day(due_date) if due_date else None, priority, status
-    def add(self, description, due_date=None, priority='medium', status='todo'):
+    @staticmethod
+    def project_name(name):
+        if not isinstance(name,str) or not 1 <= len(name.strip()) <= 80:
+            raise ValueError('Enter a project name (1–80 characters).')
+        name=name.strip()
+        if name.casefold()==PROJECT_UNASSIGNED.casefold():
+            raise ValueError('Unassigned is reserved for tasks without a project.')
+        return name
+    @staticmethod
+    def check_project(db,project_id):
+        if project_id is not None and (type(project_id) is not int or not db.execute('SELECT 1 FROM projects WHERE id=?',(project_id,)).fetchone()):
+            raise ValueError('Project not found.')
+    def add_project(self,name):
+        name=self.project_name(name)
+        with self.connection() as db:
+            try:return db.execute('INSERT INTO projects(name,name_key) VALUES (?,?)',(name,name.casefold())).lastrowid
+            except sqlite3.IntegrityError as e:raise ValueError('A project with that name already exists.') from e
+    def rename_project(self,project_id,name):
+        name=self.project_name(name)
+        with self.connection() as db:
+            try:
+                if db.execute('UPDATE projects SET name=?,name_key=? WHERE id=?',(name,name.casefold(),project_id)).rowcount!=1:
+                    raise ValueError('Project not found.')
+            except sqlite3.IntegrityError as e:raise ValueError('A project with that name already exists.') from e
+    def remove_project(self,project_id):
+        # ON DELETE SET NULL preserves all tasks (including archived tasks).
+        with self.connection() as db:
+            if db.execute('DELETE FROM projects WHERE id=?',(project_id,)).rowcount!=1:raise ValueError('Project not found.')
+    def projects(self):
+        with self.connection() as db:
+            return [dict(r) for r in db.execute("""SELECT p.id,p.name,
+                count(CASE WHEN t.archived=0 THEN 1 END) AS total,
+                count(CASE WHEN t.archived=0 AND t.status!='done' THEN 1 END) AS pending
+                FROM projects p LEFT JOIN tasks t ON t.project_id=p.id
+                GROUP BY p.id ORDER BY p.name_key,p.id""")]
+    def add(self, description, due_date=None, priority='medium', status='todo', project_id=None):
         desc,due,pri,stat=self.validate(description,due_date,priority,status)
         stamp=now()
         with self.connection() as db:
-            return db.execute('INSERT INTO tasks(description,due_date,priority,status,created_at,updated_at,completed_at) VALUES (?,?,?,?,?,?,?)',(desc,due,pri,stat,stamp,stamp,stamp if stat=='done' else None)).lastrowid
+            self.check_project(db,project_id)
+            return db.execute('INSERT INTO tasks(description,due_date,priority,status,created_at,updated_at,completed_at,project_id) VALUES (?,?,?,?,?,?,?,?)',(desc,due,pri,stat,stamp,stamp,stamp if stat=='done' else None,project_id)).lastrowid
     def get(self, task_id):
         with self.connection() as db:
-            row=db.execute('SELECT * FROM tasks WHERE id=?',(task_id,)).fetchone()
+            row=db.execute(PROJECT_SELECT+' WHERE t.id=?',(task_id,)).fetchone()
             if row is None: raise ValueError('Task not found.')
             return dict(row)
-    def update(self,task_id,description,due_date=None,priority='medium',status='todo'):
+    def update(self,task_id,description,due_date=None,priority='medium',status='todo',project_id=_KEEP_PROJECT):
         desc,due,pri,stat=self.validate(description,due_date,priority,status)
         stamp=now()
         with self.connection() as db:
-            cur=db.execute("UPDATE tasks SET description=?,due_date=?,priority=?,status=?,updated_at=?,completed_at=CASE WHEN ?='done' THEN COALESCE(completed_at,?) ELSE NULL END WHERE id=? AND archived=0",(desc,due,pri,stat,stamp,stat,stamp,task_id))
+            sql="UPDATE tasks SET description=?,due_date=?,priority=?,status=?,updated_at=?,completed_at=CASE WHEN ?='done' THEN COALESCE(completed_at,?) ELSE NULL END"
+            params=[desc,due,pri,stat,stamp,stat,stamp]
+            if project_id is not _KEEP_PROJECT:
+                self.check_project(db,project_id);sql+=',project_id=?';params.append(project_id)
+            cur=db.execute(sql+' WHERE id=? AND archived=0',(*params,task_id))
             if cur.rowcount!=1: raise ValueError('Active task not found.')
     def set_status(self,task_id,status):
         if status not in STATUSES: raise ValueError('Invalid status.')
@@ -73,15 +136,43 @@ class TaskStore:
     def archive(self,task_id,archived=True):
         with self.connection() as db:
             if db.execute('UPDATE tasks SET archived=?,updated_at=? WHERE id=?',(int(bool(archived)),now(),task_id)).rowcount!=1: raise ValueError('Task not found.')
-    def list(self,search='',status='all',priority='all',archived=False):
-        if status not in (*STATUSES,'all','pending') or priority not in (*PRIORITIES,'all'): raise ValueError('Invalid filter.')
-        sql='SELECT * FROM tasks WHERE archived=?'; params=[int(bool(archived))]
-        if status=='pending': sql+=" AND status!='done'"
-        elif status!='all': sql+=' AND status=?';params.append(status)
-        if priority!='all':sql+=' AND priority=?';params.append(priority)
+    def list(self,search='',status='all',priority='all',archived=False,project_id='all',sort='priority',due_filter='all',for_day=None):
+        if status not in (*STATUSES,'all','pending') or priority not in (*PRIORITIES,'all') or sort not in SORTS or due_filter not in ('all','overdue','today','upcoming','attention','none'):
+            raise ValueError('Invalid filter.')
+        sql=PROJECT_SELECT+' WHERE t.archived=?'; params=[int(bool(archived))]
+        if status=='pending': sql+=" AND t.status!='done'"
+        elif status!='all': sql+=' AND t.status=?';params.append(status)
+        if priority!='all':sql+=' AND t.priority=?';params.append(priority)
+        if project_id is None:sql+=' AND t.project_id IS NULL'
+        elif project_id!='all':
+            if type(project_id) is not int:raise ValueError('Invalid project filter.')
+            sql+=' AND t.project_id=?';params.append(project_id)
         # Literal substring, not SQL wildcard search.
-        if search:sql+=' AND instr(lower(description),lower(?))>0';params.append(search.strip())
-        with self.connection() as db:return [dict(r) for r in db.execute(sql+' ORDER BY '+ORDER,params)]
+        if search:
+            sql+=" AND (instr(lower(t.description),lower(?))>0 OR instr(lower(COALESCE(p.name,'Unassigned')),lower(?))>0)"
+            params.extend([search.strip()]*2)
+        if due_filter in ('overdue','today','upcoming','attention'):
+            target=day(for_day);cutoff=(date.fromisoformat(target)+timedelta(days=DEADLINE_DAYS)).isoformat()
+            sql+=" AND t.status!='done'"
+            if due_filter=='overdue':sql+=' AND t.due_date<?';params.append(target)
+            elif due_filter=='today':sql+=' AND t.due_date=?';params.append(target)
+            elif due_filter=='upcoming':sql+=' AND t.due_date BETWEEN ? AND ?';params.extend((target,cutoff))
+            else:sql+=' AND t.due_date<=?';params.append(cutoff)
+        elif due_filter=='none':sql+=' AND t.due_date IS NULL'
+        with self.connection() as db:return [dict(r) for r in db.execute(sql+' ORDER BY '+SORTS[sort],params)]
+    def due_soon(self,for_day=None,unseen=False):
+        """Unfinished active tasks due by the next three calendar days, including overdue."""
+        target=day(for_day);cutoff=(date.fromisoformat(target)+timedelta(days=DEADLINE_DAYS)).isoformat()
+        sql=PROJECT_SELECT+" WHERE t.archived=0 AND t.status!='done' AND t.due_date<=?"
+        params=[cutoff]
+        if unseen:
+            sql+=" AND NOT EXISTS (SELECT 1 FROM deadline_notices n WHERE n.task_id=t.id AND n.due_date=t.due_date AND n.notice_date=?)";params.append(target)
+        with self.connection() as db:return [dict(r) for r in db.execute(sql+' ORDER BY '+SORTS['due_date'],params)]
+    def mark_deadlines_shown(self,tasks,for_day=None):
+        target=day(for_day)
+        with self.connection() as db:
+            db.executemany("INSERT OR IGNORE INTO deadline_notices(task_id,due_date,notice_date) SELECT id,due_date,? FROM tasks WHERE id=? AND due_date=? AND archived=0 AND status!='done'",[(target,t['id'],t['due_date']) for t in tasks if t.get('due_date')])
+            db.execute('DELETE FROM deadline_notices WHERE notice_date<?',((date.fromisoformat(target)-timedelta(days=30)).isoformat(),))
     def stats(self, for_day=None):
         today=day(for_day)
         with self.connection() as db:
@@ -106,7 +197,7 @@ class TaskStore:
             db.execute('BEGIN')
             p=db.execute('SELECT * FROM daily_plans WHERE plan_date=?',(target,)).fetchone()
             if p is None:return None
-            result=dict(p);result['tasks']=[dict(r) for r in db.execute('SELECT t.*,i.rank FROM daily_plan_items i JOIN tasks t ON t.id=i.task_id WHERE i.plan_date=? ORDER BY i.rank',(target,))];return result
+            result=dict(p);result['tasks']=[dict(r) for r in db.execute("SELECT t.*,i.rank,COALESCE(p.name,'Unassigned') AS project_name FROM daily_plan_items i JOIN tasks t ON t.id=i.task_id LEFT JOIN projects p ON p.id=t.project_id WHERE i.plan_date=? ORDER BY i.rank",(target,))];return result
     def save_plan(self,ids,limit=3,for_day=None):
         target=day(for_day);ids=list(ids)
         if type(limit) is not int or limit not in (3,5):raise ValueError('Choose top 3 or top 5.')

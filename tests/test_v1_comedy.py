@@ -6,7 +6,7 @@ from advanced_behavior import BANK,DialogueSelector
 from desktop.core import VERSION
 ROWS=[r for r in BANK if r['character']=='spider_man']
 class V1Comedy(unittest.TestCase):
- def test_release_version(self):self.assertEqual(VERSION,'1.0.5')
+ def test_release_version(self):self.assertEqual(VERSION,'1.0.9')
  def test_all_500_numbered_sources(self):
   source=(ROOT/'assets/comedy/user_500.txt').read_text(encoding='utf-8').splitlines();changes={r['source_number']:r for r in json.loads((ROOT/'assets/comedy/v1_wording_changes.json').read_text(encoding='utf-8'))}
   rows=[r for r in ROWS if 'source_number' in r];self.assertEqual(sorted(r['source_number'] for r in rows),list(range(1,501)));self.assertEqual(set(collections.Counter(r['category'] for r in rows).values()),{50});self.assertEqual(len({r['category'] for r in rows}),10)

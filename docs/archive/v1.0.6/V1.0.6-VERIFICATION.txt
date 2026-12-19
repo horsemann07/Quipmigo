@@ -1,0 +1,20 @@
+DexMate v1.0.6 verification
+==========================
+Platform: Linux; Python 3.12.16, PySide6 6.8.3, SQLite 3.55.0.
+Automated tests: 136 run, 136 passed. See V1.0.6-TEST-RESULTS.txt.
+Qt native headless UI smoke: PASS (tools/v106_ui_smoke.py).
+  Both task tabs, project quick entry, calendar, morning deadlines,
+  consistent fallback joke, standalone deadline, daily deduplication,
+  and View tasks navigation with synthetic test data.
+Runtime integrity: PASS (main.py --check, renderer 3,823,836 bytes).
+JavaScript inline renderer syntax: PASS (node --check).
+Actual renderer joke() function in isolated Node harness:
+  All 540 preferred IDs selected exact text and gesture metadata;
+  invalid/filter-mismatched ID safely falls back. PASS.
+Git core.autocrlf=true simulated checkout: PASS, exact renderer seal.
+Browser animation smoke: NOT VERIFIED; installed Chromium wrapper does
+  not have an executable on this host. Optional test supplied as
+  tools/v106_renderer_smoke.py for a host with Playwright and Chromium.
+Windows executable: NOT BUILT/VERIFIED; target Windows acceptance pending.
+Dependency vulnerability audit and character distribution rights:
+  not certified or verified by this release.

@@ -34,12 +34,12 @@ class SchedulerTests(unittest.TestCase):
     def test_first_login_plan_and_repeat(self):
         self.settings.morning_enabled=True;item=self.tick(plan=False);self.assertEqual(item,Reminder('morning','2026-12-17'));self.s.started(item);self.assertIsNone(self.tick(plan=False));self.s.response('done',self.t);self.assertIsNone(self.tick(plan=True));self.s.session(True);self.s.session(False);self.assertIsNone(self.tick(plan=True))
     def test_next_day_requires_new_session(self):
-        self.settings.morning_enabled=True;self.tick(plan=True);self.local=datetime(2026,12,18,1);self.assertIsNone(self.tick(plan=False));self.s.session(True);self.s.session(False);self.assertEqual(self.tick(plan=False),Reminder('morning','2026-12-18'))
+        self.settings.morning_enabled=True;self.settings.morning_time='00:00';self.tick(plan=True);self.local=datetime(2026,12,18,1);self.assertIsNone(self.tick(plan=False));self.s.session(True);self.s.session(False);self.assertEqual(self.tick(plan=False),Reminder('morning','2026-12-18'))
     def test_pending_review_priority(self):
         self.settings.morning_enabled=self.settings.evening_enabled=True;self.assertEqual(self.tick(plan=False,review='2026-12-16'),Reminder('evening','2026-12-16'))
     def test_review_rules(self):
         for h in (0,18,19,23):
-            local=datetime(2026,12,17,h);self.assertEqual(self.s.should_review(local,'logout'),h>=19);self.assertTrue(self.s.should_review(local,'shutdown'));self.assertFalse(self.s.should_review(local,'lock'))
+            local=datetime(2026,12,17,h);self.assertEqual(self.s.should_review(local,'logout',Settings()),h>=19);self.assertEqual(self.s.should_review(local,'shutdown',Settings()),h>=19);self.assertEqual(self.s.should_review(local,'lock',Settings()),h>=19)
     def test_interrupt_retries(self):
         self.settings.morning_enabled=True;item=self.tick(plan=False);self.s.started(item);self.s.interrupted(self.t);self.assertIsNone(self.advance(55,plan=False));self.assertEqual(self.tick(plan=False),item)
     def test_no_fixed_7pm(self):

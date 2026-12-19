@@ -1,0 +1,11 @@
+DexMate v1.0.7 verification
+Platform: Linux / Python 3.12 / PySide6 6.8.3
+Automated tests: 142 passed.
+Native Qt smoke: PASS. Actual host start, native fallback and responses;
+WebEngine creation mocked to avoid requiring a native Windows compositor.
+Checked serving snapshot, duplicate response, preview/snooze/dismiss,
+manual log and undo, persistence, prior-day evening total and light theme.
+Previous project/deadline UI smoke: PASS.
+Renderer HTML and runtime seal unchanged from v1.0.6.
+Windows native rendering, global shortcut, executable build and CI:
+not executed locally in this environment; require target acceptance.

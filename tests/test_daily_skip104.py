@@ -65,4 +65,4 @@ class DailySkip104(unittest.TestCase):
         self.assertIn("if action=='dismiss':self.skip_daily(item)",text)
         self.assertIn("morning_skipped=db['morning_skipped']",text)
         self.assertIn("scheduled and not self.quitting and result==0:self.skip_daily(Reminder('morning',d.for_day))",text)
-        self.assertIn("not self.quitting and result==0:self.skip_daily(Reminder('evening',d.for_day))",text)
+        self.assertIn("result==0 and not lock_after and not d.saved:self.skip_daily(item)",text)

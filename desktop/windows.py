@@ -53,3 +53,15 @@ def set_startup(enabled):
   else:
    try:winreg.DeleteValue(k,'DexMate')
    except FileNotFoundError:pass
+
+def lock_workstation():
+ """Request a normal Windows lock only after an explicit user action."""
+ if sys.platform!='win32':return False
+ import ctypes as c
+ from ctypes import wintypes as w
+ try:
+  user=c.WinDLL('user32',use_last_error=True)
+  user.LockWorkStation.argtypes=[]
+  user.LockWorkStation.restype=w.BOOL
+  return bool(user.LockWorkStation())
+ except (OSError,AttributeError):return False

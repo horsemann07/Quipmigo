@@ -31,7 +31,7 @@ class Controls(unittest.TestCase):
             p=Path(d)/'settings.json';Settings(hotkey_chord='Ctrl+Shift+F9',quick_hotkey=False).save(p);self.assertEqual(Settings.load(p).hotkey_chord,'Ctrl+Shift+F9');self.assertFalse(Settings.load(p).quick_hotkey)
             p.write_text('{"hotkey_chord":[]}',encoding='utf-8');self.assertEqual(Settings.load(p).hotkey_chord,DEFAULT_HOTKEY)
     def test_host_uses_timeout_guard_both_paths(self):
-        s=(ROOT/'desktop/host.py').read_text(encoding='utf-8');self.assertIn('setRange(0,30)',(ROOT/'desktop/polish.py').read_text(encoding='utf-8'));self.assertEqual(s.count('if response_expired('),2);self.assertIn('self.hotkey.configure(',s);self.assertIn('self.tray.setToolTip(tray_text(rows))',s)
+        s=(ROOT/'desktop/host.py').read_text(encoding='utf-8');self.assertIn('setRange(0,30)',(ROOT/'desktop/polish.py').read_text(encoding='utf-8'));self.assertEqual(s.count("if self.payload.get('event')!='evening' and response_expired("),2);self.assertIn('self.hotkey.configure(',s);self.assertIn('self.tray.setToolTip(tray_text(rows))',s)
 
 class CountdownTests(unittest.TestCase):
     def setUp(self):

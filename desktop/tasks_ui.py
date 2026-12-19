@@ -1,9 +1,11 @@
 """Native Qt task dashboard and compact task-entry / daily-plan dialogs."""
 import sqlite3
-from PySide6.QtCore import Qt,QDate
-from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QWidget,QDialog,QVBoxLayout,QHBoxLayout,QFormLayout,QLineEdit,QComboBox,QCheckBox,QDateEdit,QLabel,QPushButton,QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,QMessageBox,QDialogButtonBox,QListWidget,QListWidgetItem)
-from tasks.store import PRIORITIES,STATUSES,day
+from PySide6.QtCore import Qt,QDate,QRectF
+from PySide6.QtGui import QColor,QPalette,QPainter,QFontMetrics
+from PySide6.QtWidgets import (QWidget,QDialog,QVBoxLayout,QHBoxLayout,QFormLayout,QLineEdit,QComboBox,QCheckBox,QDateEdit,QLabel,QPushButton,QTableWidget,QTableWidgetItem,QHeaderView,QAbstractItemView,QMessageBox,QDialogButtonBox,QListWidget,QListWidgetItem,QTabBar,QInputDialog,QFrame,QMenu,QSizePolicy,QStyledItemDelegate,QStyle,QStyleOptionViewItem)
+from tasks.store import PRIORITIES,STATUSES,day,PROJECT_UNASSIGNED,DEADLINE_DAYS
+from tasks.deadlines import deadline_label,deadline_counts
+from tasks.hydration import HydrationStore, water_label
 from .polish import CalendarButton
 
 ERRORS=(ValueError,sqlite3.Error,OSError)
@@ -26,17 +28,27 @@ def label(text,role=None):
 def failure(parent,e): QMessageBox.warning(parent,'DexMate tasks',str(e))
 
 class TaskDialog(QDialog):
-    def __init__(self,store,task=None,parent=None):
+    def __init__(self,store,task=None,parent=None,project_id=None):
         super().__init__(parent);self.store=store;self.task=task;self.created_id=None;self.setWindowTitle('Edit task' if task else 'Quick add task');self.setMinimumWidth(380)
         v=QVBoxLayout(self);v.setContentsMargins(15,13,15,13);v.setSpacing(9);v.addWidget(label('✦  Edit task' if task else '＋  Quick add task','sectionTitle'))
         self.description=QLineEdit(task['description'] if task else '');self.description.setMaxLength(500);self.description.setPlaceholderText('What needs to be done?');v.addWidget(self.description)
+        project_row=QHBoxLayout();project_row.addWidget(label('Project','smallMuted'));self.project=combo({},None);self.load_projects(task.get('project_id') if task else project_id);project_row.addWidget(self.project,1);project_row.addWidget(button('+ Project',self.add_project));v.addLayout(project_row)
         row=QHBoxLayout();self.has_due=QCheckBox('Due date');self.has_due.setChecked(bool(task and task['due_date']));row.addWidget(self.has_due);self.due=CalendarButton();self.due.setDate(QDate.fromString(task['due_date'],'yyyy-MM-dd') if task and task['due_date'] else QDate.currentDate());self.due.dateSelected.connect(lambda:self.has_due.setChecked(True));row.addWidget(self.due,1);v.addLayout(row)
         self.priority=combo(PRIORITIES,task['priority'] if task else 'medium');self.status=combo(STATUSES,task['status'] if task else 'todo');row=QHBoxLayout()
         for title,w in [('Priority',self.priority),('Status',self.status)]:
             col=QVBoxLayout();col.addWidget(label(title,'smallMuted'));col.addWidget(w);row.addLayout(col,1)
-        v.addLayout(row);buttons=QDialogButtonBox(QDialogButtonBox.StandardButton.Save|QDialogButtonBox.StandardButton.Cancel);buttons.accepted.connect(self.save);buttons.rejected.connect(self.reject);buttons.button(QDialogButtonBox.StandardButton.Save).setObjectName('primary');v.addWidget(buttons);self.description.setFocus();self.resize(400,230)
+        v.addLayout(row);buttons=QDialogButtonBox(QDialogButtonBox.StandardButton.Save|QDialogButtonBox.StandardButton.Cancel);buttons.accepted.connect(self.save);buttons.rejected.connect(self.reject);buttons.button(QDialogButtonBox.StandardButton.Save).setObjectName('primary');v.addWidget(buttons);self.description.setFocus();self.resize(420,280)
+    def load_projects(self,selected):
+        self.project.clear();self.project.addItem(PROJECT_UNASSIGNED,None)
+        for p in self.store.projects():self.project.addItem(p['name'],p['id'])
+        self.project.setCurrentIndex(max(0,self.project.findData(selected)))
+    def add_project(self):
+        name,ok=QInputDialog.getText(self,'New project','Project name:')
+        if not ok:return
+        try:self.load_projects(self.store.add_project(name))
+        except ERRORS as e:failure(self,e)
     def save(self):
-        values=(self.description.text(),self.due.date().toString('yyyy-MM-dd') if self.has_due.isChecked() else None,self.priority.currentData(),self.status.currentData())
+        values=(self.description.text(),self.due.date().toString('yyyy-MM-dd') if self.has_due.isChecked() else None,self.priority.currentData(),self.status.currentData(),self.project.currentData())
         try:
             if self.task:self.store.update(self.task['id'],*values)
             else:self.created_id=self.store.add(*values)
@@ -45,11 +57,15 @@ class TaskDialog(QDialog):
 
 class PlanDialog(QDialog):
     def __init__(self,store,parent=None,for_day=None):
-        super().__init__(parent);self.store=store;self.for_day=day(for_day);self.setWindowTitle('Daily priorities');self.resize(650,500)
+        super().__init__(parent);self.store=store;self.for_day=day(for_day);self.setWindowTitle('Daily priorities');self.resize(700,650)
         self.existing=store.plan(self.for_day);self.saved_ids={t['id'] for t in self.existing['tasks']} if self.existing else set()
         active=store.list(status='pending');self.tasks=active+[t for t in self.existing['tasks'] if t['id'] not in {a['id'] for a in active}] if self.existing else active
         # Pending choices are already in priority/due-date order; completed selections remain visible.
         v=QVBoxLayout(self);v.addWidget(label('Choose today’s priorities','title'));v.addWidget(label(self.for_day+' · High → Medium → Low; earliest due date first.','muted'))
+        self.deadline_panel=QFrame();self.deadline_panel.setObjectName('polishCard');dv=QVBoxLayout(self.deadline_panel)
+        self.deadline_header=label('Upcoming deadlines','sectionTitle');dv.addWidget(self.deadline_header)
+        self.deadline_items=QListWidget();self.deadline_items.setMaximumHeight(116);self.deadline_items.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection);dv.addWidget(self.deadline_items);v.addWidget(self.deadline_panel)
+
         row=QHBoxLayout();self.limit=combo({3:'Top 3',5:'Top 5'},self.existing['task_limit'] if self.existing else 3);row.addWidget(self.limit);row.addWidget(button('Suggest priorities',self.suggest));row.addWidget(button('＋ Add task',self.add_task,True));self.count=label('');row.addWidget(self.count,1);v.addLayout(row)
         self.search=QLineEdit();self.search.setPlaceholderText('Search tasks…');v.addWidget(self.search);self.items=QListWidget();v.addWidget(self.items,1);self.search.textChanged.connect(self.filter)
         self.populate(self.saved_ids)
@@ -58,11 +74,22 @@ class PlanDialog(QDialog):
         b=QDialogButtonBox(QDialogButtonBox.StandardButton.Save|QDialogButtonBox.StandardButton.Cancel);b.accepted.connect(self.save);b.rejected.connect(self.reject);b.button(QDialogButtonBox.StandardButton.Save).setObjectName('primary');v.addWidget(b)
         if not self.existing:self.suggest()
         else:self.refresh_count()
+    def refresh_deadlines(self):
+        tasks=self.store.due_soon(self.for_day);self.deadline_panel.setVisible(bool(tasks));self.deadline_items.clear()
+        self.deadline_header.setText('Deadlines  ·  '+deadline_counts(tasks,self.for_day))
+        for t in tasks:
+            item=QListWidgetItem(f"{deadline_label(t,self.for_day)}  ·  {t['project_name']}  ·  {t['description']}")
+            item.setToolTip(item.text())
+            item.setForeground(QColor('#e05b72' if t['due_date']<self.for_day else '#d99a38'))
+            self.deadline_items.addItem(item)
     def populate(self,selected):
+        self.refresh_deadlines()
         active=self.store.list(status='pending');self.tasks=active+[t for t in self.existing['tasks'] if t['id'] not in {a['id'] for a in active}] if self.existing else active
         self.items.blockSignals(True);self.items.clear()
         for t in self.tasks:
-            value=f"{PRIORITIES[t['priority']]}  ·  {t['due_date'] or 'No due date'}  ·  {t['description']}"
+            value=f"{PRIORITIES[t['priority']]}  ·  {t['due_date'] or 'No due date'}  ·  {t.get('project_name',PROJECT_UNASSIGNED)}  ·  {t['description']}"
+            flag=deadline_label(t,self.for_day)
+            if flag:value+='  ['+flag+']'
             if t['archived']:value+='  [Archived]'
             elif t['status']=='done':value+='  [Completed]'
             item=QListWidgetItem(value);item.setData(Qt.ItemDataRole.UserRole,t['id']);item.setFlags(item.flags()|Qt.ItemFlag.ItemIsUserCheckable);item.setCheckState(Qt.CheckState.Checked if t['id'] in selected else Qt.CheckState.Unchecked);self.items.addItem(item)
@@ -95,51 +122,189 @@ class PlanDialog(QDialog):
         except ERRORS as e:failure(self,e);return
         self.accept()
 
+class TaskColumnDelegate(QStyledItemDelegate):
+    """Compact, aligned due date metadata and status/priority badges."""
+    def __init__(self,page,column):
+        super().__init__(page.table);self.page=page;self.column=column
+    def paint(self,painter,option,index):
+        opt=QStyleOptionViewItem(option);self.initStyleOption(opt,index)
+        value=opt.text;opt.text=''
+        widget=opt.widget or self.page.table
+        widget.style().drawControl(QStyle.ControlElement.CE_ItemViewItem,opt,painter,widget)
+        dark=getattr(getattr(self.page.host,'settings',None),'theme','dark')=='dark'
+        selected=bool(opt.state & QStyle.StateFlag.State_Selected)
+        painter.save();painter.setClipRect(opt.rect);painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        rect=QRectF(opt.rect).adjusted(8,3,-8,-3)
+        font=opt.font
+        if self.column==2:
+            due,sep,flag=value.partition(' · ')
+            painter.setFont(font);painter.setPen(QColor('#ffffff' if selected else '#e8eef7' if dark else '#38342e'))
+            if flag:
+                upper=QRectF(rect.x(),rect.y(),rect.width(),rect.height()/2)
+                lower=QRectF(rect.x(),rect.y()+rect.height()/2,rect.width(),rect.height()/2)
+                painter.drawText(upper,Qt.AlignmentFlag.AlignVCenter|Qt.AlignmentFlag.AlignLeft,due)
+                font.setPixelSize(11);painter.setFont(font)
+                color='#ffe0e4' if selected else ('#fda4af' if dark else '#a5273b') if 'overdue' in flag else ('#f2c375' if dark else '#805710')
+                painter.setPen(QColor(color));painter.drawText(lower,Qt.AlignmentFlag.AlignVCenter|Qt.AlignmentFlag.AlignLeft,flag)
+            else:painter.drawText(rect,Qt.AlignmentFlag.AlignVCenter|Qt.AlignmentFlag.AlignLeft,due)
+        else:
+            colors={
+                'High':('#552b3a','#fecdd3','#f3d9d8','#9f2538'),
+                'Medium':('#4e3c20','#f5d397','#efdfb9','#76500a'),
+                'Low':('#234137','#a6e3c1','#d8e5d2','#2c6348'),
+                'To do':('#303d50','#c6d3e7','#e4ded0','#544c3e'),
+                'In progress':('#253b63','#bdd4ff','#dae2e9','#315170'),
+                'Completed':('#234137','#a6e3c1','#d8e5d2','#285d42')}
+            bg,fg,light_bg,light_fg=colors.get(value,colors['To do'])
+            if not dark:bg,fg=light_bg,light_fg
+            # Preserve semantic colors even on a highlighted row.
+            font.setPixelSize(11);font.setWeight(font.Weight.DemiBold);painter.setFont(font)
+            width=min(rect.width(),QFontMetrics(font).horizontalAdvance(value)+16)
+            pill=QRectF(rect.center().x()-width/2,rect.center().y()-11,width,22)
+            painter.setPen(Qt.PenStyle.NoPen);painter.setBrush(QColor(bg));painter.drawRoundedRect(pill,6,6)
+            painter.setPen(QColor(fg));painter.drawText(pill,Qt.AlignmentFlag.AlignCenter,value)
+        painter.restore()
+
+
 class TaskPage(QWidget):
     def __init__(self,host):
-        super().__init__();self.host=host;self.store=host.tasks
-        v=QVBoxLayout(self);v.setContentsMargins(0,0,0,0);v.setSpacing(12)
-        self.summary=label('','sectionTitle');v.addWidget(self.summary)
-        row=QHBoxLayout();row.addWidget(button('+ New task',host.quick_task,True));row.addWidget(button('Choose today’s top 3 / 5',host.choose_plan));row.addStretch();v.addLayout(row)
-        self.plan_summary=label('','muted');v.addWidget(self.plan_summary)
-        filters=QHBoxLayout();self.search=QLineEdit();self.search.setPlaceholderText('Search tasks…');filters.addWidget(self.search,2);self.priority=combo({'all':'All priorities',**PRIORITIES},'all');filters.addWidget(self.priority);self.status=combo({'all':'All statuses','pending':'Pending',**STATUSES},'all');filters.addWidget(self.status);v.addLayout(filters)
-        self.archived=QCheckBox('Show archived tasks');self.today_only=QCheckBox('Today’s selected tasks only');r=QHBoxLayout();r.addWidget(self.archived);r.addWidget(self.today_only);r.addStretch();v.addLayout(r)
-        self.table=QTableWidget(0,5);self.table.setHorizontalHeaderLabels(['Task description','Due date','Priority','Status','Today']);self.table.horizontalHeader().setSectionResizeMode(0,QHeaderView.ResizeMode.Stretch)
-        for i in range(1,5):self.table.horizontalHeader().setSectionResizeMode(i,QHeaderView.ResizeMode.ResizeToContents)
-        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows);self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection);self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers);self.table.verticalHeader().setVisible(False);self.table.setAlternatingRowColors(False);self.table.setMinimumHeight(230);self.table.setWordWrap(False);v.addWidget(self.table,1)
-        row=QHBoxLayout();self.edit=button('Edit',self.edit_task);self.complete=button('Mark completed',self.toggle_complete);self.archive=button('Archive',self.archive_task)
+        super().__init__();self.host=host;self.store=host.tasks;self.setObjectName('taskPage')
+        v=QVBoxLayout(self);v.setContentsMargins(0,0,0,0);v.setSpacing(10)
+        # Title, overall counts and primary actions occupy a single header.
+        row=QHBoxLayout();row.setSpacing(8)
+        head=QVBoxLayout();head.setSpacing(2);head.addWidget(label('Tasks','title'))
+        self.summary=label('','smallMuted');head.addWidget(self.summary);row.addLayout(head,1)
+        self.plan_button=button('Plan today',host.choose_plan);self.new_button=button('+ New task',self.new_task,True)
+        row.addWidget(self.plan_button);row.addWidget(self.new_button);v.addLayout(row)
+
+        # Project management appears on the same line as its view switch.
+        row=QHBoxLayout();row.setSpacing(8);self.tabs=QTabBar();self.tabs.addTab('All tasks');self.tabs.addTab('By project');self.tabs.setExpanding(False);self.tabs.setDrawBase(False);row.addWidget(self.tabs)
+        self.project_panel=QWidget();pr=QHBoxLayout(self.project_panel);pr.setContentsMargins(0,0,0,0);pr.setSpacing(6)
+        self.project=QComboBox();self.project.setAccessibleName('Project');self.project.setMinimumWidth(110);self.project.setMaximumWidth(240);pr.addWidget(self.project,1)
+        add_project_button=button('+ Project',self.add_project);add_project_button.setFixedWidth(100);pr.addWidget(add_project_button)
+        self.manage_projects=QPushButton('Manage');self.manage_projects.setFixedWidth(96);self.manage_projects.setToolTip('Rename or remove selected project');m=QMenu(self.manage_projects);self.rename=m.addAction('Rename project',self.rename_project);self.remove=m.addAction('Remove project',self.remove_project);self.manage_projects.setMenu(m);pr.addWidget(self.manage_projects);pr.addStretch()
+        row.addWidget(self.project_panel,1);row.addStretch()
+        self.plan_summary=label('','smallMuted');self.plan_summary.setWordWrap(False);self.plan_summary.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter);row.addWidget(self.plan_summary);v.addLayout(row)
+
+        # Frequently used filters remain visible. Sort, due and scope use an
+        # optional second row rather than occupying space all the time.
+        filters=QHBoxLayout();filters.setSpacing(7)
+        self.search=QLineEdit();self.search.setPlaceholderText('Search tasks or projects…');self.search.setClearButtonEnabled(True);self.search.setMinimumWidth(100);filters.addWidget(self.search,1)
+        self.status=combo({'all':'All statuses','pending':'Pending',**STATUSES},'all');self.status.setFixedWidth(142);filters.addWidget(self.status)
+        self.priority=combo({'all':'All priorities',**PRIORITIES},'all');self.priority.setFixedWidth(142);filters.addWidget(self.priority)
+        self.filter_button=QPushButton('Filters ▾');self.filter_button.setCheckable(True);self.filter_button.setMinimumWidth(96);filters.addWidget(self.filter_button)
+        self.clear_filters=button('Clear',self.reset_filters);filters.addWidget(self.clear_filters);v.addLayout(filters)
+        self.filter_panel=QFrame();self.filter_panel.setObjectName('taskFilterPanel');r=QHBoxLayout(self.filter_panel);r.setContentsMargins(8,6,8,6);r.setSpacing(8)
+        self.sort=combo({'priority':'Priority → due date','due_date':'Earliest due date','newest':'Newest first','description':'Task A–Z','status':'Status'},'priority');self.sort.setMinimumWidth(130);self.sort.setMaximumWidth(185)
+        self.due_filter=combo({'all':'Any due date','attention':'Overdue + upcoming','overdue':'Overdue','today':'Due today','upcoming':f'Next {DEADLINE_DAYS} days','none':'No due date'},'all');self.due_filter.setMinimumWidth(125);self.due_filter.setMaximumWidth(175)
+        r.addWidget(self.sort,1);r.addWidget(self.due_filter,1)
+        self.archived=QCheckBox('Archived');self.today_only=QCheckBox('Today’s priorities');r.addWidget(self.archived);r.addWidget(self.today_only);r.addStretch()
+        self.sort.setAccessibleName('Sort tasks');self.due_filter.setAccessibleName('Due date filter')
+        v.addWidget(self.filter_panel);self.filter_panel.hide();self.filter_button.toggled.connect(self.filter_panel.setVisible)
+
+        # Stable column widths prevent one long status or date from pushing
+        # the whole task list sideways. Only the task text column expands.
+        self.table=QTableWidget(0,6);self.table.setObjectName('taskTable');self.table.setHorizontalHeaderLabels(['Task','Project','Due date','Priority','Status','Today'])
+        header=self.table.horizontalHeader();header.setSectionResizeMode(0,QHeaderView.ResizeMode.Stretch);header.setMinimumSectionSize(48)
+        for i,width in ((1,118),(2,124),(3,85),(4,104),(5,58)):
+            header.setSectionResizeMode(i,QHeaderView.ResizeMode.Fixed);self.table.setColumnWidth(i,width)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows);self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        palette=self.table.palette()
+        for group in (QPalette.ColorGroup.Active,QPalette.ColorGroup.Inactive):
+            palette.setColor(group,QPalette.ColorRole.Highlight,QColor('#4356a8'));palette.setColor(group,QPalette.ColorRole.HighlightedText,QColor('#ffffff'))
+        self.table.setPalette(palette);self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers);self.table.verticalHeader().setVisible(False);self.table.setAlternatingRowColors(True);self.table.setShowGrid(False);self.table.setMinimumHeight(160);self.table.verticalHeader().setDefaultSectionSize(44);header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
+        for column in (3,4,5):self.table.horizontalHeaderItem(column).setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        for column in (2,3,4):self.table.setItemDelegateForColumn(column,TaskColumnDelegate(self,column))
+        self.table.setWordWrap(False);v.addWidget(self.table,1)
+
+        # Selection readout and actions share one footer, never two rows.
+        row=QHBoxLayout();row.setSpacing(7);self.result=label('','smallMuted');self.result.setWordWrap(False);self.result.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Preferred);row.addWidget(self.result,1)
+        self.edit=button('Edit / move',self.edit_task);self.complete=button('Complete',self.toggle_complete);self.archive=button('Archive',self.archive_task)
         for w in (self.edit,self.complete,self.archive):row.addWidget(w)
-        row.addStretch();v.addLayout(row);v.addWidget(label('Sorted by priority and due date. Archived tasks can be restored.','muted'))
-        for w,s in ((self.search,self.search.textChanged),(self.priority,self.priority.currentIndexChanged),(self.status,self.status.currentIndexChanged),(self.archived,self.archived.toggled),(self.today_only,self.today_only.toggled)):s.connect(self.refresh)
+        v.addLayout(row)
+        for signal in (self.search.textChanged,self.priority.currentIndexChanged,self.status.currentIndexChanged,self.sort.currentIndexChanged,self.due_filter.currentIndexChanged,self.archived.toggled,self.today_only.toggled,self.project.currentIndexChanged,self.tabs.currentChanged):signal.connect(self.refresh)
         self.table.itemSelectionChanged.connect(self.selection_changed);self.table.cellDoubleClicked.connect(lambda *_:self.edit_task());self.refresh()
+    def update_filter_indicator(self):
+        advanced=sum([self.sort.currentIndex()!=0,self.due_filter.currentIndex()!=0,self.archived.isChecked(),self.today_only.isChecked()])
+        self.filter_button.setText(f'Filters ({advanced})' if advanced else 'Filters ▾')
+        self.clear_filters.setVisible(bool(advanced or self.search.text() or self.priority.currentIndex() or self.status.currentIndex()))
     def current_id(self):
-        item=self.table.item(self.table.currentRow(),0);return item.data(Qt.ItemDataRole.UserRole) if item else None
-    def refresh(self,*_):
-        current=self.current_id();today=day()
+        rows=self.table.selectionModel().selectedRows()
+        item=self.table.item(rows[0].row(),0) if rows else None
+        return item.data(Qt.ItemDataRole.UserRole) if item else None
+    def refresh_projects(self,preferred=None):
+        current=self.project.currentData() if preferred is None else preferred
+        self.project.blockSignals(True);self.project.clear();self.project.addItem(PROJECT_UNASSIGNED,None)
+        for p in self.store.projects():self.project.addItem(p['name'],p['id'])
+        self.project.setCurrentIndex(max(0,self.project.findData(current)));self.project.blockSignals(False)
+        self.rename.setEnabled(self.project.currentData() is not None);self.remove.setEnabled(self.project.currentData() is not None);self.manage_projects.setEnabled(self.project.currentData() is not None)
+    def new_task(self):
+        self.host.quick_task(project_id=self.project.currentData() if self.tabs.currentIndex()==1 else None)
+    def add_project(self):
+        name,ok=QInputDialog.getText(self,'Create project','Project name:')
+        if not ok:return
+        try:self.refresh_projects(self.store.add_project(name));self.refresh()
+        except ERRORS as e:failure(self,e)
+    def rename_project(self):
+        selected=self.project.currentData()
+        if selected is None:return
         try:
-            stats=self.store.stats(today);plan=self.store.plan(today);rows=self.store.list(self.search.text(),self.status.currentData(),self.priority.currentData(),self.archived.isChecked())
+            current=next(p['name'] for p in self.store.projects() if p['id']==selected)
+            name,ok=QInputDialog.getText(self,'Rename project','Project name:',text=current)
+            if ok:self.store.rename_project(selected,name);self.refresh()
+        except (ValueError,sqlite3.Error,OSError,StopIteration) as e:failure(self,e)
+    def remove_project(self):
+        selected=self.project.currentData()
+        if selected is None:return
+        if QMessageBox.question(self,'Remove project','Remove this project? All its tasks are kept under Unassigned, including archived tasks.')!=QMessageBox.StandardButton.Yes:return
+        try:self.store.remove_project(selected);self.refresh()
+        except ERRORS as e:failure(self,e)
+    def reset_filters(self):
+        controls=(self.search,self.priority,self.status,self.sort,self.due_filter,self.archived,self.today_only)
+        for w in controls:w.blockSignals(True)
+        self.search.clear()
+        for w in (self.priority,self.status,self.sort,self.due_filter):w.setCurrentIndex(0)
+        self.archived.setChecked(False);self.today_only.setChecked(False)
+        for w in controls:w.blockSignals(False)
+        self.refresh()
+    def focus_deadlines(self):
+        self.tabs.setCurrentIndex(0);self.reset_filters()
+        self.status.setCurrentIndex(self.status.findData('pending'));self.due_filter.setCurrentIndex(self.due_filter.findData('attention'));self.sort.setCurrentIndex(self.sort.findData('due_date'));self.filter_button.setChecked(True)
+    def refresh(self,*_):
+        current=self.current_id();today=day();by_project=self.tabs.currentIndex()==1
+        try:
+            self.refresh_projects();self.project_panel.setVisible(by_project);self.plan_summary.setVisible(not by_project);self.table.setColumnHidden(1,by_project);self.update_filter_indicator()
+            stats=self.store.stats(today);plan=self.store.plan(today)
+            rows=self.store.list(self.search.text(),self.status.currentData(),self.priority.currentData(),self.archived.isChecked(),project_id=self.project.currentData() if by_project else 'all',sort=self.sort.currentData(),due_filter=self.due_filter.currentData(),for_day=today)
         except ERRORS as e:failure(self,e);return
-        self.summary.setText(f"{stats['pending']} pending   ·   {stats['done']} completed   ·   {stats['overdue']} overdue")
+        self.summary.setText(f"{stats['pending']} open  ·  {stats['done']} completed  ·  {stats['overdue']} overdue")
         dashboard=getattr(self.host,"dashboard",None)
-        if dashboard is not None and hasattr(dashboard,"task_overview"):dashboard.task_overview.setText(self.summary.text())
+        if dashboard is not None and hasattr(dashboard,'update_task_metrics'):dashboard.update_task_metrics(stats,plan)
         ranked={t['id']:t['rank'] for t in plan['tasks']} if plan else {}
-        self.plan_summary.setText(f"Today ({today}): {sum(t['status']=='done' for t in plan['tasks'])}/{len(ranked)} priorities completed · Top {plan['task_limit']}" if plan else f'Today ({today}): no daily plan selected yet.')
+        self.plan_summary.setText(f"Today: {sum(t['status']=='done' for t in plan['tasks'])}/{len(ranked)} priorities done" if plan else 'No plan today')
         if self.today_only.isChecked():rows=[t for t in rows if t['id'] in ranked]
-        self.table.setRowCount(0);self.table.setRowCount(len(rows))
+        self.table.blockSignals(True);self.table.setRowCount(0);self.table.setRowCount(len(rows))
         for i,t in enumerate(rows):
-            overdue=t['status']!='done' and t['due_date'] and t['due_date']<today
-            values=[t['description'],(t['due_date'] or '—')+(' !' if overdue else ''),PRIORITIES[t['priority']],STATUSES[t['status']],str(ranked[t['id']]) if t['id'] in ranked else '—']
+            flag=deadline_label(t,today)
+            values=[t['description'],t['project_name'],(t['due_date'] or '—')+(' · '+flag if flag else ''),PRIORITIES[t['priority']],STATUSES[t['status']],str(ranked[t['id']]) if t['id'] in ranked else '—']
             for j,value in enumerate(values):
                 item=QTableWidgetItem(value);item.setToolTip(value);item.setData(Qt.ItemDataRole.UserRole,t['id']);self.table.setItem(i,j,item)
-                if j==1 and overdue:item.setForeground(QColor('#e05b72'))
-                if j==3 and t['status']=='done':item.setForeground(QColor('#2ca77b'))
+                if j>=3:item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                if j==2 and flag:item.setForeground(QColor('#e05b72' if t['due_date']<today else '#d99a38'))
+                if j==3:item.setForeground(QColor({'high':'#fda4af','medium':'#e6b45b','low':'#6fcda3'}[t['priority']]) if '#10141e' in self.window().styleSheet() else QColor({'high':'#be123c','medium':'#986014','low':'#13794e'}[t['priority']]))
+                if j==4 and t['status']=='done':item.setForeground(QColor('#2ca77b'))
             if t['id']==current:self.table.selectRow(i)
-        self.selection_changed()
+        self.table.blockSignals(False);self.selection_changed()
     def selection_changed(self):
         exists=self.current_id() is not None and bool(self.table.selectedItems());active=exists and not self.archived.isChecked()
         self.edit.setEnabled(active);self.complete.setEnabled(active);self.archive.setEnabled(exists);self.archive.setText('Restore' if self.archived.isChecked() else 'Archive')
+        selected=self.table.selectionModel().selectedRows()
+        row=selected[0].row() if selected else -1
+        task=self.table.item(row,0) if exists else None
+        full=f'{self.table.rowCount()} tasks' + ('  ·  Selected: '+task.text() if task else '  ·  Select a row')
+        self.result.setToolTip(full);self.result.setText(full)
         if active:
-            item=self.table.item(self.table.currentRow(),3);self.complete.setText('Reopen task' if item and item.text()==STATUSES['done'] else 'Mark completed')
+            item=self.table.item(row,4);self.complete.setText('Reopen task' if item and item.text()==STATUSES['done'] else 'Complete')
     def edit_task(self):
         if not self.edit.isEnabled():return
         try:t=self.store.get(self.current_id())
@@ -158,23 +323,30 @@ class TaskPage(QWidget):
         except ERRORS as e:failure(self,e)
 
 class ReviewDialog(QDialog):
-    def __init__(self,reviews,for_day,parent=None):
-        super().__init__(parent);self.reviews=reviews;self.for_day=for_day;self.setWindowTitle('Evening task review');self.resize(650,510)
+    SNOOZE=2
+    NEXT_EXIT=3
+    def __init__(self,reviews,for_day,parent=None,lock_after=False):
+        super().__init__(parent);self.reviews=reviews;self.for_day=for_day;self.setWindowTitle('Review before lock' if lock_after else 'Evening task review');self.resize(690,510);self.lock_after=lock_after
         self.items=reviews.items(for_day);record=reviews.get(for_day);self.saved=bool(record and record['saved_at'])
-        v=QVBoxLayout(self);v.addWidget(label('Evening task review','title'));v.addWidget(label(for_day+' · Check newly completed tasks. Unfinished tasks remain available tomorrow.','muted'))
+        v=QVBoxLayout(self);v.addWidget(label('Evening task review','title'));v.addWidget(label(for_day+' · Check newly completed tasks. Unfinished tasks remain available tomorrow.','muted'));water=HydrationStore(reviews.tasks).summary(for_day);v.addWidget(label('Water logged on this day: '+water_label(water['total_ml']),'sectionTitle'))
         if self.saved:v.addWidget(label('Review already saved. This is the saved snapshot.','muted'))
-        else:v.addWidget(label('Checked tasks are marked completed when saved. Cancel skips this review without changing task status.','muted'))
+        else:v.addWidget(label('Save marks checked tasks complete. '+('Windows locks only after your choice.' if lock_after else 'Snooze or defer without changing tasks.'),'muted'))
         v.addWidget(button('＋ Add task',self.add_task,True));self.list=QListWidget();v.addWidget(self.list,1);self.count=label('');v.addWidget(self.count)
         self.populate(set())
         self.list.itemChanged.connect(self.refresh);self.refresh()
-        b=QDialogButtonBox(QDialogButtonBox.StandardButton.Close if self.saved else QDialogButtonBox.StandardButton.Save|QDialogButtonBox.StandardButton.Cancel)
-        b.rejected.connect(self.reject);b.accepted.connect(self.save)
-        if not self.saved:b.button(QDialogButtonBox.StandardButton.Save).setObjectName('primary')
-        v.addWidget(b)
+        if self.saved:
+            b=button('Lock now' if lock_after else 'Close',self.accept if lock_after else self.reject,True);v.addWidget(b)
+        else:
+            r=QHBoxLayout()
+            r.addWidget(button('Save && lock' if lock_after else 'Save review',self.save,True))
+            r.addWidget(button('Snooze && lock' if lock_after else 'Snooze',lambda:self.done(self.SNOOZE)))
+            r.addWidget(button('Defer && lock' if lock_after else 'Next lock/shutdown',lambda:self.done(self.NEXT_EXIT)))
+            r.addWidget(button('Cancel lock' if lock_after else 'Skip today',self.reject))
+            v.addLayout(r)
     def populate(self,selected):
         self.list.blockSignals(True);self.list.clear()
         for t in self.items:
-            value=('Today’s plan · ' if t['planned'] else '')+PRIORITIES[t['priority']]+' · '+t['description']+(' [Archived]' if t['archived'] else '')
+            value=('Today’s plan · ' if t['planned'] else '')+PRIORITIES[t['priority']]+' · '+t.get('project_name',PROJECT_UNASSIGNED)+' · '+t['description']+(' [Archived]' if t['archived'] else '')
             i=QListWidgetItem(value);i.setData(Qt.ItemDataRole.UserRole,t['id']);i.setFlags(i.flags()|Qt.ItemFlag.ItemIsUserCheckable);i.setCheckState(Qt.CheckState.Checked if t['completed'] or t['id'] in selected else Qt.CheckState.Unchecked)
             if t['completed'] or t['archived'] or self.saved:i.setFlags(i.flags() & ~Qt.ItemFlag.ItemIsUserCheckable)
             self.list.addItem(i)

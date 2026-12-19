@@ -6,7 +6,7 @@ Check cursor only against the tray rectangle and verify the shell surface.
 import sys
 import time
 import logging
-from PySide6.QtCore import QObject, Qt, QTimer
+from PySide6.QtCore import QObject, Qt, QTimer, Slot
 from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QApplication
 from .hover_logic import HoverGate, popup_location
@@ -60,7 +60,7 @@ class ShellSurface:
 
 
 class TrayHover(QObject):
-    def __init__(self, tray, menu, parent=None):
+    def __init__(self, tray, menu, parent=None, enabled=True):
         super().__init__(parent)
         self.tray, self.menu = tray, menu
         self.gate = HoverGate()
@@ -73,7 +73,7 @@ class TrayHover(QObject):
         self.timer = QTimer(self)
         self.timer.setInterval(250)
         self.timer.timeout.connect(self.tick)
-        if sys.platform != 'win32':
+        if not enabled or sys.platform != 'win32':
             return
         try:
             self.surface = ShellSurface()
@@ -117,11 +117,13 @@ class TrayHover(QObject):
         if self.window is not None:
             self.window.setStyleSheet(style)
 
+    @Slot()
     def suppress(self):
         self.gate.reset(suppress=True)
         if self.window is not None:
             self.window.hide()
 
+    @Slot()
     def tick(self):
         if self.surface is None or self.window is None:
             return
@@ -153,5 +155,10 @@ class TrayHover(QObject):
 
     def close(self):
         self.timer.stop()
+        self.surface = None
+        try:
+            self.timer.timeout.disconnect(self.tick)
+        except (RuntimeError, TypeError):
+            pass
         if self.window is not None:
             self.window.close()

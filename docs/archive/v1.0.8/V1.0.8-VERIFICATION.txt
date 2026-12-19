@@ -1,0 +1,6 @@
+DexMate v1.0.8 verification
+Linux headless development environment, PySide6 6.8.3.
+155/155 source regression tests passed in 4.254 seconds.
+main.py --check: runtime integrity passed.
+tools/v108_ui_smoke.py: overview and every Settings tab no vertical/horizontal scroll at 940x650, 1120x730, 1700x900; project filter, clock editing, settings persistence, simulated lock threshold, durable pending review, light theme passed.
+No physical Windows verification conducted. Native Windows event delivery, tray, DPI, GPU, overlay and PyInstaller EXE require local verification.

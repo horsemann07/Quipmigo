@@ -1,17 +1,27 @@
 """Platform-neutral settings and presentation state, independently testable."""
-from dataclasses import dataclass, asdict, fields
+from dataclasses import dataclass, asdict, fields, field
 from pathlib import Path
 import json, os, tempfile, sys
-VERSION='1.0.5'
+VERSION='1.0.9'
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
 SKILLS={'random':'Surprise me (shuffle)', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics'}
-EVENTS={'water':'Water reminder','morning':'Morning task planning','evening':'Evening task review','movement':'Movement break reminder','entertainment':'Just for fun'}
+EVENTS={'water':'Water reminder','morning':'Morning task planning','evening':'Evening task review','movement':'Walking / stretching reminder','entertainment':'Just for fun'}
 LANGUAGES={'all':'English + Hinglish','en':'English','hi-Latn':'Hinglish'}
 HUMOURS={'all':'Mixed comedy','friendly':'Jokes / playful','savage':'Roast / savage'}
 SPEEDS={'0.5':'Half speed','1':'Normal','2':'Double speed'}
 HOTKEY_MODIFIERS={'Ctrl+Alt':0x0002|0x0001,'Ctrl+Shift':0x0002|0x0004,'Ctrl+Alt+Shift':0x0002|0x0001|0x0004}
 HOTKEY_KEYS={**{k:ord(k) for k in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'},**{f'F{i}':0x6F+i for i in range(1,13)}}
 DEFAULT_HOTKEY='Ctrl+Alt+T'
+MORNING_TRIGGERS=('time','startup','unlock','resume')
+EVENING_SESSION_TRIGGERS=('lock','logout','shutdown')
+EVENING_TRIGGERS=('time',*EVENING_SESSION_TRIGGERS)
+# Recognize these legacy settings only during migration; never trigger from them.
+LEGACY_EVENING_TRIGGERS=('startup','unlock','resume')
+DEFAULT_MORNING_TIME='10:00'
+DEFAULT_EVENING_TIME='19:00'
+def valid_clock(value):
+ return (isinstance(value,str) and len(value)==5 and value[2]==':' and value[:2].isascii() and value[3:].isascii() and value[:2].isdigit() and value[3:].isdigit() and int(value[:2])<24 and int(value[3:])<60)
+
 def hotkey_parts(chord):
  if not isinstance(chord,str):raise ValueError('Invalid shortcut')
  mod,sep,key=chord.rpartition('+')
@@ -38,8 +48,13 @@ class Settings:
  hotkey_chord:str=DEFAULT_HOTKEY
  morning_enabled:bool=True
  evening_enabled:bool=True
+ morning_time:str=DEFAULT_MORNING_TIME
+ evening_time:str=DEFAULT_EVENING_TIME
+ morning_triggers:list[str]=field(default_factory=lambda:['startup','unlock','resume'])
+ evening_triggers:list[str]=field(default_factory=lambda:['lock','logout','shutdown'])
  water_enabled:bool=True
  movement_enabled:bool=True
+ water_serving_ml:int=250
  water_minutes:int=30
  movement_minutes:int=60
  snooze_minutes:int=5
@@ -61,9 +76,20 @@ class Settings:
   else:obj.response_timeout=min(30,obj.response_timeout)
   try:hotkey_parts(obj.hotkey_chord)
   except ValueError:obj.hotkey_chord=DEFAULT_HOTKEY
-  for key,default,lo,hi in [('water_minutes',30,1,180),('movement_minutes',60,1,240),('snooze_minutes',5,1,30)]:
+  for key,default,lo,hi in [('water_serving_ml',250,1,2000),('water_minutes',30,1,180),('movement_minutes',60,1,240),('snooze_minutes',5,1,30)]:
    v=getattr(obj,key)
    if type(v) is not int or not lo<=v<=hi:setattr(obj,key,default)
+  defaults=cls()
+  for key in ('morning_time','evening_time'):
+   if not valid_clock(getattr(obj,key)):setattr(obj,key,getattr(defaults,key))
+  for key,allowed in (('morning_triggers',MORNING_TRIGGERS),('evening_triggers',EVENING_TRIGGERS)):
+   selected=getattr(obj,key)
+   recognized=allowed+LEGACY_EVENING_TRIGGERS if key=='evening_triggers' else allowed
+   if not isinstance(selected,list) or any(not isinstance(v,str) or v not in recognized for v in selected):setattr(obj,key,getattr(defaults,key))
+   else:
+    # Keep the user's valid choices, discard retired login-related evening
+    # options and deduplicate. An empty selection remains intentionally empty.
+    setattr(obj,key,[k for k in allowed if k in selected])
   return obj
  def save(self,path):
   path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
