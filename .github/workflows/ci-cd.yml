@@ -21,16 +21,25 @@ jobs:
     timeout-minutes: 45
 
     steps:
+      # --------------------------------------------------
+      # Checkout
+      # --------------------------------------------------
       - name: Checkout source code
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
+      # --------------------------------------------------
+      # Python environment
+      # --------------------------------------------------
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12.10'
 
+      # --------------------------------------------------
+      # Version verification
+      # --------------------------------------------------
       - name: Verify release version
         shell: pwsh
         run: |
@@ -46,67 +55,114 @@ jobs:
 
           "APP_VERSION=$version" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
+          Write-Host "Application version: $version"
+
+      # --------------------------------------------------
+      # Dependencies
+      # --------------------------------------------------
       - name: Install dependencies
         shell: cmd
         run: call scripts\setup.cmd
 
+      # --------------------------------------------------
+      # Regression testing
+      # --------------------------------------------------
       - name: Run regression tests
         shell: cmd
         run: call scripts\test.cmd
 
+      # --------------------------------------------------
+      # Diagnostics
+      # --------------------------------------------------
       - name: Run diagnostics
         shell: cmd
         run: call scripts\diagnostics.cmd
 
+      # --------------------------------------------------
+      # Build application
+      # --------------------------------------------------
       - name: Build Windows executable
         shell: cmd
         run: call scripts\build.cmd
 
-      - name: Build Windows executable and installer
-        shell: cmd
-        run: call scripts\installer.cmd
-
-      - name: Smoke test installation and data-preserving reinstall
+      # --------------------------------------------------
+      # Verify build output
+      # --------------------------------------------------
+      - name: Verify Windows build output
         shell: pwsh
-        run: ./tools/verify_installer.ps1
+        run: |
+          $buildDir = "output/portable/Quipmigo"
+          $buildExe = "$buildDir/Quipmigo.exe"
 
-      - name: Package Windows application
+          if (!(Test-Path $buildDir)) {
+            throw "Build directory not found: $buildDir"
+          }
+
+          if (!(Test-Path $buildExe)) {
+            throw "Build executable not found: $buildExe"
+          }
+
+          Write-Host "Windows build verified successfully."
+
+          Get-ChildItem $buildDir
+
+      # --------------------------------------------------
+      # Package build.cmd output
+      # --------------------------------------------------
+      - name: Package Windows build output
         shell: pwsh
         run: |
           $version = $env:APP_VERSION
 
-          $setup = "output/installer/Quipmigo-v$version-Windows-x64-Setup.exe"
-          $portable = "output/portable/Quipmigo/Quipmigo.exe"
-          $build = "output/build/Quipmigo.exe"
-
-          if (!(Test-Path $portable)) {
-            throw "Quipmigo portable executable not found: $portable"
-          }
-
-          if (!(Test-Path $setup)) {
-            throw "Quipmigo installer not found: $setup"
-          }
-
-          if (!(Test-Path $build)) {
-            throw "Quipmigo build executable not found: $build"
-          }
-
           New-Item -ItemType Directory -Force release | Out-Null
 
-          # Package Windows installer
-          Copy-Item $setup -Destination release/
-
-          # Package standalone build executable
-          Copy-Item $build `
-            -Destination "release/Quipmigo-v$version-Windows-x64.exe"
-
-          # Package portable application
           Compress-Archive `
             -Path "output/portable/Quipmigo" `
             -DestinationPath "release/Quipmigo-v$version-Windows-x64-Portable.zip" `
             -Force
 
-          # Generate SHA256 checksums
+          Write-Host "Portable build package created successfully."
+
+      # --------------------------------------------------
+      # Build installer
+      # --------------------------------------------------
+      - name: Build Windows installer
+        shell: cmd
+        run: call scripts\installer.cmd
+
+      # --------------------------------------------------
+      # Installer smoke testing
+      # --------------------------------------------------
+      - name: Smoke test installation and data-preserving reinstall
+        shell: pwsh
+        run: ./tools/verify_installer.ps1
+
+      # --------------------------------------------------
+      # Package installer
+      # --------------------------------------------------
+      - name: Package Windows installer
+        shell: pwsh
+        run: |
+          $version = $env:APP_VERSION
+
+          $setup = "output/installer/Quipmigo-v$version-Windows-x64-Setup.exe"
+
+          if (!(Test-Path $setup)) {
+            throw "Quipmigo installer not found: $setup"
+          }
+
+          New-Item -ItemType Directory -Force release | Out-Null
+
+          Copy-Item $setup -Destination release/
+
+          Write-Host "Windows installer packaged successfully."
+
+      # --------------------------------------------------
+      # Generate checksums
+      # --------------------------------------------------
+      - name: Generate SHA256 checksums
+        shell: pwsh
+        run: |
           Get-ChildItem release -File |
             Where-Object { $_.Name -ne "SHA256.txt" } |
             Sort-Object Name |
@@ -114,8 +170,38 @@ jobs:
               "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
             } | Set-Content "release/SHA256.txt" -Encoding ascii
 
-          Get-ChildItem release
+          Write-Host "SHA256 checksums generated successfully."
 
+          Get-Content "release/SHA256.txt"
+
+      # --------------------------------------------------
+      # Verify final release package
+      # --------------------------------------------------
+      - name: Verify final release package
+        shell: pwsh
+        run: |
+          $version = $env:APP_VERSION
+
+          $requiredFiles = @(
+            "release/Quipmigo-v$version-Windows-x64-Setup.exe",
+            "release/Quipmigo-v$version-Windows-x64-Portable.zip",
+            "release/SHA256.txt"
+          )
+
+          foreach ($file in $requiredFiles) {
+            if (!(Test-Path $file)) {
+              throw "Required release asset missing: $file"
+            }
+
+            Write-Host "Verified: $file"
+          }
+
+          Get-ChildItem release -File |
+            Format-Table Name, Length
+
+      # --------------------------------------------------
+      # Upload artifacts
+      # --------------------------------------------------
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -124,6 +210,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # ======================================================
+  # GitHub Release
+  # ======================================================
   release:
     name: Publish Windows Release Assets
     needs: build
@@ -138,18 +227,32 @@ jobs:
       contents: write
 
     steps:
+      # --------------------------------------------------
+      # Download artifacts
+      # --------------------------------------------------
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           name: Quipmigo-Windows
           path: release
 
+      # --------------------------------------------------
+      # Verify checksums
+      # --------------------------------------------------
       - name: Verify release assets
+        shell: bash
         run: |
+          set -euo pipefail
+
           ls -lh release/
+
           cd release
+
           sha256sum -c SHA256.txt
 
+      # --------------------------------------------------
+      # Create or update GitHub release
+      # --------------------------------------------------
       - name: Create release or upload missing assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -194,6 +297,7 @@ jobs:
           fi
 
           echo "Release assets:"
+
           gh release view "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --json assets \
