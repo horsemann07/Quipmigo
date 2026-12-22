@@ -70,9 +70,9 @@ with tempfile.TemporaryDirectory() as tmp:
     # Layout still fits in approved overview/settings at all tested resolutions.
     for size in [(940,650),(1120,730),(1700,900)]:
         d.resize(*size)
-        for idx,tab in [(0,None),(3,0),(3,1),(3,2)]:
+        for idx,tab in [(0,None),(5,1),(5,2),(3,0)]:
             d.stack.setCurrentIndex(idx)
-            if tab is not None:d.settings_tabs.setCurrentIndex(tab)
+            if tab is not None:(d.reminder_tabs if idx==5 else d.settings_tabs).setCurrentIndex(tab)
             app.processEvents();app.processEvents()
             w=d.stack.widget(idx)
             assert w.verticalScrollBar().maximum()==0,(size,idx,tab)

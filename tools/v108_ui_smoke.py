@@ -27,9 +27,9 @@ with tempfile.TemporaryDirectory() as tmp:
     # Assert all primary screens fit at minimum, normal and maximized dimensions.
     for width,height in [(940,650),(1120,730),(1700,900)]:
         d.resize(width,height)
-        for index,tab,name in [(0,None,'overview'),(1,None,'tasks'),(3,0,'breaks'),(3,1,'schedule'),(3,2,'general')]:
+        for index,tab,name in [(0,None,'overview'),(1,None,'tasks'),(5,1,'breaks'),(5,2,'schedule'),(3,0,'general')]:
             d.stack.setCurrentIndex(index)
-            if tab is not None:d.settings_tabs.setCurrentIndex(tab)
+            if tab is not None:(d.reminder_tabs if index==5 else d.settings_tabs).setCurrentIndex(tab)
             app.processEvents();app.processEvents()
             if index!=1:
                 scroll=d.stack.widget(index)

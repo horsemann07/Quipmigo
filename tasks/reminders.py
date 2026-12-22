@@ -204,6 +204,22 @@ class ReviewStore:
             if task_id not in {i['id'] for i in items}:
                 items.append(dict(id=task_id,description=t['description'],project_name=t.get('project_name','Unassigned'),priority=t['priority'],archived=False,completed=t['status']=='done',planned=False))
                 db.execute('UPDATE reminder_reviews SET items_json=? WHERE review_date=?',(json.dumps(items,ensure_ascii=False),target))
+    def refresh_current_task(self,for_day,task_id):
+        """Refresh metadata for an edited task in today's unsaved review."""
+        target=day(for_day)
+        if target!=day():raise ValueError('Historical review cannot be changed')
+        t=self.tasks.get(task_id)
+        with self.tasks.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute('SELECT saved_at,items_json FROM reminder_reviews WHERE review_date=?',(target,)).fetchone()
+            if not row or row['saved_at']:raise ValueError('Review already saved')
+            items=json.loads(row['items_json']) or []
+            for item in items:
+                if item['id']==task_id:
+                    item.update(description=t['description'],project_name=t.get('project_name','Unassigned'),priority=t['priority'],archived=bool(t['archived']),completed=t['status']=='done')
+                    break
+            else:raise ValueError('Task is not in this review')
+            db.execute('UPDATE reminder_reviews SET items_json=? WHERE review_date=?',(json.dumps(items,ensure_ascii=False),target))
     def save(self,for_day,items,checked):
         target=day(for_day); checked=set(checked); offered={t['id'] for t in items}
         if not checked<=offered:raise ValueError('Unknown review task')

@@ -37,7 +37,13 @@ The morning plan displays relevant deadlines; separate deadline notifications
 may appear for newly eligible tasks. A task/due-date pair is not repeatedly
 announced on the same local date. Dismissing an alert does not finish a task.
 
+## Optional task notes
+
+When adding or editing a task, enable **Add notes (optional)** to enter up to 3,000 characters. Write plain text or Markdown and switch to **Preview** to see formatting. Unchecking and saving removes the notes. Notes are stored locally with the task and included in task search. Double-click a task in morning planning or today’s unsaved evening review to edit it. Historical saved evening reviews stay read-only. The separate Notes sidebar page is reserved for future work.
+
 ## Reminders
+
+The Reminders sidebar page includes live status, hydration logging, break timers and daily schedule. The Overview cards stay synchronized with it. Preview and Stop are on the Character page.
 
 | Reminder | Default | Scheduling |
 |---|---|---|
@@ -47,7 +53,7 @@ announced on the same local date. Dismissing an alert does not finish a task.
 | Evening review | 7:00 PM | Selected end-of-session events at/after threshold |
 | Deadline | Due within 3 days or overdue | Morning summary and deduplicated standalone alert |
 
-Use Settings → Break timers for intervals, serving amount and snooze duration.
+Use Reminders → Break timers for intervals, serving amount and snooze duration.
 Overview Pause and Reset timer affect individual interval reminders. Movement is
 estimated from Windows input-idle duration, not actual walking or posture.
 
@@ -93,16 +99,16 @@ lock, and Review now before manually signing out or shutting down.
 - **Evening review** never auto-dismisses. Review & lock offers save, snooze,
   defer or cancel the lock.
 - Manual animation previews consume dialogue choices, but do not alter
-  scheduled timer records or hydration totals.
+  scheduled timer records or hydration totals unless you explicitly choose the actual water logging button.
 
 ## Water tracker
 
-Set **Amount per Done** in Settings → Break timers (default 250 mL; configurable
+Set **Amount per Done** in Reminders → Break timers (default 250 mL; configurable
 1–2,000 mL). It is the amount you choose to record, not a recommendation.
 Every scheduled water Done records the amount captured when the reminder began
 once, handling duplicate callbacks. Use Log water to add a serving manually and Undo to remove the
-latest entry for the current day. Preview, Snooze, Dismiss and timeout do not
-log intake.
+latest entry for the current day. Preview Done, Snooze, Dismiss and timeout do not
+log intake. The explicit actual water log button in a water preview records intake. Whole-litre milestones trigger an optional four-second celebration; turn it off under Reminders → Break timers.
 
 | Confirmed 250 mL servings (example) | Cumulative total |
 |---:|---:|
@@ -133,7 +139,7 @@ not a fixed daily goal. Evening review shows the total for the review date.
 
 ## Character and comedy
 
-Under Character skills, select Shuffle (default) or a specific entrance and
+Under Character, select Shuffle (default) or a specific entrance and
 preview it. The thirteen signature entrances are:
 
 | Skill | Skill |

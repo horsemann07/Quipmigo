@@ -11,7 +11,9 @@ ORDER = "CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, due_d
 PROJECT_UNASSIGNED = 'Unassigned'
 DEADLINE_DAYS = 3
 _KEEP_PROJECT = object()
-PROJECT_SELECT = "SELECT t.*, COALESCE(p.name, 'Unassigned') AS project_name FROM tasks t LEFT JOIN projects p ON p.id=t.project_id"
+_KEEP_NOTES = object()
+MAX_TASK_NOTES = 3000
+PROJECT_SELECT = "SELECT t.*, COALESCE(p.name, 'Unassigned') AS project_name, COALESCE(n.notes, '') AS notes FROM tasks t LEFT JOIN projects p ON p.id=t.project_id LEFT JOIN task_notes n ON n.task_id=t.id"
 SORTS = {
     'priority': "CASE t.priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, t.due_date IS NULL, t.due_date, t.id",
     'due_date': "t.due_date IS NULL, t.due_date, CASE t.priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, t.id",
@@ -57,6 +59,8 @@ class TaskStore:
                 db.execute("CREATE TABLE water_log(id INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, log_date TEXT NOT NULL, amount_ml INTEGER NOT NULL CHECK(typeof(amount_ml)='integer' AND amount_ml BETWEEN 1 AND 2000), logged_at TEXT NOT NULL)")
                 db.execute("CREATE INDEX water_log_date ON water_log(log_date,id)")
                 db.execute('PRAGMA user_version=3')
+            # Independent additive table: older v3 clients can still open this database.
+            db.execute("CREATE TABLE IF NOT EXISTS task_notes(task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE, notes TEXT NOT NULL CHECK(length(notes)<=3000))")
     @contextmanager
     def connection(self):
         db = sqlite3.connect(self.path, timeout=5)
@@ -106,19 +110,33 @@ class TaskStore:
                 count(CASE WHEN t.archived=0 AND t.status!='done' THEN 1 END) AS pending
                 FROM projects p LEFT JOIN tasks t ON t.project_id=p.id
                 GROUP BY p.id ORDER BY p.name_key,p.id""")]
-    def add(self, description, due_date=None, priority='medium', status='todo', project_id=None):
+    @staticmethod
+    def validate_notes(notes):
+        if not isinstance(notes,str) or len(notes)>MAX_TASK_NOTES:
+            raise ValueError(f'Task notes must be text of at most {MAX_TASK_NOTES} characters.')
+        return notes.strip()
+    @staticmethod
+    def write_notes(db,task_id,notes):
+        if notes:
+            db.execute('INSERT INTO task_notes(task_id,notes) VALUES (?,?) ON CONFLICT(task_id) DO UPDATE SET notes=excluded.notes',(task_id,notes))
+        else:
+            db.execute('DELETE FROM task_notes WHERE task_id=?',(task_id,))
+    def add(self, description, due_date=None, priority='medium', status='todo', project_id=None, *, notes=''):
         desc,due,pri,stat=self.validate(description,due_date,priority,status)
-        stamp=now()
+        notes=self.validate_notes(notes);stamp=now()
         with self.connection() as db:
             self.check_project(db,project_id)
-            return db.execute('INSERT INTO tasks(description,due_date,priority,status,created_at,updated_at,completed_at,project_id) VALUES (?,?,?,?,?,?,?,?)',(desc,due,pri,stat,stamp,stamp,stamp if stat=='done' else None,project_id)).lastrowid
+            task_id=db.execute('INSERT INTO tasks(description,due_date,priority,status,created_at,updated_at,completed_at,project_id) VALUES (?,?,?,?,?,?,?,?)',(desc,due,pri,stat,stamp,stamp,stamp if stat=='done' else None,project_id)).lastrowid
+            self.write_notes(db,task_id,notes)
+            return task_id
     def get(self, task_id):
         with self.connection() as db:
             row=db.execute(PROJECT_SELECT+' WHERE t.id=?',(task_id,)).fetchone()
             if row is None: raise ValueError('Task not found.')
             return dict(row)
-    def update(self,task_id,description,due_date=None,priority='medium',status='todo',project_id=_KEEP_PROJECT):
+    def update(self,task_id,description,due_date=None,priority='medium',status='todo',project_id=_KEEP_PROJECT, *, notes=_KEEP_NOTES):
         desc,due,pri,stat=self.validate(description,due_date,priority,status)
+        if notes is not _KEEP_NOTES:notes=self.validate_notes(notes)
         stamp=now()
         with self.connection() as db:
             sql="UPDATE tasks SET description=?,due_date=?,priority=?,status=?,updated_at=?,completed_at=CASE WHEN ?='done' THEN COALESCE(completed_at,?) ELSE NULL END"
@@ -127,6 +145,7 @@ class TaskStore:
                 self.check_project(db,project_id);sql+=',project_id=?';params.append(project_id)
             cur=db.execute(sql+' WHERE id=? AND archived=0',(*params,task_id))
             if cur.rowcount!=1: raise ValueError('Active task not found.')
+            if notes is not _KEEP_NOTES:self.write_notes(db,task_id,notes)
     def set_status(self,task_id,status):
         if status not in STATUSES: raise ValueError('Invalid status.')
         stamp=now()
@@ -149,8 +168,8 @@ class TaskStore:
             sql+=' AND t.project_id=?';params.append(project_id)
         # Literal substring, not SQL wildcard search.
         if search:
-            sql+=" AND (instr(lower(t.description),lower(?))>0 OR instr(lower(COALESCE(p.name,'Unassigned')),lower(?))>0)"
-            params.extend([search.strip()]*2)
+            sql+=" AND (instr(lower(t.description),lower(?))>0 OR instr(lower(COALESCE(p.name,'Unassigned')),lower(?))>0 OR instr(lower(COALESCE(n.notes,'')),lower(?))>0)"
+            params.extend([search.strip()]*3)
         if due_filter in ('overdue','today','upcoming','attention'):
             target=day(for_day);cutoff=(date.fromisoformat(target)+timedelta(days=DEADLINE_DAYS)).isoformat()
             sql+=" AND t.status!='done'"
@@ -197,7 +216,7 @@ class TaskStore:
             db.execute('BEGIN')
             p=db.execute('SELECT * FROM daily_plans WHERE plan_date=?',(target,)).fetchone()
             if p is None:return None
-            result=dict(p);result['tasks']=[dict(r) for r in db.execute("SELECT t.*,i.rank,COALESCE(p.name,'Unassigned') AS project_name FROM daily_plan_items i JOIN tasks t ON t.id=i.task_id LEFT JOIN projects p ON p.id=t.project_id WHERE i.plan_date=? ORDER BY i.rank",(target,))];return result
+            result=dict(p);result['tasks']=[dict(r) for r in db.execute("SELECT t.*,i.rank,COALESCE(p.name,'Unassigned') AS project_name,COALESCE(n.notes,'') AS notes FROM daily_plan_items i JOIN tasks t ON t.id=i.task_id LEFT JOIN projects p ON p.id=t.project_id LEFT JOIN task_notes n ON n.task_id=t.id WHERE i.plan_date=? ORDER BY i.rank",(target,))];return result
     def save_plan(self,ids,limit=3,for_day=None):
         target=day(for_day);ids=list(ids)
         if type(limit) is not int or limit not in (3,5):raise ValueError('Choose top 3 or top 5.')

@@ -52,6 +52,7 @@ class Settings:
  evening_time:str=DEFAULT_EVENING_TIME
  morning_triggers:list[str]=field(default_factory=lambda:['startup','unlock','resume'])
  evening_triggers:list[str]=field(default_factory=lambda:['lock','logout','shutdown'])
+ water_celebrations:bool=True
  water_enabled:bool=True
  movement_enabled:bool=True
  water_serving_ml:int=250
@@ -70,7 +71,7 @@ class Settings:
    v=getattr(obj,key)
    if not isinstance(v,str) or v not in allowed:setattr(obj,key,default)
   if not isinstance(obj.monitor,str) or len(obj.monitor)>256:obj.monitor='cursor'
-  for key,default in [('dnd',False),('fullscreen',True),('quick_hotkey',True),('morning_enabled',True),('evening_enabled',True),('water_enabled',True),('movement_enabled',True)]:
+  for key,default in [('dnd',False),('fullscreen',True),('quick_hotkey',True),('morning_enabled',True),('evening_enabled',True),('water_enabled',True),('water_celebrations',True),('movement_enabled',True)]:
    if type(getattr(obj,key)) is not bool:setattr(obj,key,default)
   if type(obj.response_timeout) is not int or obj.response_timeout<0:obj.response_timeout=10
   else:obj.response_timeout=min(30,obj.response_timeout)

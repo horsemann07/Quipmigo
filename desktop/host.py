@@ -16,6 +16,7 @@ from .comedy import DesktopComedy
 from tasks.deadlines import deadline_preview
 from tasks.store import TaskStore, day
 from tasks.hydration import HydrationStore, water_label, liters
+from .celebration import WaterCelebration
 from .reminder_art import ReminderArtwork, WaterGauge
 from .tasks_ui import TaskPage, TaskDialog, PlanDialog, ReviewDialog, failure, ERRORS
 from tasks.reminders import Scheduler, ReviewStore, Reminder
@@ -66,6 +67,7 @@ def style(theme):
  QPushButton#navButton{{text-align:left;background:transparent;border:1px solid transparent;color:{muted};padding:9px 10px;font-weight:600;}}
  QPushButton#navButton:checked{{background:{'#253951' if dark else '#e0e2d6'};border:1px solid {'#405c80' if dark else '#bdc8b6'};color:{fg};}}
  QPushButton#navButton:hover{{background:{control};color:{fg};}}
+ QPlainTextEdit,QTextBrowser{{background:{panel};color:{fg};border:1px solid {edge};border-radius:8px;padding:7px;selection-background-color:#4356a8;selection-color:white;}}
  QTabWidget::pane{{border:0;}}
  QCheckBox{{spacing:8px;padding:3px 2px;}}
  QCheckBox::indicator,QListWidget::indicator{{width:18px;height:18px;image:url("{ui}/check-{'dark' if dark else 'light'}.png");}}
@@ -131,24 +133,26 @@ class ReminderPopup(QWidget):
   outer=QVBoxLayout(self);outer.setContentsMargins(0,0,0,0);self.panel=QFrame();self.panel.setObjectName('polishCard');outer.addWidget(self.panel);v=QVBoxLayout(self.panel);v.setContentsMargins(15,13,15,13);v.setSpacing(9);self.title=plain('WATER REMINDER','popupTitle');self.line=plain('','popupJoke');header=QHBoxLayout();header.addWidget(self.title,1);v.addLayout(header);self.water_summary=plain('','smallMuted');v.addWidget(self.water_summary);self.artwork=ReminderArtwork();v.addWidget(self.artwork);v.addWidget(self.line);self.deadline=plain('','smallMuted');self.deadline.setObjectName('deadlineDetails');self.deadline.hide();v.addWidget(self.deadline);self.row=QWidget();r=QHBoxLayout(self.row);r.setContentsMargins(0,0,0,0);r.setSpacing(7)
   self.done=button('Done',lambda:self.host.respond('done'),True);self.snooze=button('Snooze',lambda:self.host.respond('snooze'));self.dismiss=button('Dismiss',lambda:self.host.respond('defer' if self.host.scheduled and self.host.scheduled.event=='evening' else 'dismiss'))
   for b in (self.done,self.snooze,self.dismiss):b.setFocusPolicy(Qt.FocusPolicy.NoFocus);r.addWidget(b)
-  v.addWidget(self.row);self.hint=plain('Reminder','smallMuted');v.addWidget(self.hint)
+  v.addWidget(self.row);self.confirm_water=button('Log water (actual)',lambda:self.host.respond('log_water'),True);v.addWidget(self.confirm_water);self.confirm_water.hide();self.hint=plain('Reminder','smallMuted');v.addWidget(self.hint)
  def update_content(self,s,area):
   scheduled=self.host.scheduled
   event=s.get('event');event=event if event in COLORS else 'entertainment';c=accent(event,self.host.settings.theme);self.title.setStyleSheet(f'color:{c};');self.panel.setStyleSheet(f'QFrame#polishCard{{border:1px solid {c};border-radius:13px;}}');self.done.setText('Review tasks' if event=='evening' else 'Choose priorities' if event=='morning' else 'View tasks' if event=='deadline' else 'Done');self.done.setStyleSheet(f'background:{c};color:{"#101827" if self.host.settings.theme=="dark" else "white"};font-weight:700;')
   self.hint.setText((scheduled.date+' · Dismiss skips this reminder for that date') if scheduled and event in ('morning','evening') else ('Snooze: '+str(self.host.settings.snooze_minutes)+' active minutes') if scheduled else 'Preview · dismiss does not change daily status' if event in ('morning','evening') else 'Manual preview · timers unchanged')
-  self.title.setText('WALKING & STRETCHING' if event=='movement' and s['mode']=='talk' else str(s.get('title','')).upper());self.line.setText(str(s.get('line','')));self.row.setVisible(s['mode']=='talk');self.snooze.setVisible(event!='deadline');self.snooze.setEnabled(event not in ('entertainment','deadline'))
+  self.title.setText('WALKING & STRETCHING' if event=='movement' and s['mode']=='talk' else str(s.get('title','')).upper());self.line.setText(str(s.get('line','')));self.row.setVisible(s['mode']=='talk');self.snooze.setVisible(event!='deadline');self.snooze.setText(f'Snooze {self.host.settings.snooze_minutes} min');self.snooze.setEnabled(event not in ('entertainment','deadline'))
   self.dismiss.setText('Next lock/shutdown' if event=='evening' and scheduled else 'Dismiss')
-  if event=='evening':self.done.setText('Review');self.hint.setText(('Review '+scheduled.date+' · No auto-dismiss · Next lock/shutdown defers review') if scheduled else 'Preview · No auto-dismiss')
+  if event=='evening':self.done.setText('Review');self.snooze.setText(f'Snooze {self.host.settings.snooze_minutes} min');self.hint.setText(('Review '+scheduled.date+' · No auto-dismiss · Next lock/shutdown defers review') if scheduled else 'Preview · No auto-dismiss')
   review_day=scheduled.date if event=='evening' and scheduled and scheduled.date else day()
   try:total=self.host.hydration.summary(review_day)['total_ml']
   except ERRORS:log.exception('Water summary unavailable');total=None
   self.artwork.configure(event,total);self.artwork.setVisible(s['mode']=='talk' or event=='water')
   self.water_summary.setText(('Water today: ' if review_day==day() else 'Water on '+review_day+': ')+(water_label(total) if total is not None else 'Unavailable'))
-  self.water_summary.setVisible(event!='water')
+  self.water_summary.setVisible(True)
+  self.confirm_water.setVisible(event=='water' and s['mode']=='talk' and not scheduled)
+  self.confirm_water.setText(f'Log {self.host.water_amount} mL (actual)')
   if event=='water' and s['mode']=='talk':
    serving=self.host.water_amount if scheduled else self.host.settings.water_serving_ml
-   self.done.setText(f'Done +{serving} mL' if scheduled else 'Done')
-   self.hint.setText(f'Log {serving} mL when you press Done · Snooze/Dismiss log nothing' if scheduled else f'Preview · {serving} mL per serving · no water will be logged')
+   self.done.setText(f'Done +{serving} mL' if scheduled else 'Done (preview)')
+   self.hint.setText(f'Log {serving} mL when you press Done · Snooze/Dismiss log nothing' if scheduled else 'Preview Done logs nothing; use Log water to confirm actual intake.')
   if event=='water' and s['mode']=='reaction' and self.host.water_logged:self.hint.setText(f'{self.host.water_amount} mL added to today’s log')
   if event=='deadline':self.hint.setText('Daily deadline alert · completed tasks are excluded')
   details=deadline_preview(self.host.deadline_rows,self.host.deadline_day) if event in ('morning','deadline') and s['mode']=='talk' else ''
@@ -163,13 +167,14 @@ class Dashboard(QMainWindow):
   super().__init__();self.host=host;self.setWindowTitle(f'Quipmigo · {VERSION}');self.setWindowIcon(host.icon);self.resize(1120,730);self.setMinimumSize(940,650)
   main=QWidget();main.setObjectName('dashboard');self.setCentralWidget(main);outer=QHBoxLayout(main);outer.setContentsMargins(14,14,14,14);outer.setSpacing(12)
   nav=QFrame();nav.setObjectName('nav');nav.setFixedWidth(170);nv=QVBoxLayout(nav);nv.setContentsMargins(14,20,14,16);nv.setSpacing(9);nv.addWidget(plain('QUIPMIGO','sectionTitle'));nv.addSpacing(14);self.stack=QStackedWidget();outer.addWidget(nav);outer.addWidget(self.stack,1)
-  self.nav_buttons=[]
-  for i,name in enumerate(['⌂  Overview','✓  Tasks','✦  Character skills','⚙  Settings','◉  Diagnostics']):
+  # Preserve internal page IDs for tray actions and existing integrations.
+  self.nav_buttons=[None]*7
+  for i,name in [(0,'⌂  Overview'),(5,'◷  Reminders'),(1,'✓  Tasks'),(2,'✦  Character'),(6,'▤  Notes'),(3,'⚙  Settings'),(4,'◉  Diagnostics')]:
    b=button(name,lambda checked=False,i=i:self.stack.setCurrentIndex(i));b.setObjectName('navButton');b.setCheckable(True);
    if i==4:nv.addStretch()
-   nv.addWidget(b);self.nav_buttons.append(b)
+   nv.addWidget(b);self.nav_buttons[i]=b
   nv.addSpacing(6);nv.addWidget(plain('v'+VERSION,'smallMuted'));nv.addWidget(button('Hide to tray',self.close));nv.addWidget(button('Exit Quipmigo',host.quit))
-  self.status=plain('Ready','accent');self.backend=plain('Renderer not loaded','muted');self.status2=plain('No performance running','muted');self.home();self.tasks_page();self.character();self.settings_page();self.diagnostics();self.stack.currentChanged.connect(self.page_changed);self.page_changed(0);self.task_page.refresh()
+  self.status=plain('Ready','accent');self.backend=plain('Renderer not loaded','muted');self.status2=plain('No performance running','muted');self.reminder_checks={};self.home();self.tasks_page();self.character();self.settings_page();self.diagnostics();self.reminders_page();self.notes_page();self.stack.currentChanged.connect(self.page_changed);self.page_changed(0);self.task_page.refresh()
  def page_changed(self,i):
   for index,b in enumerate(self.nav_buttons):b.setChecked(index==i)
   if i in (0,1):self.task_page.refresh()
@@ -195,37 +200,53 @@ class Dashboard(QMainWindow):
   f,c=card('Water today');f.setObjectName('overviewCard');c.setContentsMargins(15,11,15,11);c.setSpacing(7);r=QHBoxLayout();r.setSpacing(10);self.water_art=WaterGauge();r.addWidget(self.water_art);n=QVBoxLayout();n.setSpacing(1);self.water_amount_label=plain('0 L','waterMetric');n.addWidget(self.water_amount_label);self.water_ml_label=plain('0 mL','muted');n.addWidget(self.water_ml_label);self.water_total=plain('0 servings','smallMuted');n.addWidget(self.water_total);r.addLayout(n,1);c.addLayout(r)
   r=QHBoxLayout();r.setSpacing(7);self.water_log=button('Log water',self.host.log_water,True);self.water_undo=button('Undo',self.host.undo_water);r.addWidget(self.water_log);r.addWidget(self.water_undo);r.addStretch();c.addLayout(r);top.addWidget(f,1);v.addLayout(top)
   heading=QHBoxLayout();heading.addWidget(plain('Reminders','sectionTitle'));heading.addStretch();heading.addWidget(button('Schedule settings',lambda:self.open_schedule_settings()));v.addLayout(heading)
-  self.reminder_rows={};self.reminder_toggles={};g=QGridLayout();g.setContentsMargins(0,0,0,0);g.setHorizontalSpacing(12);g.setVerticalSpacing(10)
-  for i,(event,name) in enumerate([('water','Water'),('movement','Walking & stretching'),('morning','Morning planning'),('evening','Evening review')]):
-   widget=ReminderCard(event,name,self.host,compact=True);g.addWidget(widget,i//2,i%2);self.reminder_rows[event]=widget;self.reminder_toggles[event]=widget.toggle
-  g.setColumnStretch(0,1);g.setColumnStretch(1,1);v.addLayout(g)
-  f,c=card('Actions');f.setObjectName('overviewCard');c.setContentsMargins(15,11,15,11);c.setSpacing(7);r=QHBoxLayout();r.setSpacing(7);self.preview_event=combo({'water':'Water','movement':'Walk / stretch','morning':'Morning','evening':'Evening','entertainment':'Surprise me'},'water');self.preview_event.setMaximumWidth(145);r.addWidget(self.preview_event);r.addWidget(button('Preview',lambda:self.host.start(self.preview_event.currentData())));r.addWidget(button('Stop',self.host.stop));r.addStretch();r.addWidget(button('Review now',self.host.manual_review));r.addWidget(button('Review && lock',self.host.review_and_lock));c.addLayout(r)
+  self.reminder_rows={};self.reminder_toggles={};self.add_reminder_cards(v,self.reminder_rows)
+  self.reminder_toggles={event:widget.toggle for event,widget in self.reminder_rows.items()}
+  f,c=card('Status');f.setObjectName('overviewCard');c.setContentsMargins(15,11,15,11)
   r=QHBoxLayout();r.addWidget(self.status,1);r.addWidget(self.backend);c.addLayout(r);v.addWidget(f);v.addStretch()
+ def add_reminder_cards(self,v,rows):
+  g=QGridLayout();g.setContentsMargins(0,0,0,0);g.setHorizontalSpacing(12);g.setVerticalSpacing(10)
+  for i,(event,name) in enumerate([('water','Water'),('movement','Walking & stretching'),('morning','Morning planning'),('evening','Evening review')]):
+   widget=ReminderCard(event,name,self.host,compact=True);g.addWidget(widget,i//2,i%2);rows[event]=widget
+  g.setColumnStretch(0,1);g.setColumnStretch(1,1);v.addLayout(g)
  def update_task_metrics(self,stats,plan):
   for k,l in self.task_metrics.items():l.setText(str(stats[k]))
   self.task_overview.setText('No priorities selected today' if not plan else f"Today: {sum(t['status']=='done' for t in plan['tasks'])}/{len(plan['tasks'])} priorities done")
  def open_schedule_settings(self):
-  self.stack.setCurrentIndex(3);self.settings_tabs.setCurrentIndex(1)
+  self.stack.setCurrentIndex(5);self.reminder_tabs.setCurrentIndex(2)
  def tasks_page(self):
   v=self.page('','',scrollable=False);self.task_page=TaskPage(self.host);v.addWidget(self.task_page,1)
  def character(self):
   v=self.page('Character & skills');f,c=card('Performance controls');self.entrance=combo(SKILLS,self.host.settings.entrance);self.speed=combo(SPEEDS,self.host.settings.speed);self.language=combo(LANGUAGES,self.host.settings.language);self.humour=combo(HUMOURS,self.host.settings.humour)
-  grid=QGridLayout();grid.setHorizontalSpacing(18);grid.setVerticalSpacing(12)
+  self.character_choice=combo({'spider':'Spider-Man (current character)'},'spider')
+  grid=QGridLayout();grid.setHorizontalSpacing(18);grid.setVerticalSpacing(12);grid.addWidget(plain('Character'),0,0);grid.addWidget(self.character_choice,0,1)
   for i,(label,key,widget) in enumerate([('Entrance','entrance',self.entrance),('Playback speed','speed',self.speed),('Dialogue language','language',self.language),('Humour','humour',self.humour)]):
-   grid.addWidget(plain(label),i,0);grid.addWidget(widget,i,1);widget.currentIndexChanged.connect(lambda _,key=key,widget=widget:self.host.change(key,widget.currentData()))
+   grid.addWidget(plain(label),i+1,0);grid.addWidget(widget,i+1,1);widget.currentIndexChanged.connect(lambda _,key=key,widget=widget:self.host.change(key,widget.currentData()))
   grid.setColumnMinimumWidth(0,145);grid.setColumnStretch(1,1);c.addLayout(grid)
-  r=QHBoxLayout();r.addStretch();r.addWidget(button('Preview selected skill',lambda:self.host.start('water'),True));c.addLayout(r);v.addWidget(f);v.addStretch()
+  r=QHBoxLayout();r.addStretch();r.addWidget(button('Preview selected skill',lambda:self.host.start('water'),True));c.addLayout(r);v.addWidget(f)
+  f,c=card('Actions');r=QHBoxLayout();self.preview_event=combo({'water':'Water','movement':'Walk / stretch','morning':'Morning','evening':'Evening','entertainment':'Surprise me'},'water');r.addWidget(self.preview_event,1);r.addWidget(button('Preview',lambda:self.host.start(self.preview_event.currentData()),True));r.addWidget(button('Stop',self.host.stop));c.addLayout(r);v.addWidget(f);v.addStretch()
+ def notes_page(self):
+  v=self.page('Notes');v.addWidget(plain('Coming later.','muted'));v.addStretch()
  def settings_page(self):
-  v=self.page('Settings','Changes are saved automatically.');self.settings_tabs=QTabWidget();self.settings_tabs.setDocumentMode(True);v.addWidget(self.settings_tabs,1);self.reminder_checks={}
+  v=self.page('Settings','Changes are saved automatically.');self.settings_tabs=QTabWidget();self.settings_tabs.setDocumentMode(True);v.addWidget(self.settings_tabs,1)
+  p=QWidget();general=QVBoxLayout(p);general.setContentsMargins(0,10,0,5);general.setSpacing(12);self.settings_tabs.addTab(p,'General')
+  self.general_controls(general)
+ def reminders_page(self):
+  v=self.page('Reminders');self.reminder_tabs=QTabWidget();self.reminder_tabs.setDocumentMode(True);v.addWidget(self.reminder_tabs,1)
   def tab(name):
-   p=QWidget();l=QVBoxLayout(p);l.setContentsMargins(0,10,0,5);l.setSpacing(12);self.settings_tabs.addTab(p,name);return l
+   p=QWidget();l=QVBoxLayout(p);l.setContentsMargins(0,10,0,5);l.setSpacing(12);self.reminder_tabs.addTab(p,name);return l
   def toggle(key,name,layout):
    w=QCheckBox(name);w.setChecked(getattr(self.host.settings,key));w.toggled.connect(lambda value:self.host.change(key,value));layout.addWidget(w);self.reminder_checks[key]=w;return w
   def spin(key,title,maxval,unit,layout,step=1):
    w=QSpinBox();w.setRange(1,maxval);w.setSuffix(' '+unit);w.setSingleStep(step);w.setValue(getattr(self.host.settings,key));w.setMaximumWidth(125);w.valueChanged.connect(lambda val:self.host.change(key,val));r=QHBoxLayout();r.addWidget(plain(title),1);r.addWidget(w);layout.addLayout(r);return w
+  live=tab('Status');self.reminder_page_rows={};self.add_reminder_cards(live,self.reminder_page_rows)
+  f,c=card('Water today');r=QHBoxLayout();self.reminder_water_total=plain('0 L','waterMetric');r.addWidget(self.reminder_water_total,1);self.reminder_water_log=button('Log water',self.host.log_water,True);self.reminder_water_undo=button('Undo',self.host.undo_water);r.addWidget(self.reminder_water_log);r.addWidget(self.reminder_water_undo);c.addLayout(r);live.addWidget(f)
+  r=QHBoxLayout();r.addWidget(button('Plan today',self.host.choose_plan));r.addWidget(button('Review now',self.host.manual_review));r.addWidget(button('Review && lock',self.host.review_and_lock));live.addLayout(r);live.addStretch()
   breaks=tab('Break timers');row=QHBoxLayout();row.setSpacing(12)
-  f,c=card('Hydration & movement');toggle('water_enabled','Water reminders',c);spin('water_minutes','Reminder interval',180,'min',c);self.water_serving=spin('water_serving_ml','Amount per Done',2000,'mL',c,25);c.addWidget(plain('Records only the amount you confirm.','smallMuted'));c.addSpacing(12);toggle('movement_enabled','Walking & stretching',c);spin('movement_minutes','Reminder interval',240,'min',c);c.addWidget(plain('Five inactive minutes reset the movement timer.','smallMuted'));c.addStretch();row.addWidget(f,1)
-  f,c=card('Response behavior');spin('snooze_minutes','Snooze duration',30,'min',c);self.timeout=TimeoutControl(self.host.settings.response_timeout);self.timeout.setToolTip('Applies to other reminders. Evening review always waits for your response.');self.timeout.valueChanged.connect(lambda val:self.host.change('response_timeout',val));c.addWidget(self.timeout);c.addStretch();row.addWidget(f,1);breaks.addLayout(row);breaks.addStretch()
+  f,c=card('Hydration & movement');toggle('water_enabled','Water reminders',c);toggle('water_celebrations','Water milestone celebrations',c);spin('water_minutes','Reminder interval',180,'min',c);self.water_serving=spin('water_serving_ml','Amount per Done',2000,'mL',c,25);c.addWidget(plain('Records only the amount you confirm.','smallMuted'));c.addSpacing(12);toggle('movement_enabled','Walking & stretching',c);spin('movement_minutes','Reminder interval',240,'min',c);c.addWidget(plain('Five inactive minutes reset the movement timer.','smallMuted'));c.addStretch();row.addWidget(f,1)
+  f,c=card('Response behavior');spin('snooze_minutes','Snooze duration',30,'min',c);self.timeout=TimeoutControl(self.host.settings.response_timeout);self.timeout.setToolTip('Applies to other reminders. Evening review always waits for your response.');self.timeout.valueChanged.connect(lambda val:self.host.change('response_timeout',val));c.addWidget(self.timeout)
+  self.dnd=QCheckBox('Do not disturb');self.dnd.setChecked(self.host.settings.dnd);self.dnd.toggled.connect(lambda val:self.host.change('dnd',val));c.addWidget(self.dnd)
+  self.fullscreen=QCheckBox('Suppress over full-screen apps');self.fullscreen.setChecked(self.host.settings.fullscreen);self.fullscreen.toggled.connect(lambda val:self.host.change('fullscreen',val));c.addWidget(self.fullscreen);c.addStretch();row.addWidget(f,1);breaks.addLayout(row);breaks.addStretch()
   daily=tab('Daily schedule');row=QHBoxLayout();row.setSpacing(12);self.daily_clocks={};self.trigger_checks={}
   for event,title in [('morning','Morning planning'),('evening','Evening review')]:
    f,c=card(title);c.setSpacing(6);toggle(event+'_enabled','Enabled',c)
@@ -240,11 +261,11 @@ class Dashboard(QMainWindow):
    else:c.addWidget(plain('Only end-of-session events at or after the selected time qualify.','smallMuted'))
    c.addStretch();row.addWidget(f,1)
   daily.addLayout(row);daily.addWidget(plain('Use Review & lock for a review before locking. Normal Windows lock, sign-out and shutdown queue it for the next session. Evening reviews never auto-dismiss.','muted'));daily.addStretch()
-  general=tab('General');row=QHBoxLayout();row.setSpacing(12)
-  f,c=card('Appearance & interruptions');self.theme=combo({'dark':'Dark','light':'Light'},self.host.settings.theme);self.theme.currentIndexChanged.connect(lambda _:self.host.change('theme',self.theme.currentData()));c.addWidget(plain('Theme'));c.addWidget(self.theme)
+ def general_controls(self,general):
+  row=QHBoxLayout();row.setSpacing(12)
+  f,c=card('Appearance & display');self.theme=combo({'dark':'Dark','light':'Light'},self.host.settings.theme);self.theme.currentIndexChanged.connect(lambda _:self.host.change('theme',self.theme.currentData()));c.addWidget(plain('Theme'));c.addWidget(self.theme)
   self.monitor=combo(self.host.monitors(),self.host.settings.monitor);self.monitor.currentIndexChanged.connect(lambda _:self.host.change('monitor',self.monitor.currentData()));c.addWidget(plain('Display for next performance'));c.addWidget(self.monitor)
-  self.dnd=QCheckBox('Do not disturb');self.dnd.setChecked(self.host.settings.dnd);self.dnd.toggled.connect(lambda val:self.host.change('dnd',val));c.addWidget(self.dnd)
-  self.fullscreen=QCheckBox('Suppress over full-screen apps');self.fullscreen.setChecked(self.host.settings.fullscreen);self.fullscreen.toggled.connect(lambda val:self.host.change('fullscreen',val));c.addWidget(self.fullscreen);c.addStretch();row.addWidget(f,1)
+  c.addStretch();row.addWidget(f,1)
   f,c=card('Windows integration');self.autostart=QCheckBox('Start at Windows sign-in');self.autostart.setEnabled(sys.platform=='win32');self.autostart.setChecked(startup_enabled());self.autostart.toggled.connect(self.host.toggle_startup);c.addWidget(self.autostart)
   self.quick_hotkey=QCheckBox('Enable global quick-task shortcut');self.quick_hotkey.setChecked(self.host.settings.quick_hotkey);self.quick_hotkey.setEnabled(sys.platform=='win32');self.quick_hotkey.toggled.connect(lambda val:self.host.change('quick_hotkey',val));c.addWidget(self.quick_hotkey)
   mod,key=hotkey_parts(self.host.settings.hotkey_chord);self.hotkey_mod=combo({k:k for k in HOTKEY_MODIFIERS},mod);self.hotkey_key=combo({k:k for k in HOTKEY_KEYS},key);r=QHBoxLayout();r.addWidget(self.hotkey_mod,1);r.addWidget(self.hotkey_key);c.addLayout(r)
@@ -268,7 +289,7 @@ class Dashboard(QMainWindow):
 
 class Host:
  def __init__(self,app,data,cpu=False,safe=False):
-  self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=QSystemTrayIcon.isSystemTrayAvailable()
+  self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.water_milestone=0;self.celebration=None;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=QSystemTrayIcon.isSystemTrayAvailable()
   self.reclaim_timer=QTimer();self.reclaim_timer.setSingleShot(True);self.reclaim_timer.setInterval(90000);self.reclaim_timer.timeout.connect(self.reclaim_overlay);self.timer=QTimer();self.timer.setInterval(200);self.timer.timeout.connect(self.poll);self.popup=ReminderPopup(self);self.dashboard=Dashboard(self);self.dashboard.task_page.refresh();self.tray=None;self.tray_hover=None;self.dnd_action=None;self.quick_action=None;self.last_idle=None;self.last_blocked=False
   if self.tray_available:
    self.tray=QSystemTrayIcon(self.icon,app);self.tray.setToolTip('Quipmigo · running in background');self.menu=QMenu();self.menu.aboutToShow.connect(lambda:self.refresh_reminders())
@@ -279,7 +300,7 @@ class Host:
 
   self.hotkey=QuickHotkey(self.dashboard,self.quick_task,self.settings.quick_hotkey and not self.safe,self.settings.hotkey_chord);self.apply_theme();self.status('Running in background' if self.tray_available else 'System tray unavailable — dashboard mode');
   if sys.platform=='win32' and self.settings.quick_hotkey and not self.hotkey.registered:self.status('Quick task shortcut unavailable — use tray menu')
-  app.screenRemoved.connect(lambda *_:self.stop() if self.busy else None)
+  app.screenRemoved.connect(lambda *_:self.stop() if self.busy or self.celebration else None)
   self.session_events=SessionEvents(self.dashboard,self.session_changed,enabled=not self.safe);self.schedule_timer=QTimer();self.schedule_timer.setInterval(5000);self.schedule_timer.timeout.connect(self.schedule_tick);self.schedule_timer.start()
   local=datetime.now();self.scheduler.observe_session(local);self.last_schedule_day=local.date().isoformat();self.refresh_hotkey();self.refresh_reminders()
   if self.safe:self.status("Safe mode: native shortcut/session events and custom tray hover disabled")
@@ -307,6 +328,7 @@ class Host:
    widget=self.dashboard.reminder_checks[key]
    if widget.isChecked()!=value:widget.blockSignals(True);widget.setChecked(value);widget.blockSignals(False)
    if not value and self.scheduled and self.scheduled.event==key.removesuffix('_enabled'):self.stop()
+  if key=='water_celebrations' and not value and self.celebration:self.celebration.close()
   if key=='dnd':
    for widget in (self.dashboard.dnd,self.dnd_action):
     if widget is not None and widget.isChecked()!=value:widget.blockSignals(True);widget.setChecked(value);widget.blockSignals(False)
@@ -329,8 +351,11 @@ class Host:
    rows=overview(self.scheduler,self.settings,local,self.last_idle,db,self.last_blocked or self.settings.dnd,time.monotonic())
    water=self.hydration.summary(local.date().isoformat())
    total=water['total_ml'];self.dashboard.water_art.configure('water',total);self.dashboard.water_amount_label.setText(liters(total)+' L');self.dashboard.water_ml_label.setText(f'{total:,} mL recorded');self.dashboard.water_total.setText(f"{water['entries']} serving(s) · {self.settings.water_serving_ml} mL/Done");self.dashboard.water_log.setText(f'Log {self.settings.water_serving_ml} mL');self.dashboard.water_undo.setEnabled(water['entries']>0)
+   self.dashboard.reminder_water_total.setText(liters(total)+' L · '+f'{total:,} mL');self.dashboard.reminder_water_log.setText(f'Log {self.settings.water_serving_ml} mL');self.dashboard.reminder_water_undo.setEnabled(water['entries']>0)
+   if self.review_dialog:
+    review_water=self.hydration.summary(self.review_dialog.for_day)['total_ml'];self.review_dialog.water_total_label.setText('Water logged on this day: '+water_label(review_water))
    for event,row in rows.items():
-    self.dashboard.reminder_rows[event].update_row(row)
+    self.dashboard.reminder_rows[event].update_row(row);self.dashboard.reminder_page_rows[event].update_row(row)
    if self.tray:
     self.stop_action.setVisible(self.busy)
     if self.tray_hover:self.tray_hover.update_rows(rows,self.settings.theme,tray_text(rows))
@@ -338,9 +363,17 @@ class Host:
   except ERRORS:log.exception('Reminder overview unavailable')
  def log_water(self,checked=False):
   try:
-   self.hydration.record(self.settings.water_serving_ml)
+   result=self.hydration.record_with_milestone(self.settings.water_serving_ml)
    self.refresh_reminders()
+   self.show_water_celebration(result.milestone_ml)
   except ERRORS:log.exception('Water log failed');self.status('Water could not be saved')
+ def show_water_celebration(self,ml):
+  if not ml or self.quitting or self.scheduler.locked or not self.settings.water_celebrations or blocked(self.settings,self.busy,fullscreen_active()) or self.celebration:return
+  if self.plan_dialog or self.review_dialog or self.task_dialog:return
+  screen=self.choose_screen()
+  if screen is None:return
+  self.celebration=WaterCelebration(screen,ml);self.celebration.destroyed.connect(self.celebration_closed);self.celebration.show()
+ def celebration_closed(self,*_):self.celebration=None
  def undo_water(self,checked=False):
   if QMessageBox.question(self.dashboard,'Undo water log','Remove your most recent water entry for today?')!=QMessageBox.StandardButton.Yes:return
   try:self.hydration.undo_last();self.refresh_reminders()
@@ -381,6 +414,7 @@ class Host:
  def plan_closed(self,result,scheduled=False):
   d=self.plan_dialog
   if d and scheduled and not self.quitting and result==0:self.skip_daily(Reminder('morning',d.for_day))
+  if d and not self.quitting and result==PlanDialog.SNOOZE:self.scheduler.retry[Reminder('morning',d.for_day)]=time.monotonic()+self.settings.snooze_minutes*60
   self.plan_dialog=None;self.dashboard.task_page.refresh();self.refresh_reminders()
   if d:d.deleteLater()
  def manual_review(self,checked=False):
@@ -457,7 +491,7 @@ class Host:
   local=datetime.now();date=local.date().isoformat()
   try:
    if date!=self.last_schedule_day:self.last_schedule_day=date;self.dashboard.task_page.refresh()
-   blocked_now=bool(self.busy or self.task_dialog or self.plan_dialog or self.review_dialog or self.after_performance or blocked(self.settings,False,fullscreen_active()))
+   blocked_now=bool(self.busy or self.celebration or self.task_dialog or self.plan_dialog or self.review_dialog or self.after_performance or blocked(self.settings,False,fullscreen_active()))
    idle=idle_seconds();self.last_idle=idle;self.last_blocked=blocked_now
    # One lightweight transaction reads actual plan, review and last-shown metadata.
    self.scheduler.observe_session(local)
@@ -491,19 +525,19 @@ class Host:
    self.profile=QWebEngineProfile('QuipmigoLocal',self.app);self.profile.setPersistentStoragePath(str(self.data/'web-storage'));self.profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.NoCache);self.profile.downloadRequested.connect(lambda request:request.cancel());self.policy=LocalOnly(ROOT/'assets/desktop_overlay.html',self.profile);self.profile.setUrlRequestInterceptor(self.policy)
   self.overlay=Overlay(self.profile,self.policy,self.cpu);self.overlay.loaded.connect(self.loaded);self.overlay.failed.connect(self.renderer_failed);self.ready=False
  def start_deadlines(self,rows,for_day):
-  if blocked(self.settings,self.busy,fullscreen_active()) or not rows:return False
+  if blocked(self.settings,bool(self.busy or self.celebration),fullscreen_active()) or not rows:return False
   self.screen=self.choose_screen()
   if self.screen is None:return False
   self.area=self.screen.availableGeometry();self.generation+=1;self.busy=True;self.fallback=True;self.responding=False;self.scheduled=None;self.after_performance=None;self.popup_key=None;self.payload={'event':'deadline'};self.deadline_rows=rows;self.deadline_day=for_day;self.talk_since=time.monotonic();self.phase='talk';self.popup.update_content({'mode':'talk','event':'deadline','title':'Upcoming deadlines','line':'A few tasks need your attention.','root':{'x':.5,'y':.65}},self.area);self.mark_deadlines_shown();self.timer.start();self.status('Deadline reminder');return True
  def start(self,event,scheduled=None):
-  reason=blocked(self.settings,self.busy,fullscreen_active())
+  reason=blocked(self.settings,bool(self.busy or self.celebration),fullscreen_active())
   if reason:self.status(reason);return False
   if not verify_runtime(ROOT):self.status('Renderer integrity check failed — re-extract the release');return False
   self.screen=self.choose_screen()
   if self.screen is None:self.status('No screen available');return False
   self.deadline_day=(scheduled.date if scheduled else datetime.now().date().isoformat()) if event=='morning' else None
   self.deadline_rows=self.tasks.due_soon(self.deadline_day) if event=='morning' else []
-  self.water_logged=False;self.water_amount=self.settings.water_serving_ml;self.water_receipt=uuid4().hex if event=='water' and scheduled else None
+  self.water_logged=False;self.water_milestone=0;self.water_amount=self.settings.water_serving_ml;self.water_receipt=uuid4().hex if event=='water' else None
   self.main_joke=self.comedy.pick(event,self.settings.language,self.settings.humour)
   self.area=self.screen.availableGeometry();self.generation+=1;gen=self.generation;self.busy=True;self.seen_active=False;self.started=time.monotonic();self.last_snapshot=self.started;self.phase_since=self.started;self.phase="loading";self.fallback=False;self.responding=False;self.talk_since=None;self.popup_key=None;self.payload=self.settings.request(event);self.payload['joke_id']=self.main_joke['id'];self.scheduled=scheduled;self.shown_recorded=False;self.status('Starting '+EVENTS[event]);self.ensure_overlay();self.overlay.setGeometry(self.area);self.overlay.show();self.overlay.raise_();self.timer.start()
   if self.ready:QTimer.singleShot(120,lambda:self.begin(gen))
@@ -580,6 +614,10 @@ class Host:
   self.fallback=True;self.backend='Native fallback';self.talk_since=None;self.status(reason+' — showing reminder without animation')
   self.popup.update_content({'mode':'talk','event':self.payload['event'],'title':EVENTS[self.payload['event']],'line':self.main_joke['text'] if self.main_joke else fallback_line(ROOT/'assets/desktop_overlay.html',self.payload),'root':{'x':.5,'y':.65}},self.area);self.talk_since=time.monotonic();self.record_reminder_shown()
  def respond(self,action):
+  explicit_water=action=='log_water' and self.payload and self.payload.get('event')=='water'
+  if action=='log_water':
+   if not explicit_water:return
+   action='done'
   if self.busy and self.payload and self.payload.get('event')=='deadline':
    if action in ('done','dismiss'):
     self.finish()
@@ -593,9 +631,9 @@ class Host:
   if self.busy and (self.ready or self.fallback) and not self.responding and action in ('done','snooze','dismiss'):
    # Record exactly once for an actual scheduled water reminder, before its
    # scheduler acknowledgement. Manual animation previews never alter intake.
-   if action=='done' and self.scheduled and self.scheduler.inflight and self.scheduled.event=='water' and self.water_receipt:
+   if action=='done' and self.water_receipt and (explicit_water or (self.scheduled and self.scheduled.event=='water')):
     try:
-     self.hydration.record(self.water_amount,receipt=self.water_receipt);self.water_logged=True
+     result=self.hydration.record_with_milestone(self.water_amount,receipt=self.water_receipt);self.water_logged=True;self.water_milestone=max(self.water_milestone,result.milestone_ml);self.refresh_reminders()
     except ERRORS:
      log.exception('Water log failed');self.popup.hint.setText('Water could not be saved. Retry Done or Dismiss.');self.talk_since=time.monotonic();return
    self.responding=True;self.phase='responding';self.phase_since=time.monotonic()
@@ -624,7 +662,10 @@ class Host:
    if item.event=='morning':self.choose_plan(for_day=item.date,scheduled=self.followup_scheduled)
    else:self.open_review(item.date,scheduled=self.followup_scheduled)
   self.status('Ready · idle rendering stopped');self.refresh_reminders()
+  milestone=self.water_milestone;self.water_milestone=0
+  if allow_followup:self.show_water_celebration(milestone)
  def stop(self):
+  if self.celebration:self.celebration.close()
   if self.busy:
    self.finish(False)
    if self.overlay:self.reclaim_overlay()
