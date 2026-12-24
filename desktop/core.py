@@ -7,7 +7,7 @@ ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
 SKILLS={'random':'Surprise me (shuffle)', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics'}
 EVENTS={'water':'Water reminder','morning':'Morning task planning','evening':'Evening task review','movement':'Walking / stretching reminder','entertainment':'Just for fun'}
 LANGUAGES={'all':'English + Hinglish','en':'English','hi-Latn':'Hinglish'}
-HUMOURS={'all':'Mixed comedy','friendly':'Jokes / playful','savage':'Roast / savage'}
+HUMOURS={'smart':'All / Smart Mix','all':'Mixed comedy','friendly':'Jokes / playful','savage':'Roast / savage'}
 SPEEDS={'0.5':'Half speed','1':'Normal','2':'Double speed'}
 HOTKEY_MODIFIERS={'Ctrl+Alt':0x0002|0x0001,'Ctrl+Shift':0x0002|0x0004,'Ctrl+Alt+Shift':0x0002|0x0001|0x0004}
 HOTKEY_KEYS={**{k:ord(k) for k in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'},**{f'F{i}':0x6F+i for i in range(1,13)}}
@@ -38,7 +38,7 @@ class Settings:
  theme:str='dark'
  entrance:str='random'
  language:str='all'
- humour:str='all'
+ humour:str='smart'
  speed:str='1'
  monitor:str='cursor'
  dnd:bool=False
@@ -67,7 +67,7 @@ class Settings:
   except (OSError,ValueError):return cls()
   if not isinstance(d,dict):return cls()
   obj=cls(**{f.name:d[f.name] for f in fields(cls) if f.name in d})
-  for key,allowed,default in [('theme',('dark','light'),'dark'),('entrance',SKILLS,'random'),('language',LANGUAGES,'all'),('humour',HUMOURS,'all'),('speed',SPEEDS,'1')]:
+  for key,allowed,default in [('theme',('dark','light'),'dark'),('entrance',SKILLS,'random'),('language',LANGUAGES,'all'),('humour',HUMOURS,'smart'),('speed',SPEEDS,'1')]:
    v=getattr(obj,key)
    if not isinstance(v,str) or v not in allowed:setattr(obj,key,default)
   if not isinstance(obj.monitor,str) or len(obj.monitor)>256:obj.monitor='cursor'

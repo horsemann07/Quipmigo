@@ -64,22 +64,32 @@ class DesktopComedy:
                     pass
 
     def pick(self, event, language='all', humour='all', source_event=None):
-        if event not in EVENTS or language not in ('all','en','hi-Latn') or humour not in ('all','friendly','savage'):
+        if event not in EVENTS or language not in ('all','en','hi-Latn') or humour not in ('smart','all','friendly','savage'):
             raise ValueError('Invalid dialogue filter')
         pool = [r for r in self.rows if r['event'] == event
                 and (language == 'all' or r['language'] == language)
-                and (humour == 'all' or r['level'] == humour)]
+                and (humour in ('smart','all') or r['level'] == humour)]
         if not pool:
             raise ValueError('No matching dialogue')
         if source_event:
             self.snoozes[source_event] = self.snoozes.get(source_event, 0) + 1 if event == 'snooze' else 0
-            if event == 'snooze' and self.snoozes[source_event] >= 2 and humour != 'friendly':
+            if event == 'snooze' and self.snoozes[source_event] >= 2 and humour in ('all','savage'):
                 pool = [r for r in pool if r['level'] == 'savage'] or pool
         seen = self.history.get(event, [])
         positions = {key: index for index, key in enumerate(seen)}
         unused = [r for r in pool if r['id'] not in positions]
         # A random order for the first pass, then oldest first. Never reset the
         # whole bag at the cycle boundary (which could repeat recent jokes).
+        if unused and humour == 'smart':
+            # Diversify style, tone and language using recent event-specific
+            # dialogue, without narrowing the available pool permanently.
+            by_id = {r['id']: r for r in self.rows if r['event'] == event}
+            recent = [by_id[x] for x in seen[-6:] if x in by_id]
+            def score(r):
+                return sum((i+1)*sum(r[k]==old[k] for k in ('style','level','language'))
+                           for i,old in enumerate(recent))
+            best = min(map(score,unused))
+            unused = [r for r in unused if score(r)==best]
         row = self.rng.choice(unused) if unused else min(pool, key=lambda r: positions[r['id']])
         self.history[event] = [x for x in seen if x != row['id']] + [row['id']]
         self.save()

@@ -159,12 +159,12 @@ interactive in a separate native popup. Stop performance ends the experience.
 See the [Performance Lab](../playground/Spider-Man-Cinematic.html) for
 historical local animation previews.
 
-The 540 active dialogue entries include 500 supplied one-liners and 40
+The 1,040 active dialogue entries include the original 500 supplied one-liners, 500 additional dialogues and 40
 response reactions. The source categories are water, walking, stretching,
 morning, pending tasks, procrastination, deadlines, corporate life,
-programming and random roasts (50 each). The final five of those ten main
+programming and random roasts. The final five of those ten main
 categories support manual entertainment, not independent automatic monitoring
-triggers. The desktop rotates eligible choices before reuse and persists
+triggers. Under Character, tick English and/or Hinglish, and Jokes / playful and/or Roast / savage. Select all enables both options in either group. At least one option stays selected. When both humour types are selected, enable Smart Mix for varied styles, tones and languages or disable it for regular Mixed Comedy. Existing saved modes are preserved. The desktop rotates eligible choices before reuse and persists
 recent IDs across restarts; narrower language/humour pools and response pools
 may repeat sooner. The same chosen ID is passed to the renderer and fallback.
 Use the [offline Comedy Lab](../playground/Comedy-Lab.html) for reviewing the

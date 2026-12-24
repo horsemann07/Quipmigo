@@ -121,9 +121,9 @@ class DesktopRotationTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.history = Path(self.tmp.name) / 'history.json'
 
-    def test_all_540_entries_and_second_cycle_no_recent_repeat(self):
+    def test_all_1040_entries_and_second_cycle_no_recent_repeat(self):
         a = DesktopComedy(RENDERER,self.history,seed=4)
-        self.assertEqual(len(a.rows),540)
+        self.assertEqual(len(a.rows),1040)
         expected = collections.Counter(r['event'] for r in a.rows)
         for event,count in expected.items():
             first = [a.pick(event)['id'] for _ in range(count//2)]

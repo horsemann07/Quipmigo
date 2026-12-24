@@ -13,6 +13,7 @@ from .windows import fullscreen_active,startup_enabled,set_startup,lock_workstat
 from .release import local_renderer_allowed,verify_runtime
 from .recovery import decode_snapshot,recovery_reason,fallback_line
 from .comedy import DesktopComedy
+from .filter_controls import DialogueChecklist
 from tasks.deadlines import deadline_preview
 from tasks.store import TaskStore, day
 from tasks.hydration import HydrationStore, water_label, liters
@@ -217,11 +218,13 @@ class Dashboard(QMainWindow):
  def tasks_page(self):
   v=self.page('','',scrollable=False);self.task_page=TaskPage(self.host);v.addWidget(self.task_page,1)
  def character(self):
-  v=self.page('Character & skills');f,c=card('Performance controls');self.entrance=combo(SKILLS,self.host.settings.entrance);self.speed=combo(SPEEDS,self.host.settings.speed);self.language=combo(LANGUAGES,self.host.settings.language);self.humour=combo(HUMOURS,self.host.settings.humour)
+  v=self.page('Character & skills');f,c=card('Performance controls');self.entrance=combo(SKILLS,self.host.settings.entrance);self.speed=combo(SPEEDS,self.host.settings.speed);self.language=DialogueChecklist(self.host.settings.language);self.humour=DialogueChecklist(self.host.settings.humour,humour=True)
   self.character_choice=combo({'spider':'Spider-Man (current character)'},'spider')
   grid=QGridLayout();grid.setHorizontalSpacing(18);grid.setVerticalSpacing(12);grid.addWidget(plain('Character'),0,0);grid.addWidget(self.character_choice,0,1)
   for i,(label,key,widget) in enumerate([('Entrance','entrance',self.entrance),('Playback speed','speed',self.speed),('Dialogue language','language',self.language),('Humour','humour',self.humour)]):
-   grid.addWidget(plain(label),i+1,0);grid.addWidget(widget,i+1,1);widget.currentIndexChanged.connect(lambda _,key=key,widget=widget:self.host.change(key,widget.currentData()))
+   grid.addWidget(plain(label),i+1,0);grid.addWidget(widget,i+1,1)
+   if isinstance(widget,DialogueChecklist):widget.selectionChanged.connect(lambda value,key=key:self.host.change(key,value))
+   else:widget.currentIndexChanged.connect(lambda _,key=key,widget=widget:self.host.change(key,widget.currentData()))
   grid.setColumnMinimumWidth(0,145);grid.setColumnStretch(1,1);c.addLayout(grid)
   r=QHBoxLayout();r.addStretch();r.addWidget(button('Preview selected skill',lambda:self.host.start('water'),True));c.addLayout(r);v.addWidget(f)
   f,c=card('Actions');r=QHBoxLayout();self.preview_event=combo({'water':'Water','movement':'Walk / stretch','morning':'Morning','evening':'Evening','entertainment':'Surprise me'},'water');r.addWidget(self.preview_event,1);r.addWidget(button('Preview',lambda:self.host.start(self.preview_event.currentData()),True));r.addWidget(button('Stop',self.host.stop));c.addLayout(r);v.addWidget(f);v.addStretch()

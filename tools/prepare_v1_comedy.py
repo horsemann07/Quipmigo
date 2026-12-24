@@ -1,6 +1,6 @@
 """Turn the 500 supplied jokes into tagged runtime content. No network access."""
 from pathlib import Path
-import json
+import json, unicodedata
 ROOT=Path(__file__).resolve().parents[1]
 AS=ROOT/'assets/comedy'
 CATEGORIES=[('water','water'),('walking','movement'),('stretching','movement'),('morning_greetings','morning'),('pending_tasks','evening'),('procrastination','entertainment'),('deadlines','entertainment'),('corporate_life','entertainment'),('programming','entertainment'),('random_roasts','entertainment')]
@@ -87,6 +87,23 @@ def prepare():
         if event in ('done','snooze','dismiss'):
             rows.append(dict(category=event,event=event,language=language,level=level,style=style,text=text.replace(r'\n','\n')))
     assert len(rows)==540 and len({x['text'] for x in rows})==540
+    # Preserve every original ID and source number; new entries have their own
+    # provenance so old history remains valid.
+    def norm(text):
+        return ''.join(c for c in unicodedata.normalize('NFKC',text).casefold() if c.isalnum())
+    seen={norm(t) for t in original}|{norm(r['text']) for r in rows}
+    extra=(AS/'quipmigo_500_dialogues.txt').read_text(encoding='utf-8-sig').splitlines()
+    if extra[0]!='category|event|language|level|style|text' or len(extra)!=501:
+        raise ValueError('Expected exactly 500 additional dialogue rows')
+    categories=dict(CATEGORIES)|{e:e for e in ('done','snooze','dismiss')}
+    for i,line in enumerate(extra[1:],1):
+        category,event,language,level,style,text=line.split('|',5)
+        key=norm(text)
+        if categories.get(category)!=event or language not in ('en','hi-Latn') or level not in ('friendly','savage') or style not in ('meme','setup','tech','desi','absurd','banter') or not key or key in seen or '<' in text or len(text)>300:
+            raise ValueError(f'Invalid or duplicate new dialogue at row {i}')
+        seen.add(key)
+        rows.append(dict(category=category,event=event,language=language,level=level,style=style,text=text,extension_number=i))
+    assert len(rows)==1040 and len({x['text'] for x in rows})==1040
     (AS/'v1_wording_changes.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (AS/'spider_man.txt').write_text('# category|event|language|level|style|text\n'+'\n'.join('|'.join([r[k] for k in ('category','event','language','level','style')]+[r['text'].replace('\n',r'\n')]) for r in rows)+'\n',encoding='utf-8')
     return rows

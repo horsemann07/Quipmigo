@@ -5,7 +5,7 @@ sys.path.insert(0,str(R/'src'))
 from advanced_behavior import BANK,DialogueSelector
 class ComedyTests(unittest.TestCase):
  def test_authored_pools(self):
-  rows=[r for r in BANK if r['character']=='spider_man'];self.assertEqual(len(rows),540)
+  rows=[r for r in BANK if r['character']=='spider_man'];self.assertEqual(len(rows),1040)
   self.assertEqual(len({r['text'] for r in rows}),len(rows))
   for event in ('water','movement','morning','evening','entertainment','done','snooze','dismiss'):
    for lang in ('en','hi-Latn'):

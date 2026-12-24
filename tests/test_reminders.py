@@ -48,7 +48,7 @@ class SchedulerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'settings.json';p.write_text('{"water_minutes":0,"movement_minutes":true,"snooze_minutes":100,"morning_enabled":"no"}', encoding='utf-8');s=Settings.load(p);self.assertEqual(s,Settings());s.water_minutes=45;s.save(p);self.assertEqual(Settings.load(p).water_minutes,45)
     def test_movement_bank(self):
-        bank=json.loads((ROOT/'assets/movement_dialogues.json').read_text(encoding='utf-8'));self.assertEqual(len(bank),100);self.assertEqual(len({r['text'] for r in bank}),100);self.assertEqual({(r['language'],r['level']) for r in bank},{('en','friendly'),('en','savage'),('hi-Latn','friendly'),('hi-Latn','savage')});s=(ROOT/'assets/desktop_overlay.html').read_text(encoding='utf-8');self.assertIn("movement:'Movement break reminder'",s);self.assertIn("'evening','movement','entertainment'",s)
+        bank=json.loads((ROOT/'assets/movement_dialogues.json').read_text(encoding='utf-8'));self.assertEqual(len(bank),200);self.assertEqual(len({r['text'] for r in bank}),200);self.assertEqual({(r['language'],r['level']) for r in bank},{('en','friendly'),('en','savage'),('hi-Latn','friendly'),('hi-Latn','savage')});s=(ROOT/'assets/desktop_overlay.html').read_text(encoding='utf-8');self.assertIn("movement:'Movement break reminder'",s);self.assertIn("'evening','movement','entertainment'",s)
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):

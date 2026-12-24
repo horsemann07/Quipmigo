@@ -17,7 +17,7 @@ def recovery_reason(now,started,last_snapshot,phase,phase_since,speed):
 def fallback_line(path,payload):
     try:
         text=path.read_text(encoding='utf-8'); bank,_=json.JSONDecoder().raw_decode(text[text.index('BANK=')+5:])
-        pool=[r for r in bank if r.get('character')=='spider_man' and r.get('event')==payload['event'] and (payload['language']=='all' or r.get('language')==payload['language']) and (payload['humour']=='all' or r.get('level')==payload['humour'])]
+        pool=[r for r in bank if r.get('character')=='spider_man' and r.get('event')==payload['event'] and (payload['language']=='all' or r.get('language')==payload['language']) and (payload['humour'] in ('smart','all') or r.get('level')==payload['humour'])]
         if pool: return random.choice(pool)['text']
     except (OSError,ValueError,KeyError,TypeError): pass
     return {'water':'Paani pee le, cactus nahi hai tu.','movement':'Even your chair needs a break from you.','morning':'Uth ja sher, jungle nahi, Excel sheet bula rahi hai.','evening':'Your backlog has its own backlog.','entertainment':'Salary credited. Motivation debited.'}[payload['event']]

@@ -1,79 +1,24 @@
 name: Bug report
-description: Report a problem in existing functionality.
+description: Report something that is not working.
 title: '[Bug] '
-labels:
-- bug
+labels: [bug]
 body:
-- type: markdown
-  attributes:
-    value: Please provide clear, reproducible details. Do not include private task
-      data or credentials.
-- type: textarea
-  id: summary
-  attributes:
-    label: Description
-    description: What went wrong?
-  validations:
-    required: true
-- type: textarea
-  id: steps
-  attributes:
-    label: Steps to reproduce
-    description: List the steps to reproduce the problem.
-  validations:
-    required: true
-- type: textarea
-  id: expected
-  attributes:
-    label: Expected behavior
-    description: What should have happened?
-  validations:
-    required: true
-- type: textarea
-  id: actual
-  attributes:
-    label: Actual behavior
-    description: What happened instead?
-  validations:
-    required: true
-- type: textarea
-  id: evidence
-  attributes:
-    label: Screenshots or logs
-    description: Attach relevant evidence. Remove personal information, tokens and
-      sensitive task text.
-  validations:
-    required: false
-- type: dropdown
-  id: priority
-  attributes:
-    label: Priority
-    description: Suggested priority; maintainers can adjust the issue labels.
-    options:
-    - P0 - Critical
-    - P1 - High
-    - P2 - Medium
-    - P3 - Low
-    default: 2
-  validations:
-    required: true
-- type: dropdown
-  id: platform
-  attributes:
-    label: Platform
-    description: Where does this issue or change apply?
-    options:
-    - Windows
-    - macOS
-    - Both
-    - Not applicable / unsure
-  validations:
-    required: true
-- type: input
-  id: version
-  attributes:
-    label: Quipmigo version
-    description: Version or commit under test.
-    placeholder: v2.1.0 Beta
-  validations:
-    required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: What happened? Include steps, expected result, version and screenshots or logs if useful. Remove any private information.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+      default: 2
+    validations:
+      required: false

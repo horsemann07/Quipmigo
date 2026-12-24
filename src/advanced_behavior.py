@@ -20,15 +20,20 @@ class DialogueSelector:
         finally:
             if os.path.exists(name):os.unlink(name)
     def pick(self,character,event,language='all',level='all',snoozes=0):
-        if language not in ('all','en','hi-Latn') or level not in ('all','friendly','savage'):raise ValueError('Unsupported filter')
-        pool=[x for x in BANK if x['character']==character and x['event']==event and (language=='all' or x['language']==language) and (level=='all' or x['level']==level)]
+        if language not in ('all','en','hi-Latn') or level not in ('smart','all','friendly','savage'):raise ValueError('Unsupported filter')
+        pool=[x for x in BANK if x['character']==character and x['event']==event and (language=='all' or x['language']==language) and (level in ('smart','all') or x['level']==level)]
         if not pool:raise ValueError('No matching dialogue')
-        if event=='snooze' and snoozes>=2 and level!='friendly':pool=[x for x in pool if x['level']=='savage'] or pool
+        if event=='snooze' and snoozes>=2 and level in ('all','savage'):pool=[x for x in pool if x['level']=='savage'] or pool
         key=f'{character}:{event}';seen=self.history.get(key,[]);ids={x['id'] for x in pool}
         choices=[x for x in pool if x['id'] not in seen]
-        if not choices:
-            choices=[x for x in pool if not seen or x['id']!=seen[-1]] or pool
-            seen=[x for x in seen if x not in ids]
-        line=self.rng.choice(choices);seen=[x for x in seen if x!=line['id']]+[line['id']]
+        if choices and level=='smart':
+            lookup={x['id']:x for x in BANK if x['character']==character and x['event']==event}
+            recent=[lookup[x] for x in seen[-6:] if x in lookup]
+            def score(r):
+                return sum((i+1)*sum(r[k]==old[k] for k in ('style','level','language')) for i,old in enumerate(recent))
+            best=min(map(score,choices));choices=[r for r in choices if score(r)==best]
+        positions={x:i for i,x in enumerate(seen)}
+        line=self.rng.choice(choices) if choices else min(pool,key=lambda x:positions[x['id']])
+        seen=[x for x in seen if x!=line['id']]+[line['id']]
         self.history[key]=seen[-1024:];self.save();return line
     def clear(self):self.history={};self.save()

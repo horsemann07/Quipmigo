@@ -1,0 +1,501 @@
+category|event|language|level|style|text
+water|water|en|friendly|banter|Quick pit stop for a glass of water—your focus will thank you in ten minutes.
+water|water|en|friendly|meme|POV: You took one sip of water and suddenly remembered how to spell 'definitely'.
+water|water|en|friendly|tech|Flushing your system cache works better when you actually pour some water in.
+water|water|en|friendly|absurd|A tiny splash of water now prevents your brain from buffering at 240p later.
+water|water|en|friendly|setup|Plot twist: the secret productivity hack everyone gatekeeps is literally just tap water.
+water|water|en|friendly|banter|Take a sip before your next tab-switching marathon—staying sharp starts with a glass.
+water|water|en|friendly|meme|Gentle reminder that your reusable tumbler didn't cost a fortune just to sit empty.
+water|water|en|friendly|tech|Consider this a lightweight firmware update: add 250ml of water and resume.
+water|water|en|friendly|absurd|Your desk lamp has been watching you ignore that full glass for an hour.
+water|water|en|friendly|banter|One cool glass of water right now feels way better than a third cup of espresso.
+water|water|en|friendly|setup|Before you open another spreadsheet, give your vocal cords a quick rinse.
+water|water|en|friendly|meme|Hydration check! Bonus points if you drink it without spilling on the keyboard.
+water|water|en|friendly|tech|Liquid cooling isn't just for high-end gaming rigs; your brain needs it too.
+water|water|en|friendly|absurd|Somewhere a cloud worked really hard to become rain just so you could take a sip.
+water|water|en|friendly|banter|Pause the playlist for five seconds and refill your glass—future you will appreciate it.
+water|water|en|friendly|setup|Two gulps of water now is basically a cheat code for surviving the afternoon slump.
+water|water|en|friendly|meme|Main character energy is effortlessly finishing a bottle of water before lunch.
+water|water|en|friendly|tech|Your CPU runs cooler with airflow; you run smoother with a quick glass of water.
+water|water|en|friendly|absurd|That water bottle is waving at you from the corner of your desk. Say hi.
+water|water|en|friendly|banter|Take a mini water break—even Formula 1 drivers hydrate mid-race.
+water|water|en|friendly|setup|Easy win of the hour: drink a glass of water and feel weirdly accomplished.
+water|water|en|friendly|meme|No complex routine needed—just grab the glass, take a sip, and carry on.
+water|water|en|friendly|tech|Ping! Just checking if your hydration service is still running in the background.
+water|water|en|friendly|absurd|Your mug is jealous of how much attention your phone gets. Give it a turn.
+water|water|en|friendly|banter|A quick sip of water keeps the afternoon yawns from staging a full takeover.
+water|water|en|savage|banter|You bought a fancy insulated flask just to let lukewarm air age inside it.
+water|water|en|savage|meme|Bold of you to debug complex logic while running on zero water and pure vibes.
+water|water|en|savage|tech|Warning: critical low-fluid exception detected. Please pour water before the system throttles.
+water|water|en|savage|absurd|Archaeologists are going to study how you survived a full workday on two sips.
+water|water|en|savage|setup|You track every step and calorie, yet your water intake is a classified mystery.
+water|water|en|savage|banter|That untouched glass on your desk is basically a museum exhibit at this point.
+water|water|en|savage|meme|You keep refreshing your inbox, but when was the last time you refreshed yourself?
+water|water|en|savage|tech|Error 418: You are not a teapot, stop running exclusively on hot beverages.
+water|water|en|savage|absurd|Your bottle has been full so long it's starting to develop its own ecosystem.
+water|water|en|savage|banter|Drinking water takes four seconds, which is still faster than your average Slack reply.
+water|water|en|savage|setup|If ignoring your water bottle were a KPI, you'd be Vice President by Friday.
+water|water|en|savage|meme|Plot twist: the mystery fatigue isn't burnout, you just haven't drunk water since Tuesday.
+water|water|en|savage|tech|Your hydration uptime is worse than a free-tier hobby server on launch day.
+water|water|en|savage|absurd|Even a dry-erase marker has more moisture left in it than you right now.
+water|water|en|savage|banter|Stop treating plain water like it's a paid subscription you forgot to renew.
+water|water|en|savage|setup|You'll spend twenty minutes picking a lunch order but zero seconds sipping water.
+water|water|en|savage|meme|Your desk bottle is sitting there like an unread Terms of Service agreement.
+water|water|en|savage|tech|Memory leak? No, you're just running dry. Inject 300ml of water immediately.
+water|water|en|savage|absurd|At this rate, your voice on the next call is going to sound like gravel.
+water|water|en|savage|banter|Take a sip now before you blame the monitor brightness for your afternoon fog.
+water|water|en|savage|setup|Congratulations on maintaining a flawless streak of ignoring basic human maintenance.
+water|water|en|savage|meme|Energy drinks are just borrowing energy from tomorrow; water actually pays the rent.
+water|water|en|savage|tech|Your hydration daemon crashed three hours ago. Restart it with one full glass.
+water|water|en|savage|absurd|Your water bottle is considering filing for neglect. Give it a quick sip.
+water|water|en|savage|banter|Drink some water—acting unbothered works better when you aren't visibly wilting.
+water|water|hi-Latn|friendly|desi|Ek glass thanda paani pee le bhai, dimaag ekdum fresh ho jayega.
+water|water|hi-Latn|friendly|banter|Chalo ek chhota water break lete hain, kaam kahin bhaaga nahi jaa raha.
+water|water|hi-Latn|friendly|meme|POV: Tune paani pee liya aur achanak se zindagi thodi sorted lagne lagi.
+water|water|hi-Latn|friendly|desi|Bottle table pe rakhi hai, bas dhakkan khol ke do ghoont maar le yaar.
+water|water|hi-Latn|friendly|tech|System ko thoda coolant chahiye, ek glass paani daal ke restart kar le.
+water|water|hi-Latn|friendly|absurd|Filter wala paani bura maan jayega agar tu usko roz ignore karega.
+water|water|hi-Latn|friendly|desi|Dopahar ki neend bhagani hai toh chai se pehle ek glass paani try kar.
+water|water|hi-Latn|friendly|banter|Aaj ka sabse aasan task: paani ki bottle utha aur ek bada sip le.
+water|water|hi-Latn|friendly|setup|Screen se do second nazar hata aur thoda paani pee le, boss.
+water|water|hi-Latn|friendly|desi|Mummy bolti hain na paani peete rehna chahiye, aaj unki baat maan le.
+water|water|hi-Latn|friendly|meme|Ek ghoont paani, aur tera focus seedha 4K HD mein shift ho jayega.
+water|water|hi-Latn|friendly|banter|Zyada kuch nahi maang raha, bas ek glass paani pee ke khush kar de.
+water|water|hi-Latn|friendly|desi|Garmi ho ya AC, paani peena kabhi out of fashion nahi hota bhai.
+water|water|hi-Latn|friendly|tech|Battery charge pe laga rakhi hai, ab khud ko bhi thoda paani se charge kar.
+water|water|hi-Latn|friendly|absurd|Tera steel wala glass tujhe badi umeed se dekh raha hai, usey nirash mat kar.
+water|water|hi-Latn|friendly|desi|Meeting se pehle ek ghoont paani pee le, awaaz ekdum radio jaisi aayegi.
+water|water|hi-Latn|friendly|banter|Thoda sa paani pee le, phir aaram se apna agla kaam fod dena.
+water|water|hi-Latn|friendly|setup|Free ka energy booster chahiye? Kitchen ja aur ek glass paani le aa.
+water|water|hi-Latn|friendly|desi|Kaam ke chakkar mein paani bhool gaya na? Koi baat nahi, abhi pee le.
+water|water|hi-Latn|friendly|meme|Hero entry ke liye slow-mo nahi, bas ek glass paani aur confidence chahiye.
+water|water|hi-Latn|friendly|banter|Ek chhota sa sip le le yaar, tere mood ko bhi thoda refresh milega.
+water|water|hi-Latn|friendly|desi|Bottle bhar ke laane ka faayda tabhi hai jab andar ka paani khatam ho.
+water|water|hi-Latn|friendly|tech|Quick patch update: 200ml paani pee le aur agle sprint ke liye ready ho ja.
+water|water|hi-Latn|friendly|absurd|Aaj paani peene ka shubh muhurat abhi hai, der mat kar bhai.
+water|water|hi-Latn|friendly|desi|Bas do ghoont paani aur tera afternoon slump chhu-mantar ho jayega.
+water|water|hi-Latn|savage|desi|Itni mehangi bottle khareedi thi, usmein paani bhar ke peena bhi hota hai.
+water|water|hi-Latn|savage|banter|Subah se sirf hawa aur tension pee raha hai, thoda paani bhi try kar le.
+water|water|hi-Latn|savage|meme|Office ka free coffee machine ro raha hai, par water cooler tera intezaar kar raha hai.
+water|water|hi-Latn|savage|desi|Paani peene ke liye bhi calendar invite bhejna padega kya tujhe ab?
+water|water|hi-Latn|savage|tech|Tera hydration server subah se down hai, ek glass paani se reboot maar.
+water|water|hi-Latn|savage|absurd|Table pe rakha paani itna purana ho gaya hai ki ab uska Aadhaar ban sakta hai.
+water|water|hi-Latn|savage|desi|Har ghante Instagram refresh kar leta hai, khud ko bhi paani se refresh kar le.
+water|water|hi-Latn|savage|banter|Aadmi hai ya dry fruit? Do ghante se ek boond paani nahi piya tune.
+water|water|hi-Latn|savage|setup|Bottle dekh ke lagta hai tune usey sirf desk decoration ke liye rakha hai.
+water|water|hi-Latn|savage|desi|Shaam ko sar dard ka drama karne se achha hai abhi ek glass paani pee le.
+water|water|hi-Latn|savage|meme|Swiggy se cold drink mangwane mein 2 second, paani uthane mein 2 ghante.
+water|water|hi-Latn|savage|banter|Paani peene mein koi tax nahi lagta bhai, itna kanjoos kyun ban raha hai?
+water|water|hi-Latn|savage|desi|Tera gala itna sookha hai ki call pe 'hello' bolega toh static aayega.
+water|water|hi-Latn|savage|tech|Bug fix karne se pehle apna hydration bug fix kar le, warna dimaag hang hoga.
+water|water|hi-Latn|savage|absurd|RO purifier soch raha hai ki usne ghar mein lag ke koi galti kar di kya.
+water|water|hi-Latn|savage|desi|Ek glass paani peene mein kaunsa appraisal ruk jayega tera? Utha aur pee.
+water|water|hi-Latn|savage|banter|Itna sookha toh mera bank account month-end pe nahi hota jitna tu abhi hai.
+water|water|hi-Latn|savage|setup|Paani ka reminder dekh ke bhi ignore maar raha hai, kya hi dedication hai.
+water|water|hi-Latn|savage|desi|Bhai, paani pee le, warna doston ko bolna padega ki tu bina paani chalta hai.
+water|water|hi-Latn|savage|meme|Tu aur tera water bottle: ek aisi love story jismein koi kisi ko nahi chhoota.
+water|water|hi-Latn|savage|banter|Chai-sutta break yaad rehta hai, bas paani ke time memory full ho jaati hai.
+water|water|hi-Latn|savage|desi|Ek ghoont pee le, itna kya bhaav kha raha hai jaise paani ne tujhe ghost kiya ho.
+water|water|hi-Latn|savage|tech|Warning: Zero hydration detected. Agla code review bina paani ke mushkil hoga.
+water|water|hi-Latn|savage|absurd|Bottle kholne ka bhi tutorial YouTube pe dekhega kya? Seedha pee le.
+water|water|hi-Latn|savage|desi|Thoda paani andar jaane de, warna sirf sarcasm pe kab tak zinda rahega?
+walking|movement|en|friendly|banter|Take a quick lap around the room—your best ideas usually show up away from the screen.
+walking|movement|en|friendly|meme|Side quest unlocked: walk to the farthest window and look outside for sixty seconds.
+walking|movement|en|friendly|tech|Step away from the keyboard for three minutes to let your brain's background threads sync.
+walking|movement|en|friendly|absurd|Your sneakers are sitting by the door wondering if you've forgotten how hallways work.
+walking|movement|en|friendly|setup|A quick two-minute stroll beats staring at the same paragraph for twenty minutes.
+walking|movement|en|friendly|banter|Stretch those legs with a quick hallway loop—your afternoon energy will bounce right back.
+walking|movement|en|friendly|meme|Mini break check: pace around like you're on a very important phone call.
+walking|movement|en|friendly|tech|Time for a quick hardware reset: stand up, take fifty steps, and return sharper.
+walking|movement|en|friendly|absurd|Go check if the other side of the room still exists. Report back in two minutes.
+walking|movement|en|friendly|banter|A short walk right now is the easiest way to shake off screen fatigue.
+walking|movement|en|friendly|setup|Stand up and do a quick victory lap—you've earned a tiny breather.
+walking|movement|en|friendly|meme|Touch some floorboards, pace the corridor, and come back with fresh eyes.
+walking|movement|en|friendly|banter|Give your legs a quick cameo today; they've been off-screen for a while.
+walking|movement|en|savage|banter|You've been in that exact spot so long your Wi-Fi router thinks you're a smart appliance.
+walking|movement|en|savage|meme|Your daily step graph currently looks like a flatline on a medical drama.
+walking|movement|en|savage|tech|Idle timeout reached on legs.exe. Please stand up and walk before it uninstalls itself.
+walking|movement|en|savage|absurd|Even a houseplant gets rotated toward the sun more often than you leave that desk.
+walking|movement|en|savage|setup|Scrolling faster with your thumb does not count as cardio. Stand up and walk.
+walking|movement|en|savage|banter|Take a lap before your smartwatch asks if you've been traded to a museum.
+walking|movement|en|savage|meme|You paid for ergonomic wheels on that chair and still refuse to roll anywhere.
+walking|movement|en|savage|tech|Your GPS thinks you're a permanent building landmark. Go walk fifty steps.
+walking|movement|en|savage|absurd|If sitting still were an Olympic event, you'd be testing positive for sheer stubbornness.
+walking|movement|en|savage|banter|Walk around for two minutes—your laptop won't elope with someone else while you're gone.
+walking|movement|en|savage|setup|You've switched tabs forty times this hour and moved your feet zero times.
+walking|movement|en|savage|meme|Stand up and pace a little; even NPCs patrol a wider radius than you.
+walking|movement|hi-Latn|friendly|desi|Do minute kamre ka chakkar laga aa bhai, aankhon ko bhi aaram milega.
+walking|movement|hi-Latn|friendly|banter|Chalo thoda tehel ke aate hain, naye ideas aksar chalte-chalte hi aate hain.
+walking|movement|hi-Latn|friendly|meme|Side mission: balcony tak ja, bahar ka mausam dekh, aur fresh hoke wapas aa.
+walking|movement|hi-Latn|friendly|desi|Itni der se ek hi jagah baitha hai, thoda corridor mein walk maar le yaar.
+walking|movement|hi-Latn|friendly|tech|Screen se do minute logout kar aur 50 kadam chal ke dimaag refresh kar.
+walking|movement|hi-Latn|friendly|absurd|Tere chappal darwaze pe wait kar rahe hain ki kab tu do kadam chalega.
+walking|movement|hi-Latn|friendly|desi|Thoda sa ghoom le bhai, lunch ke baad wali susti turant bhaag jayegi.
+walking|movement|hi-Latn|friendly|banter|Uth ke ek chhota round laga le, phir wapas aake kaam jaldi niptega.
+walking|movement|hi-Latn|friendly|setup|Do minute ki walk, zero kharcha, aur energy seedha double. Try kar!
+walking|movement|hi-Latn|friendly|desi|Kitchen tak jaake paani bhar la, isi bahane thodi walk bhi ho jayegi.
+walking|movement|hi-Latn|friendly|meme|Phone kaan pe laga ke tehelne ki acting kar le, par thoda chal zaroor.
+walking|movement|hi-Latn|friendly|banter|Pairon ko bhi yaad dila de ki aaj unki duty hai, ek chhota chakkar laga aa.
+walking|movement|hi-Latn|savage|desi|Itni der se hil nahi raha, padosi sochenge ghar mein koi statue rakha hai.
+walking|movement|hi-Latn|savage|banter|Cursor din bhar 5 kilometer chalta hai aur tu 5 kadam nahi chal sakta.
+walking|movement|hi-Latn|savage|meme|Tera step counter aaj kal 'coming soon' mode pe chal raha hai kya?
+walking|movement|hi-Latn|savage|desi|Uth ke do kadam chal le, warna smartwatch khud hi tujhe unfriend kar degi.
+walking|movement|hi-Latn|savage|tech|Legs.exe not responding. Kripaya chair se uth ke 2 minute walk karein.
+walking|movement|hi-Latn|savage|absurd|Tere pair soch rahe hain ki unko sirf table ke neeche rakhne ke liye hire kiya hai.
+walking|movement|hi-Latn|savage|desi|Chaar ghante se ek hi angle pe baitha hai, CCTV footage bhi bore ho gayi.
+walking|movement|hi-Latn|savage|banter|Thoda chal le bhai, warna agla delivery boy tujhe sofa ka hissa samajh lega.
+walking|movement|hi-Latn|savage|setup|Reels mein fitness video like karne se steps count nahi hote. Uth aur chal.
+walking|movement|hi-Latn|savage|desi|Bina hile baithne ka koi Guiness record nahi milne wala, uth ke ghoom aa.
+walking|movement|hi-Latn|savage|meme|Tera daily movement dekh ke kachhua bhi tujhe coaching dene aa jayega.
+walking|movement|hi-Latn|savage|banter|Ek round maar aa kamre ka, laptop kahin bhaag ke shaadi nahi kar lega.
+walking|movement|hi-Latn|savage|desi|Chair pe Fevicol laga ke baitha hai kya? Do minute toh uth ja bhai.
+stretching|movement|en|friendly|banter|Give your arms a big overhead reach—thirty seconds of stretching works wonders.
+stretching|movement|en|friendly|meme|Quick posture reset: roll your shoulders back and pretend you're on a movie poster.
+stretching|movement|en|friendly|tech|Defragment your shoulders with a gentle 20-second stretch before the next sprint.
+stretching|movement|en|friendly|absurd|Your wrists have been typing a novel today; give them a polite little circle.
+stretching|movement|en|friendly|setup|Interlace your fingers, stretch toward the ceiling, and let that desk tension melt.
+stretching|movement|en|friendly|banter|A gentle side stretch right now feels like hitting the refresh button on your mood.
+stretching|movement|en|friendly|meme|Channel your inner housecat waking up from a nap—big, dramatic stretch time.
+stretching|movement|en|friendly|tech|Recalibrate your posture sensors: chin level, shoulders relaxed, take a deep breath.
+stretching|movement|en|friendly|absurd|Your elbows deserve a quick break from holding up your entire upper body.
+stretching|movement|en|friendly|banter|Roll your ankles and wiggle your fingers—tiny stretches keep you feeling light.
+stretching|movement|en|friendly|setup|Take ten seconds to open your shoulders; your evening self will be grateful.
+stretching|movement|en|friendly|meme|Posture glow-up check: sit tall, relax your brow, and breathe out.
+stretching|movement|en|savage|banter|You're leaning so close to the monitor you're practically trying to enter the matrix.
+stretching|movement|en|savage|meme|Your shoulders are creeping up like they're trying to eavesdrop on your headphones.
+stretching|movement|en|savage|tech|Posture alignment error: your back is currently rendering in italics. Reset to regular.
+stretching|movement|en|savage|absurd|You're folded over that laptop like you're guarding the nuclear launch codes.
+stretching|movement|en|savage|setup|Unclench your fists and stretch your arms—the spreadsheet can't fight back.
+stretching|movement|en|savage|banter|Stretch your neck gently before you lose the ability to check your blind spots.
+stretching|movement|en|savage|meme|Sitting like a folded lawn chair for four hours is not the flex you think it is.
+stretching|movement|en|savage|tech|Warning: neck_angle exceeded safe parameters. Execute gentle_stretch() immediately.
+stretching|movement|en|savage|absurd|Even a vintage laptop hinge has more flexibility than your upper back right now.
+stretching|movement|en|savage|banter|Drop those shoulders down—you're not bracing for impact, you're just reading emails.
+stretching|movement|en|savage|setup|Take twenty seconds to stretch before your body locks into permanent 'typing' mode.
+stretching|movement|en|savage|meme|Your spine is begging for a patch update; give it a quick overhead stretch.
+stretching|movement|en|savage|banter|Stretch out those cramped wrists—Ctrl+C and Ctrl+V aren't a full workout.
+stretching|movement|hi-Latn|friendly|desi|Haath upar karke ek mast stretch maar le bhai, saari thakaan utar jayegi.
+stretching|movement|hi-Latn|friendly|banter|Kandhe thode dheele chhod de yaar, poori duniya ka bhoj akele mat utha.
+stretching|movement|hi-Latn|friendly|meme|Posture check: seedha baith ja, camera on ho ya off, hero lagna chahiye.
+stretching|movement|hi-Latn|friendly|desi|Kalaiyan thodi ghuma le, subah se keyboard pe dhol baja raha hai.
+stretching|movement|hi-Latn|friendly|tech|Body ka alignment thoda calibrate kar le—ek gentle stretch aur sab smooth.
+stretching|movement|hi-Latn|friendly|absurd|Ungliyon ko bhi break chahiye bhai, thoda unko bhi stretch karwa de.
+stretching|movement|hi-Latn|friendly|desi|Gardan ko aaram se daayen-baayen ghuma le, screen se thoda sukoon milega.
+stretching|movement|hi-Latn|friendly|banter|Tees second ka stretch le le, phir dekhna kaam mein maza aa jayega.
+stretching|movement|hi-Latn|friendly|setup|Gehri saans le, haath faila, aur thoda sa stretch kar—ekdum relax lagega.
+stretching|movement|hi-Latn|friendly|desi|Pair seedhe karke thoda hila le bhai, ghutne bhi thank you bolenge.
+stretching|movement|hi-Latn|friendly|meme|Billi jaise aaram se stretch kar le, koi judge nahi kar raha yahan.
+stretching|movement|hi-Latn|friendly|banter|Bas do baar kandhe roll kar le, shaam tak ekdum fresh feel karega.
+stretching|movement|hi-Latn|friendly|desi|Peeth seedhi kar ke baith ja yaar, confidence apne aap double dikhega.
+stretching|movement|hi-Latn|savage|desi|Screen ke itna paas jhuk gaya hai ki lagta hai pixels gin raha hai.
+stretching|movement|hi-Latn|savage|banter|Kandhe itne upar chadha rakhe hain jaise abhi koi mukka maarne wala ho.
+stretching|movement|hi-Latn|savage|meme|Tera posture dekh ke geometry ke teacher ko chakkar aa jayega. Seedha ho ja.
+stretching|movement|hi-Latn|savage|desi|Laptop ke upar aise jhuka hai jaise koi khazana chhupa ke baitha ho.
+stretching|movement|hi-Latn|savage|tech|Syntax error in posture: peeth italic font mein chali gayi hai, bold aur seedha kar.
+stretching|movement|hi-Latn|savage|absurd|Teri gardan itni jaam ho gayi hai ki ab usmein grease lagana padega.
+stretching|movement|hi-Latn|savage|desi|Thoda stretch kar le bhai, warna shaam ko uthte waqt purane darwaze jaisi awaaz aayegi.
+stretching|movement|hi-Latn|savage|banter|Haath-pair seedhe kar le, itna fold hoke toh origami wale bhi nahi baithte.
+stretching|movement|hi-Latn|savage|setup|Mouse pakadte-pakadte haath claw ban gaya hai, thoda ungliyan khol le.
+stretching|movement|hi-Latn|savage|desi|Zoom call pe camera on hone se pehle hi seedha baithne ki aadat daal le.
+stretching|movement|hi-Latn|savage|meme|Peeth seedhi kar bhai, tu coding kar raha hai, gufa mein painting nahi.
+stretching|movement|hi-Latn|savage|banter|Do minute stretch nahi kiya toh kal subah sirf balm ki khushboo mein niklega.
+morning_greetings|morning|en|friendly|banter|Good morning! Pick your top three priorities today and let the rest wait in line.
+morning_greetings|morning|en|friendly|meme|Fresh morning, clean slate—let's knock out one easy win before the meetings start.
+morning_greetings|morning|en|friendly|tech|System booted! Allocate 80% of your morning RAM to the one task that matters most.
+morning_greetings|morning|en|friendly|absurd|Good morning! Today's agenda: hydrate, conquer two tasks, and avoid unnecessary drama.
+morning_greetings|morning|en|friendly|setup|Morning! Write down your main goal for today before the inbox writes it for you.
+morning_greetings|morning|en|friendly|banter|Hey, good morning! Start small, build momentum, and watch the whole day click.
+morning_greetings|morning|en|friendly|meme|Morning check-in: one clear plan beats ten chaotic sticky notes.
+morning_greetings|morning|en|friendly|tech|Good morning! Your daily sprint is live—pick your first ticket and crush it.
+morning_greetings|morning|en|friendly|absurd|Good morning! Even the sun showed up on time, so let's make today count.
+morning_greetings|morning|en|friendly|banter|Morning! Grab your favorite warm drink and map out a realistic, stress-free day.
+morning_greetings|morning|en|friendly|setup|New morning, new energy—tackle the trickiest item while your brain is freshest.
+morning_greetings|morning|en|friendly|meme|Good morning! Let's turn today's to-do list into a very satisfying done list.
+morning_greetings|morning|en|friendly|tech|Morning! Clear your mental cache, set three realistic milestones, and hit run.
+morning_greetings|morning|en|friendly|absurd|Good morning! Your keyboard missed you, and your calendar is ready for a comeback.
+morning_greetings|morning|en|friendly|banter|Top of the morning! Five minutes of planning now saves two hours of scrambling later.
+morning_greetings|morning|en|friendly|setup|Good morning! Choose one thing that will make tonight feel like a solid win.
+morning_greetings|morning|en|friendly|meme|Morning vibes: calm focus, steady pace, and zero last-minute panic.
+morning_greetings|morning|en|friendly|tech|Boot sequence complete. Good morning—let's ship something awesome today.
+morning_greetings|morning|en|friendly|banter|Good morning! Take a breath, glance at your plan, and ease into the groove.
+morning_greetings|morning|en|savage|banter|Good morning! Let's write a realistic plan today instead of a fantasy novel.
+morning_greetings|morning|en|savage|meme|Morning! Please don't schedule twelve tasks when we both know you'll do three.
+morning_greetings|morning|en|savage|tech|Good morning! Your brain is still in safe mode—maybe plan before touching production.
+morning_greetings|morning|en|savage|absurd|Morning! Your alarm clock fought a heroic battle just to get you to this desk.
+morning_greetings|morning|en|savage|setup|Good morning! Let's see how many minutes it takes before your plan meets reality.
+morning_greetings|morning|en|savage|banter|Morning! Open your task list before you accidentally spend an hour reading news.
+morning_greetings|morning|en|savage|meme|Good morning! Remember, color-coding your calendar is not the same as working.
+morning_greetings|morning|en|savage|tech|Morning! Boot time was a bit slow today, let's optimize the task queue.
+morning_greetings|morning|en|savage|absurd|Good morning! Your inbox overnight turned into a mystery box nobody asked for.
+morning_greetings|morning|en|savage|banter|Morning! Pick one actual priority before someone else hijacks your entire day.
+morning_greetings|morning|en|savage|setup|Good morning! Let's try finishing yesterday's leftovers before ordering new tasks.
+morning_greetings|morning|en|savage|meme|Morning! That ambitious 6 AM routine really looked great in your head last night.
+morning_greetings|morning|en|savage|tech|Good morning! High latency detected—give caffeine five minutes, then plan the day.
+morning_greetings|morning|en|savage|absurd|Morning! Even your coffee mug looks skeptical about today's ambitious schedule.
+morning_greetings|morning|en|savage|banter|Good morning! Let's aim for 'actually finished' instead of 'heroically started'.
+morning_greetings|morning|en|savage|setup|Morning! Step one: check your calendar. Step two: accept your fate gracefully.
+morning_greetings|morning|en|savage|meme|Good morning! Time to see which tasks from yesterday survived the night.
+morning_greetings|morning|en|savage|tech|Morning! Your focus bandwidth is at 100%—don't waste it on low-priority pings.
+morning_greetings|morning|en|savage|banter|Good morning! Plan your day now, or spend 5 PM wondering where the hours went.
+morning_greetings|morning|hi-Latn|friendly|desi|Good morning bhai! Aaj ke teen main kaam likh le, baaki sab baad mein dekhenge.
+morning_greetings|morning|hi-Latn|friendly|banter|Subah ho gayi yaar! Chai-coffee pakad aur aaj ka game plan set kar le.
+morning_greetings|morning|hi-Latn|friendly|meme|Nayi subah, naya josh—aaj sabse pehle ek chhota kaam khatam karke momentum bana.
+morning_greetings|morning|hi-Latn|friendly|desi|Good morning! Aaj aaram se ek-ek karke saare tasks uda denge, tension mat le.
+morning_greetings|morning|hi-Latn|friendly|tech|System online! Good morning—aaj ka sprint smooth aur bug-free rakhte hain.
+morning_greetings|morning|hi-Latn|friendly|absurd|Good morning! Aaj ka plan simple rakhte hain: kaam solid aur stress zero.
+morning_greetings|morning|hi-Latn|friendly|desi|Suprabhat boss! Paanch minute laga ke aaj ki list bana le, din mast jayega.
+morning_greetings|morning|hi-Latn|friendly|banter|Morning yaar! Sabse mushkil kaam subah nipta le, phir poora din chill rahega.
+morning_greetings|morning|hi-Latn|friendly|setup|Good morning! Ek clear goal set kar le, baki distractions apne aap side ho jayenge.
+morning_greetings|morning|hi-Latn|friendly|desi|Chalo bhai, nayi shuruwat! Aaj kuch aisa niptate hain ki shaam ko proud feel ho.
+morning_greetings|morning|hi-Latn|friendly|meme|Morning vibe: garam chai, clear to-do list, aur full main-character energy.
+morning_greetings|morning|hi-Latn|friendly|banter|Good morning! Aaj khud ko overbook mat karna, bas zaroori kaam pe focus kar.
+morning_greetings|morning|hi-Latn|friendly|desi|Uth gaya sher! Ab bas aaj ke top 3 targets lock kar aur shuru ho ja.
+morning_greetings|morning|hi-Latn|friendly|tech|Morning! Dimag ka RAM abhi fresh hai, sabse heavy task pehle run kar le.
+morning_greetings|morning|hi-Latn|friendly|absurd|Good morning! Aaj calendar ko dikha de ki asli boss kaun hai.
+morning_greetings|morning|hi-Latn|friendly|desi|Naya din, naye mauke—pehle paani pee le, phir aaj ka plan bana le.
+morning_greetings|morning|hi-Latn|friendly|banter|Good morning! Thoda plan karke chalega toh shaam ko jaldi free ho jayega.
+morning_greetings|morning|hi-Latn|friendly|setup|Morning boss! Aaj ka pehla step bas itna hai: list dekh aur start kar de.
+morning_greetings|morning|hi-Latn|friendly|desi|Good morning yaar! Aaj ka din tere naam, bas shuruwat solid kar de.
+morning_greetings|morning|hi-Latn|savage|desi|Good morning! Aaj 20 tasks mat likh lena, pehle kal wale 3 toh nipta le.
+morning_greetings|morning|hi-Latn|savage|banter|Morning bhai! Alarm ne 6 baar haar maani tab jaake tu desk pe aaya hai.
+morning_greetings|morning|hi-Latn|savage|meme|Subah-subah itni badi to-do list bana raha hai jaise aaj 48 ghante milenge.
+morning_greetings|morning|hi-Latn|savage|desi|Good morning! Inbox kholne se pehle apna plan bana le, warna doosre tera din plan kar denge.
+morning_greetings|morning|hi-Latn|savage|tech|Good morning! Tera brain abhi 2G speed pe hai, pehle chai daal phir plan kar.
+morning_greetings|morning|hi-Latn|savage|absurd|Morning! Kal raat jo 'kal subah 6 baje uthunga' bola tha, uska kya hua?
+morning_greetings|morning|hi-Latn|savage|desi|Good morning! Aaj ka plan realistic rakhna, Bollywood montage nahi chal raha yahan.
+morning_greetings|morning|hi-Latn|savage|banter|Uth gaya? Badhiya, ab phone rakh ke dekh le aaj kaun-kaun se kaam line mein hain.
+morning_greetings|morning|hi-Latn|savage|setup|Good morning! Pehle calendar check kar, phir decide kar kitni coffee lagegi.
+morning_greetings|morning|hi-Latn|savage|desi|Morning bhai! Sirf 'aaj phod dunga' bolne se kaam nahi hota, list bhi bana le.
+morning_greetings|morning|hi-Latn|savage|meme|Good morning! Tera morning routine dekh ke lagta hai tu sirf snooze practice karta hai.
+morning_greetings|morning|hi-Latn|savage|banter|Subah ho gayi, ab bina plan ke random tabs kholna band kar aur priority set kar.
+morning_greetings|morning|hi-Latn|savage|desi|Good morning! Aaj bhi 'baad mein karunga' bolega ya sach mein kuch khatam karega?
+morning_greetings|morning|hi-Latn|savage|tech|Morning! Booting complete, par motivation.dll abhi bhi missing dikha raha hai.
+morning_greetings|morning|hi-Latn|savage|absurd|Good morning! Tera coffee cup bhi hairaan hai ki aaj tu time pe login kaise hua.
+morning_greetings|morning|hi-Latn|savage|desi|Morning yaar! Aaj kam se kam do kaam khatam kar le, warna shaam ko phir rona padega.
+morning_greetings|morning|hi-Latn|savage|banter|Good morning! Plan abhi bana le, warna dopahar tak sirf 'busy' hone ka natak chalega.
+morning_greetings|morning|hi-Latn|savage|setup|Morning! Naya din hai, purane bahane mat laana—seedha top task pakad le.
+pending_tasks|evening|en|friendly|banter|Evening check-in! Celebrate what you finished today and park the rest for tomorrow.
+pending_tasks|evening|en|friendly|meme|Wrap-up time: close the open loops so your brain can actually log off tonight.
+pending_tasks|evening|en|friendly|tech|End-of-day commit: save your progress, note one pending item, and shut down clean.
+pending_tasks|evening|en|friendly|absurd|Your pending list can survive the night without you—just jot down tomorrow's first step.
+pending_tasks|evening|en|friendly|setup|Quick evening review: knock out one tiny 2-minute task and call it a day.
+pending_tasks|evening|en|friendly|banter|You did a lot today! Tidy up the leftover tasks and give yourself a proper evening.
+pending_tasks|evening|en|friendly|meme|Golden hour productivity: pick one quick win to finish before closing the lid.
+pending_tasks|evening|en|friendly|tech|Time to run your daily retrospective—what shipped today, and what rolls into tomorrow?
+pending_tasks|evening|en|friendly|absurd|Even superheroes clock out at sunset. Review your list and let the cape rest.
+pending_tasks|evening|en|friendly|banter|Before you log off, star the top two pending tasks so morning-you has a head start.
+pending_tasks|evening|en|friendly|setup|A five-minute evening review keeps tomorrow morning from feeling like a surprise quiz.
+pending_tasks|evening|en|friendly|meme|Soft launch your evening by clearing one small pending item and closing ten tabs.
+pending_tasks|evening|en|friendly|tech|Sync your task state before sleep mode—clean handoff to tomorrow's build.
+pending_tasks|evening|en|friendly|absurd|Your pending tasks won't turn into pumpkins at midnight; just organize them and unwind.
+pending_tasks|evening|en|friendly|banter|Good work today! Give the remaining list a quick glance, then go enjoy your night.
+pending_tasks|evening|en|friendly|setup|Finish one lingering email now so it doesn't haunt your dinner.
+pending_tasks|evening|en|friendly|meme|Evening checkpoint unlocked: review the scoreboard, save your game, and recharge.
+pending_tasks|evening|en|friendly|banter|Progress over perfection—check off what moved forward and line up tomorrow calmly.
+pending_tasks|evening|en|savage|banter|Evening review time—let's see which morning promises survived contact with reality.
+pending_tasks|evening|en|savage|meme|Your pending list is looking suspiciously identical to the one we opened at 9 AM.
+pending_tasks|evening|en|savage|tech|End-of-day audit: twelve tabs opened, zero tickets closed. Bold architecture.
+pending_tasks|evening|en|savage|absurd|That pending task has been rescheduled so many times it qualifies for frequent-flyer miles.
+pending_tasks|evening|en|savage|setup|Before you slam the laptop shut, maybe finish at least one thing you promised yourself.
+pending_tasks|evening|en|savage|banter|Copying today's unfinished tasks to tomorrow's page is not a magic trick.
+pending_tasks|evening|en|savage|meme|Evening check: did you actually finish work, or just attend meetings about work?
+pending_tasks|evening|en|savage|tech|Warning: pending task queue approaching overflow. Clear at least one item before logout.
+pending_tasks|evening|en|savage|absurd|Your 'high priority' folder is starting to look like a time capsule from last month.
+pending_tasks|evening|en|savage|banter|Let's be honest—are you really going to do that task tonight, or just feel guilty?
+pending_tasks|evening|en|savage|setup|Evening summary: your intentions were 10/10, your execution was a solid cliffhanger.
+pending_tasks|evening|en|savage|meme|Closing the laptop doesn't delete the pending tasks, though I respect the optimism.
+pending_tasks|evening|en|savage|tech|Daily standup tomorrow is going to be very creative if you don't close one ticket now.
+pending_tasks|evening|en|savage|absurd|Those leftover tasks are sitting in the dark waiting for a sequel you keep delaying.
+pending_tasks|evening|en|savage|banter|Wrap up one quick item now so tomorrow-you doesn't start the day already annoyed.
+pending_tasks|evening|en|savage|setup|You spent all day putting out tiny fires and left the main bonfire burning.
+pending_tasks|evening|en|savage|meme|Your evening to-do list just asked if it should pack a bag for tomorrow too.
+pending_tasks|evening|en|savage|tech|Uncommitted changes detected in your workday. Review your pending list before shutting down.
+pending_tasks|evening|en|savage|banter|Take three minutes to review what's left—pretending it's invisible hasn't worked yet.
+pending_tasks|evening|hi-Latn|friendly|desi|Shaam ho gayi bhai! Jo ho gaya uski khushi mana aur baaki kal ke liye set kar de.
+pending_tasks|evening|hi-Latn|friendly|banter|Chalo ek quick evening review karte hain—kaunsa ek chhota kaam abhi nipat sakta hai?
+pending_tasks|evening|hi-Latn|friendly|meme|Logout karne se pehle 5 minute list dekh le, kal subah sukoon rahega.
+pending_tasks|evening|hi-Latn|friendly|desi|Aaj kaafi mehnat ki tune yaar, bas bacha hua kaam note kar aur aaram kar.
+pending_tasks|evening|hi-Latn|friendly|tech|Din ka final commit maar de—progress save kar aur kal ka plan lock kar.
+pending_tasks|evening|hi-Latn|friendly|absurd|Pending kaam ko bhi sone de bhai, kal subah fresh dimaag se dekh lenge.
+pending_tasks|evening|hi-Latn|friendly|desi|Ek aakhiri chhota task khatam kar le, phir shaam ki chai ka maza double hoga.
+pending_tasks|evening|hi-Latn|friendly|banter|Shaam ka check-in: aaj kya mast hua aur kal sabse pehle kya pakadna hai?
+pending_tasks|evening|hi-Latn|friendly|setup|Laptop band karne se pehle kal ke top 2 kaam likh le, life sorted rahegi.
+pending_tasks|evening|hi-Latn|friendly|desi|Jitna aaj ho gaya utna bhi kam nahi hai bhai, baki kal aaram se uda denge.
+pending_tasks|evening|hi-Latn|friendly|meme|Evening wrap-up: 20 tabs band kar aur khud ko shaam ki chhutti de de.
+pending_tasks|evening|hi-Latn|friendly|banter|Thoda sa pending bacha hai toh koi baat nahi, bas usko kal ke slot mein daal de.
+pending_tasks|evening|hi-Latn|friendly|desi|Chalo aaj ka hisaab-kitaab close karte hain—ek quick review aur phir free time.
+pending_tasks|evening|hi-Latn|friendly|tech|Daily log save kar le yaar, kal subah bina confusion ke resume kar payega.
+pending_tasks|evening|hi-Latn|friendly|absurd|Tera to-do list bol raha hai: aaj ke liye kaafi hai, ab thoda relax kar le.
+pending_tasks|evening|hi-Latn|friendly|desi|Jo mail pending hai uska short reply abhi bhej de, raat ko tension nahi rahegi.
+pending_tasks|evening|hi-Latn|friendly|banter|Shaam ka rule: ek chhota win complete kar aur full smile ke saath log off kar.
+pending_tasks|evening|hi-Latn|friendly|setup|Paanch minute ka evening review, aur kal ki subah ekdum makkhan jaise chalegi.
+pending_tasks|evening|hi-Latn|friendly|desi|Badhiya din raha bhai! Bache hue tasks ko kal pe shift kar aur shaam enjoy kar.
+pending_tasks|evening|hi-Latn|savage|desi|Shaam ho gayi bhai, subah jo 10 kaam likhe the unmein se kitne zinda hain?
+pending_tasks|evening|hi-Latn|savage|banter|Aaj ka review: meetings chaar ghante ki aur asli kaam chaalis minute ka.
+pending_tasks|evening|hi-Latn|savage|meme|Laptop band karne se pending tasks gayab nahi hote, woh kal phir wahi milenge.
+pending_tasks|evening|hi-Latn|savage|desi|Ek kaam toh khatam karke ja, warna kal standup mein kya kahani sunayega?
+pending_tasks|evening|hi-Latn|savage|tech|End-of-day report: backlog wahi ka wahi hai, bas date change ho gayi hai.
+pending_tasks|evening|hi-Latn|savage|absurd|Tera pending task itni baar 'tomorrow' pe shift hua hai ki ab uska permanent address wahi hai.
+pending_tasks|evening|hi-Latn|savage|desi|Subah itna josh tha, shaam tak sirf do mails aur teen chai pe ruk gaya.
+pending_tasks|evening|hi-Latn|savage|banter|Pending list ko ghoorne se woh khatam nahi hogi, kam se kam ek item nipta le.
+pending_tasks|evening|hi-Latn|savage|setup|Aaj ka kaam kal pe daalne mein tu kisi senior politician se kam nahi hai.
+pending_tasks|evening|hi-Latn|savage|desi|Shaam ke 6 baj gaye aur tera sabse zaroori task abhi bhi 'in progress' mein hai.
+pending_tasks|evening|hi-Latn|savage|meme|Evening review: tune aaj kaam kam aur 'kaam karne ki planning' zyada ki hai.
+pending_tasks|evening|hi-Latn|savage|banter|Logout maarne ki jaldi toh aisi hai jaise saara backlog zero kar diya ho.
+pending_tasks|evening|hi-Latn|savage|desi|Woh chhota sa task abhi nipta de, warna raat ko dinner ke time yaad aayega.
+pending_tasks|evening|hi-Latn|savage|tech|Alert: Aaj ke 80% tasks kal ke sprint mein migrate hone ke liye ready baithe hain.
+pending_tasks|evening|hi-Latn|savage|absurd|Teri to-do list itni lambi hai ki uska end dekhne ke liye elevator chahiye.
+pending_tasks|evening|hi-Latn|savage|desi|Kal ke liye jo chhod raha hai na, kal bhi tu wahi parso pe chhodega.
+pending_tasks|evening|hi-Latn|savage|banter|Ek aakhiri push maar le bhai, phir shaam ko bina guilt ke Netflix dekhna.
+pending_tasks|evening|hi-Latn|savage|setup|Shaam ka sach: jitni der tune bahane soche, utni der mein do kaam ho jaate.
+pending_tasks|evening|hi-Latn|savage|desi|Chalo sach bol—aaj kaam sach mein kiya ya bas Slack pe active dikhne ka natak tha?
+corporate_life|entertainment|en|friendly|meme|Nothing bonds coworkers faster than silently surviving a one-hour meeting with no agenda.
+corporate_life|entertainment|en|friendly|banter|My favorite corporate sport is guessing whether a 'quick huddle' will last ten minutes or an hour.
+corporate_life|entertainment|en|friendly|absurd|Corporate emails are just polite chess matches played with exclamation marks.
+corporate_life|entertainment|en|friendly|setup|If you end an email with 'Best,' it means you're busy; 'Warm regards' means you're negotiating.
+corporate_life|entertainment|en|savage|meme|Someone just booked a 30-minute meeting to align on when to schedule the actual meeting.
+corporate_life|entertainment|en|savage|banter|Corporate translation: 'Great visibility' means ten managers are now watching your typo.
+corporate_life|entertainment|en|savage|setup|Nothing says 'valued employee' like a glowing shoutout instead of an actual budget.
+corporate_life|entertainment|en|savage|absurd|Your calendar has so many overlapping invites it looks like a multiplayer boss fight.
+corporate_life|entertainment|hi-Latn|friendly|desi|Office mein 'quick call' ka matlab hota hai chai thandi hone ki poori guarantee.
+corporate_life|entertainment|hi-Latn|friendly|meme|Har corporate email ka sabse bada jhooth: 'Happy to help!'
+corporate_life|entertainment|hi-Latn|friendly|banter|Zoom call pe 'am I audible?' bolna ab hamara national greeting ban chuka hai.
+corporate_life|entertainment|hi-Latn|friendly|desi|Friday shaam ko jo khushi milti hai, woh kisi festival se kam nahi hoti.
+corporate_life|entertainment|hi-Latn|savage|desi|Manager ne 'stretch goal' bola hai, matlab salary wahi aur kaam double.
+corporate_life|entertainment|hi-Latn|savage|meme|Office townhall mein sabse zyada taaliyan tab bajti hain jab snacks ka announcement hota hai.
+corporate_life|entertainment|hi-Latn|savage|banter|Corporate life mein 'let's touch base' ka matlab hota hai ab agle saal milenge.
+programming|entertainment|en|friendly|tech|The best feeling in software engineering is fixing a bug on the first compile—rare, yet magical.
+programming|entertainment|en|friendly|meme|Rubber duck debugging works because explaining your code out loud immediately exposes the typo.
+programming|entertainment|en|friendly|absurd|A clean git history is just fiction written by people who know how to squash commits.
+programming|entertainment|en|friendly|banter|Every developer has a side project folder full of brilliant ideas stopped at 'hello world'.
+programming|entertainment|en|savage|tech|You wrote a clever one-liner today that future-you will need a PhD to decipher.
+programming|entertainment|en|savage|meme|Your test suite passes 100% because you commented out the three tests that failed.
+programming|entertainment|en|savage|banter|Spending six hours debugging only to discover you were editing the wrong environment file.
+programming|entertainment|hi-Latn|friendly|tech|Jab code pehli baar bina error ke compile ho jaye, toh thoda shak zaroor hota hai.
+programming|entertainment|hi-Latn|friendly|desi|Har programmer ka asli dost wahi hota hai jo bina judge kiye PR approve kar de.
+programming|entertainment|hi-Latn|friendly|meme|Demo ke time jo code chal jaye, wahi asli production-grade software hota hai.
+programming|entertainment|hi-Latn|friendly|banter|Raat ke 2 baje jo bug fix hota hai, subah uski kahani legend ban jaati hai.
+programming|entertainment|hi-Latn|savage|tech|Tune itne nested if-else likhe hain ki code kam aur sidhiyan zyada lag rahi hain.
+programming|entertainment|hi-Latn|savage|desi|Client demo se 5 minute pehle 'chhota sa change' karne wale log hi asli khatron ke khiladi hain.
+programming|entertainment|hi-Latn|savage|meme|Code review mein 'LGTM' likhne ka matlab: maine sirf pehli do lines padhi hain.
+programming|entertainment|hi-Latn|savage|banter|Tera variable naming dekh ke lagta hai tu secret agency ke liye code likh raha hai.
+procrastination|entertainment|en|friendly|meme|Sometimes the hardest part of a task is just opening the file without checking three apps first.
+procrastination|entertainment|en|friendly|banter|Fun fact: setting a five-minute timer tricks your brain into actually starting the boring stuff.
+procrastination|entertainment|en|friendly|absurd|My favorite procrastination genre is researching better productivity tools instead of using one.
+procrastination|entertainment|en|friendly|setup|Start with the tiniest, easiest piece—momentum usually shows up right after you begin.
+procrastination|entertainment|en|savage|meme|You just spent forty minutes customizing your workspace theme to avoid a ten-minute email.
+procrastination|entertainment|en|savage|banter|Refreshing your phone when zero notifications arrived is a bold way to spend an afternoon.
+procrastination|entertainment|en|savage|setup|Your browser history during work hours reads like a trivia night nobody invited you to.
+procrastination|entertainment|en|savage|absurd|You've been 'warming up' to start this task longer than a vintage diesel engine in winter.
+procrastination|entertainment|hi-Latn|friendly|desi|Bas paanch minute ke liye shuru kar de bhai, uske baad flow apne aap ban jayega.
+procrastination|entertainment|hi-Latn|friendly|banter|Kaam shuru karne ka sabse bada dushman hai: 'pehle thoda desk saaf kar leta hoon'.
+procrastination|entertainment|hi-Latn|friendly|meme|Ek chhota step le le yaar, perfection baad mein bhi add kar sakte hain.
+procrastination|entertainment|hi-Latn|savage|desi|Kaam ke time achanak se purani photos delete karne ka mood kaise aa jaata hai tujhe?
+procrastination|entertainment|hi-Latn|savage|meme|Tu kaam shuru karne ke liye itna mahurat nikal raha hai jaise koi shaadi fix karni ho.
+procrastination|entertainment|hi-Latn|savage|banter|Har 10 minute mein phone utha ke time dekhna aur phir 20 minute scroll karna—classic.
+procrastination|entertainment|hi-Latn|savage|desi|Bhai, kaam se bachne ke liye tune jitni creativity lagayi, utni kaam mein laga deta.
+deadlines|entertainment|en|friendly|banter|Nothing sharpens focus quite like realizing the due date is actually tomorrow, not next week.
+deadlines|entertainment|en|friendly|meme|Friendly nudge: finishing an hour early feels way cooler than a midnight photo finish.
+deadlines|entertainment|en|friendly|setup|Break that big deadline into two small chunks and watch the pressure drop instantly.
+deadlines|entertainment|en|savage|meme|Your timeline estimate was clearly written by an optimist who has never met you.
+deadlines|entertainment|en|savage|banter|Waiting until the final hour turns a simple task into an extreme sport nobody asked for.
+deadlines|entertainment|en|savage|tech|Countdown timer is in the red zone—maybe switch from planning mode to shipping mode.
+deadlines|entertainment|en|savage|absurd|Even a Bollywood climax has less last-minute sweating than your average submission.
+deadlines|entertainment|hi-Latn|friendly|desi|Time se pehle kaam khatam karne ka sukoon alag hi level ka hota hai, try karke dekh.
+deadlines|entertainment|hi-Latn|friendly|banter|Deadline door hai toh thoda-thoda abhi kar le, aakhiri din chill marega.
+deadlines|entertainment|hi-Latn|friendly|meme|Aaram se step-by-step chal, last-minute panic ki zaroorat hi nahi padegi.
+deadlines|entertainment|hi-Latn|friendly|desi|Abhi aadha ghanta laga de bhai, kal subah khud ko shabaashi dega.
+deadlines|entertainment|hi-Latn|savage|desi|Tera kaam tab tak shuru nahi hota jab tak deadline gate pe bell na baja de.
+deadlines|entertainment|hi-Latn|savage|meme|Last minute pe kaam karne ka confidence toh aisa hai jaise tera time machine garage mein khada ho.
+deadlines|entertainment|hi-Latn|savage|banter|Deadline kal ki hai aur tu abhi tak font size decide karne mein laga hai.
+deadlines|entertainment|hi-Latn|savage|desi|Abhi shuru kar de warna kal subah 'internet down tha' wala script likhna padega.
+done|done|en|friendly|banter|Boom! Checked off and handled like a pro. Keep that smooth momentum rolling.
+done|done|en|friendly|meme|Task defeated! +100 XP and a well-deserved moment of quiet pride.
+done|done|en|friendly|tech|Status updated to RESOLVED. Clean execution, zero drama.
+done|done|en|friendly|absurd|Somewhere a tiny digital confetti cannon just went off in your honor.
+done|done|en|friendly|setup|Look at you actually doing the thing—this is the energy we love to see.
+done|done|en|friendly|banter|Done and dusted! That looked effortless from over here.
+done|done|en|friendly|meme|Certified legend behavior—you saw the reminder and actually acted on it.
+done|done|en|friendly|tech|Green checkmark achieved! Pipeline is clear and spirits are high.
+done|done|en|friendly|banter|Solid win! One less thing on your mind and one more point for you.
+done|done|en|savage|banter|Wait, you actually clicked Done? Let me double-check if I'm in the right timeline.
+done|done|en|savage|meme|Suspiciously fast completion, but I'll allow it—don't make me audit you.
+done|done|en|savage|tech|Unexpected 200 OK received. Logging this rare event for historical records.
+done|done|en|savage|absurd|Hold on, let me frame this moment before you go back to snoozing everything.
+done|done|en|savage|setup|You finished it without a single excuse? Who are you and what did you do with the user?
+done|done|en|savage|banter|Look at you being responsible—careful, people might start expecting this regularly.
+done|done|en|savage|meme|You really clicked Done just to prove me wrong, didn't you? Respect.
+done|done|en|savage|tech|Zero retries needed? That's basically a miracle in this codebase.
+done|done|en|savage|banter|Impressive! Now let's see if you can do it twice in the same week.
+done|done|hi-Latn|friendly|desi|Kya baat hai bhai! Ekdum mast nipta diya, aise hi chalta reh.
+done|done|hi-Latn|friendly|banter|Done! Dekha, shuru karne ke baad itna bhi mushkil nahi tha na?
+done|done|hi-Latn|friendly|meme|Ek number kaam! Aaj toh khud ko ek extra chai treat banti hai.
+done|done|hi-Latn|friendly|desi|Zabardast! Ek aur task khatam, ab thoda halka aur fresh lag raha hoga.
+done|done|hi-Latn|friendly|tech|Task marked complete! Aaj tera productivity server full speed pe chal raha hai.
+done|done|hi-Latn|friendly|absurd|Wah! Dil khush kar diya tune, aaj toh mera din ban gaya.
+done|done|hi-Latn|friendly|desi|Shabaash boss! Isi flow mein raha toh shaam ko jaldi free ho jayega.
+done|done|hi-Latn|friendly|banter|Ho gaya! Chhota sa step tha, par feel ekdum champion wali aati hai.
+done|done|hi-Latn|savage|desi|Sach mein kar liya ya bas mujhe chup karane ke liye Done dabaya hai?
+done|done|hi-Latn|savage|banter|Arre wah, aaj suraj paschim se nikla hai kya? Time pe kaam ho gaya!
+done|done|hi-Latn|savage|meme|Itni jaldi Done click kar diya ki mera roast draft mein hi reh gaya.
+done|done|hi-Latn|savage|desi|Bhai, is khushi mein ab 2 ghante ka break mat le lena, sambhal ke.
+done|done|hi-Latn|savage|tech|Pehli baar mein Done? Lagta hai aaj system mein koi naya feature unlock hua hai.
+done|done|hi-Latn|savage|absurd|Ruk, screenshot le leta hoon—kisi ko bataunga toh bharosa nahi karega.
+done|done|hi-Latn|savage|desi|Chalo kuch toh dhang ka hua aaj, warna mujhe laga tha phir snooze aayega.
+done|done|hi-Latn|savage|banter|Good job! Ab iska statue mat banwana, agla task bhi line mein hai.
+done|done|hi-Latn|savage|meme|Done daba ke jo sukoon mila hai na, uska aadha bhi kaam karke mila ho toh badiya hai.
+snooze|snooze|en|friendly|banter|No worries, finish your thought—I'll swing back around in a few minutes.
+snooze|snooze|en|friendly|meme|Snooze accepted! Putting this reminder on gentle standby while you wrap up.
+snooze|snooze|en|friendly|tech|Timer rescheduled. I'll ping you again once your current thread finishes.
+snooze|snooze|en|friendly|absurd|Alright, I'll go grab a virtual snack and check back in shortly.
+snooze|snooze|en|friendly|setup|Fair enough—mid-flow is sacred. Catch you in a few minutes!
+snooze|snooze|en|friendly|banter|Got it, taking a quick lap in the background. See you soon!
+snooze|snooze|en|friendly|meme|Intermission granted! Don't forget I'm coming back for Part Two.
+snooze|snooze|en|friendly|tech|Task deferred cleanly. Ping scheduled—finish what you're doing!
+snooze|snooze|en|friendly|banter|Totally fine, take five! I'll tap you on the shoulder again in a bit.
+snooze|snooze|en|savage|banter|Sure, hit Snooze—we both know future-you is going to hit it again too.
+snooze|snooze|en|savage|meme|Snoozing a reminder is just procrastination with a fancier button.
+snooze|snooze|en|savage|tech|Snooze logged. At this rate, you're stress-testing my notification queue.
+snooze|snooze|en|savage|absurd|Fine, I'll wait in the hallway like a very patient, slightly judgmental butler.
+snooze|snooze|en|savage|setup|Oh, five more minutes? That's adorable. See you at the exact same spot.
+snooze|snooze|en|savage|banter|You click Snooze with the reflexes of an esports champion. Impressive, honestly.
+snooze|snooze|en|savage|meme|Bold strategy: pushing it five minutes into the future and hoping it vanishes.
+snooze|snooze|en|savage|tech|Delaying again? Your latency is starting to look like dial-up internet.
+snooze|snooze|hi-Latn|friendly|desi|Koi baat nahi bhai, kaam khatam kar le—main thodi der mein phir yaad dila dunga.
+snooze|snooze|hi-Latn|friendly|banter|Done, thoda break de diya! Paanch minute mein wapas milte hain.
+snooze|snooze|hi-Latn|friendly|meme|Snooze manzoor hai! Tab tak main background mein wait kar leta hoon.
+snooze|snooze|hi-Latn|friendly|desi|Theek hai boss, apna flow mat tod—main thodi der baad phir aa jaunga.
+snooze|snooze|hi-Latn|friendly|tech|Reminder postpone ho gaya! Current task complete kar le, phir milte hain.
+snooze|snooze|hi-Latn|friendly|absurd|Chal theek hai, main tab tak ek chhota sa power nap le leta hoon.
+snooze|snooze|hi-Latn|friendly|desi|Aaram se kar le yaar, koi jaldi nahi—bas agli baar mat bhoolna.
+snooze|snooze|hi-Latn|friendly|banter|Snooze set! Jab tak main wapas aaun, tu ready rehna.
+snooze|snooze|hi-Latn|friendly|setup|Chalo paanch minute ka grace period diya—phir pakka kar lena.
+snooze|snooze|hi-Latn|savage|desi|Phir snooze? Bhai tera 'abhi karta hoon' aur sarkari kaam dono ek jaise hain.
+snooze|snooze|hi-Latn|savage|banter|Snooze dabane ki speed dekh ke lagta hai tu iski roz practice karta hai.
+snooze|snooze|hi-Latn|savage|meme|Paanch minute aur? Yeh wahi paanch minute hain jo subah alarm pe bole the.
+snooze|snooze|hi-Latn|savage|desi|Theek hai, kar le snooze—main phir aaunga, mere paas bahut free time hai.
+snooze|snooze|hi-Latn|savage|tech|Snooze loop detected! Bhai infinite recursion mat bana de isko.
+snooze|snooze|hi-Latn|savage|absurd|Itni baar snooze kiya hai ki ab mujhe bhi aalas aane laga hai.
+snooze|snooze|hi-Latn|savage|desi|Abhi kaam nahi karna toh seedha bol de, yeh 5-5 minute ka suspense kyun?
+snooze|snooze|hi-Latn|savage|banter|Tera snooze button aaj sabse zyada overtime kar raha hai poore laptop mein.
+snooze|snooze|hi-Latn|savage|meme|Chal theek hai, 5 minute baad phir se wahi '5 minute aur' sunne aa jaunga.
+dismiss|dismiss|en|friendly|banter|Got it, stepping out of your way—catch you on the next round!
+dismiss|dismiss|en|friendly|meme|Message received! Closing the curtain quietly and letting you focus.
+dismiss|dismiss|en|friendly|tech|Notification cleared. Going silent mode until the next scheduled ping.
+dismiss|dismiss|en|friendly|absurd|Off I go into the digital sunset—holler if you need a nudge later.
+dismiss|dismiss|en|friendly|banter|Fair enough, skipping this one! Have a smooth rest of your session.
+dismiss|dismiss|en|savage|banter|Ouch, dismissed without even a goodbye? Cold, honestly, very cold.
+dismiss|dismiss|en|savage|meme|Cool, just close me like a pop-up ad. I'll remember this during your next deadline.
+dismiss|dismiss|en|savage|tech|403 Forbidden: User refused helpful advice. Exiting gracefully anyway.
+dismiss|dismiss|en|savage|absurd|Fine, I'll take my award-winning comedy elsewhere. Your loss.
+dismiss|dismiss|en|savage|banter|Dismissed in under a second—didn't even let me finish my punchline.
+dismiss|dismiss|hi-Latn|friendly|desi|Theek hai bhai, abhi disturb nahi karta—baad mein aaram se milte hain.
+dismiss|dismiss|hi-Latn|friendly|banter|Okay boss, side ho raha hoon! Apna kaam mast continue kar.
+dismiss|dismiss|hi-Latn|friendly|meme|Skip kar diya? Koi scene nahi, agle reminder pe fresh entry marunga.
+dismiss|dismiss|hi-Latn|friendly|desi|Samajh gaya, abhi busy hai tu—chalo main chup-chaap nikalta hoon.
+dismiss|dismiss|hi-Latn|friendly|banter|Done, gayab ho gaya! Zaroorat pade toh main yahin hoon.
+dismiss|dismiss|hi-Latn|savage|desi|Seedha dismiss? Itni berukhi toh crush bhi nahi dikhati bhai.
+dismiss|dismiss|hi-Latn|savage|banter|Wah, poora padha bhi nahi aur band kar diya—kya hi izzat hai meri.
+dismiss|dismiss|hi-Latn|savage|meme|Dismiss maar ke khud ko bada busy dikha raha hai, par mujhe sab pata hai.
+dismiss|dismiss|hi-Latn|savage|desi|Theek hai ja raha hoon, phir shaam ko mat bolna kisi ne yaad nahi dilaya.
+dismiss|dismiss|hi-Latn|savage|absurd|Ek second mein bhaga diya? Lagta hai main reminder nahi, spam call hoon.

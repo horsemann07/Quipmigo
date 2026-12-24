@@ -14,10 +14,10 @@ class V1Comedy(unittest.TestCase):
    i=r['source_number'];self.assertEqual(r['text'],changes[i]['active'] if i in changes else source[i-1]);
    if i in changes:self.assertEqual(changes[i]['original'],source[i-1])
  def test_runtime_event_mapping(self):
-  self.assertEqual(collections.Counter(r['event'] for r in ROWS),dict(water=50,movement=100,morning=50,evening=50,entertainment=250,done=16,snooze=16,dismiss=8))
+  self.assertEqual(collections.Counter(r['event'] for r in ROWS),dict(water=150,movement=200,morning=125,evening=125,entertainment=310,done=51,snooze=51,dismiss=28))
  def test_large_pool_without_repeat_across_restart(self):
   with tempfile.TemporaryDirectory() as tmp:
-   path=Path(tmp)/'history.json';a=DialogueSelector(path,13);ids=[a.pick('spider_man','entertainment')['id'] for _ in range(130)];b=DialogueSelector(path,9);ids += [b.pick('spider_man','entertainment')['id'] for _ in range(120)];self.assertEqual(len(set(ids)),250);self.assertNotEqual(b.pick('spider_man','entertainment')['id'],ids[-1])
+   path=Path(tmp)/'history.json';a=DialogueSelector(path,13);ids=[a.pick('spider_man','entertainment')['id'] for _ in range(130)];b=DialogueSelector(path,9);ids += [b.pick('spider_man','entertainment')['id'] for _ in range(180)];self.assertEqual(len(set(ids)),310);self.assertNotEqual(b.pick('spider_man','entertainment')['id'],ids[-1])
  def test_all_categories_in_lab(self):
   s=(ROOT/'playground/Comedy-Lab.html').read_text(encoding='utf-8');start=s.index('const rows=')+11;rows,_=json.JSONDecoder().raw_decode(s[start:]);self.assertEqual(rows,ROWS)
  def test_motion_assets_unchanged_from_baseline_contract(self):

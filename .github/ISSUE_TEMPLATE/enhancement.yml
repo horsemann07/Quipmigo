@@ -1,71 +1,24 @@
 name: Enhancement
-description: Improve an existing Quipmigo feature.
+description: Suggest an improvement.
 title: '[Enhancement] '
-labels:
-- enhancement
+labels: [enhancement]
 body:
-- type: markdown
-  attributes:
-    value: Please provide clear, reproducible details. Do not include private task
-      data or credentials.
-- type: textarea
-  id: summary
-  attributes:
-    label: Description
-    description: Which existing feature should be improved?
-  validations:
-    required: true
-- type: textarea
-  id: current
-  attributes:
-    label: Current behavior
-    description: Describe the current limitation.
-  validations:
-    required: true
-- type: textarea
-  id: proposed
-  attributes:
-    label: Proposed improvement
-    description: Describe the desired change.
-  validations:
-    required: true
-- type: textarea
-  id: acceptance
-  attributes:
-    label: Acceptance criteria
-    description: How should the improvement be verified?
-  validations:
-    required: true
-- type: dropdown
-  id: priority
-  attributes:
-    label: Priority
-    description: Suggested priority; maintainers can adjust the issue labels.
-    options:
-    - P0 - Critical
-    - P1 - High
-    - P2 - Medium
-    - P3 - Low
-    default: 2
-  validations:
-    required: true
-- type: dropdown
-  id: platform
-  attributes:
-    label: Platform
-    description: Where does this issue or change apply?
-    options:
-    - Windows
-    - macOS
-    - Both
-    - Not applicable / unsure
-  validations:
-    required: true
-- type: input
-  id: version
-  attributes:
-    label: Quipmigo version
-    description: Version or commit under test.
-    placeholder: v2.1.0 Beta
-  validations:
-    required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: What should improve, and how should it work? Remove any private information.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+      default: 2
+    validations:
+      required: false

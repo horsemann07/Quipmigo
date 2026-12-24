@@ -3,7 +3,7 @@ from pathlib import Path
 import json,re
 ROOT=Path(__file__).resolve().parents[1]
 p=ROOT/'playground/Comedy-Lab.html'
-s=p.read_text(encoding='utf-8').replace('V0.8.0','V1.0.0').replace('Test punchlines without waiting for animations.', '500 supplied jokes + 40 response lines. Test punchlines without waiting for animations.')
+s=p.read_text(encoding='utf-8').replace('V0.8.0','V1.0.0').replace('Test punchlines without waiting for animations.', '1,040 active dialogues. Test punchlines without waiting for animations.')
 rows=[r for r in json.loads((ROOT/'assets/dialogue_bank.json').read_text(encoding='utf-8')) if r['character']=='spider_man']
 a=s.index('const rows=')+len('const rows=');_,n=json.JSONDecoder().raw_decode(s[a:]);s=s[:a]+json.dumps(rows,ensure_ascii=False).replace('</','<\\/')+s[a+n:]
 a=s.index('const names=');b=s.index('let bag=',a)
