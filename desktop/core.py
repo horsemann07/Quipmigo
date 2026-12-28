@@ -4,11 +4,14 @@ from pathlib import Path
 import json, os, tempfile, sys
 VERSION='2.0.0'
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
-SKILLS={'random':'Surprise me (shuffle)', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics'}
+SKILLS={'random':'Automatic', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics', **{'web_relay': 'Two-web relay', 'web_rappel': 'Upright web rappel', 'rebound_hops': 'Double rebound jump', 'side_vault': 'Sideways vault', 'tuck_roll': 'Tuck and roll', 'cartwheel': 'Cartwheel entrance', 'dash_salute': 'Dash and salute', 'stretch_arrival': 'Walk and stretch'}}
+from .duo import DUO_SKILLS
+CHARACTERS={'spider':'Spider-Man','grogu':'Baby Yoda (Grogu)','duo':'Tom & Jerry','random':'Automatic'}
+GROGU_SKILLS={'auto':'Automatic',**{str(i):name for i,name in enumerate(('Floating pod entrance','Force levitation','Floating descent','Curious peek','Cute walking','Force jump','Meditation','Mischievous reaction','Cookie break','Water break','Sleep mode','Celebration','Floating exit'))}}
 EVENTS={'water':'Water reminder','morning':'Morning task planning','evening':'Evening task review','movement':'Walking / stretching reminder','entertainment':'Just for fun'}
-LANGUAGES={'all':'English + Hinglish','en':'English','hi-Latn':'Hinglish'}
-HUMOURS={'smart':'All / Smart Mix','all':'Mixed comedy','friendly':'Jokes / playful','savage':'Roast / savage'}
-SPEEDS={'0.5':'Half speed','1':'Normal','2':'Double speed'}
+LANGUAGES={'all':'Automatic — English + Hinglish','en':'English','hi-Latn':'Hinglish'}
+HUMOURS={'smart':'Automatic — all humour','all':'Mixed comedy','friendly':'Jokes / playful','savage':'Roast / savage'}
+SPEEDS={'auto':'Automatic','0.5':'Half speed','1':'Normal','2':'Double speed'}
 HOTKEY_MODIFIERS={'Ctrl+Alt':0x0002|0x0001,'Ctrl+Shift':0x0002|0x0004,'Ctrl+Alt+Shift':0x0002|0x0001|0x0004}
 HOTKEY_KEYS={**{k:ord(k) for k in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'},**{f'F{i}':0x6F+i for i in range(1,13)}}
 DEFAULT_HOTKEY='Ctrl+Alt+T'
@@ -36,6 +39,9 @@ def data_dir():
 @dataclass
 class Settings:
  theme:str='dark'
+ character:str='spider'
+ grogu_skill:str='auto'
+ duo_skill:str='auto'
  entrance:str='random'
  language:str='all'
  humour:str='smart'
@@ -67,7 +73,7 @@ class Settings:
   except (OSError,ValueError):return cls()
   if not isinstance(d,dict):return cls()
   obj=cls(**{f.name:d[f.name] for f in fields(cls) if f.name in d})
-  for key,allowed,default in [('theme',('dark','light'),'dark'),('entrance',SKILLS,'random'),('language',LANGUAGES,'all'),('humour',HUMOURS,'smart'),('speed',SPEEDS,'1')]:
+  for key,allowed,default in [('theme',('dark','light'),'dark'),('character',CHARACTERS,'spider'),('grogu_skill',GROGU_SKILLS,'auto'),('duo_skill',DUO_SKILLS,'auto'),('entrance',SKILLS,'random'),('language',LANGUAGES,'all'),('humour',HUMOURS,'smart'),('speed',SPEEDS,'1')]:
    v=getattr(obj,key)
    if not isinstance(v,str) or v not in allowed:setattr(obj,key,default)
   if not isinstance(obj.monitor,str) or len(obj.monitor)>256:obj.monitor='cursor'
@@ -103,15 +109,41 @@ class Settings:
  def request(self,event):
   if event not in EVENTS:raise ValueError('Unknown event')
   return dict(event=event,entrance=self.entrance,language=self.language,humour=self.humour,speed=self.speed)
+def choose_character(character,previous=None):
+ if character!='random':return character if character in CHARACTERS else 'spider'
+ import random
+ return random.choice([c for c in ('spider','grogu','duo') if c!=previous])
 def blocked(settings,busy=False,fullscreen=False):
  if busy:return 'A performance is already running.'
  if settings.dnd:return 'Do not disturb is enabled.'
  if settings.fullscreen and fullscreen:return 'A full-screen application is active.'
  return ''
 def popup_position(area,size,root):
- """Place the interactive bubble beside the character; support negative monitor origins."""
- x,y,w,h=area;pw,ph=size; gap=16
- rx=x+w*float(root.get('x',.5));ry=y+h*float(root.get('y',.65))
- px=rx+min(110,w*.09) if rx<x+w*.53 else rx-pw-min(110,w*.09)
- py=ry-ph*.5
- return (int(max(x+gap,min(x+w-pw-gap,px))),int(max(y+gap,min(y+h-ph-gap,py))))
+ """Place beside visible character bounds; prefer above when side space is tight."""
+ import math
+ x,y,w,h=area;pw,ph=size;gap=16
+ def value(key,default,low=0.,high=1.):
+  try:v=float(root.get(key,default))
+  except (ValueError,TypeError,AttributeError):v=default
+  if not math.isfinite(v):v=default
+  return min(high,max(low,v))
+ rx=x+w*value('x',.5);ry=y+h*value('y',.65)
+ # Radius is the normalized horizontal half-width of the rendered character(s).
+ clearance=max(min(110,w*.09),value('radius',0.)*w)+gap
+ vertical=max(min(125,h*.14),value('radiusY',0.)*h)+gap
+ left=x+gap;right=max(left,x+w-pw-gap);top=y+gap;bottom=max(top,y+h-ph-gap)
+ options=[
+  (rx+clearance,ry-ph/2,'right'),
+  (rx-clearance-pw,ry-ph/2,'left'),
+  (rx-pw/2,ry-vertical-ph,'above'),
+  (rx-pw/2,ry+vertical,'below')]
+ # Prefer the side with room. A wide duo may require placing above both.
+ if rx>x+w*.53:options[0],options[1]=options[1],options[0]
+ for px,py,side in options:
+  if side in ('right','left') and left<=px<=right:return int(px),int(max(top,min(bottom,py)))
+  if side in ('above','below') and top<=py<=bottom:return int(max(left,min(right,px))),int(py)
+ # Small monitor: choose least displacement from a valid adjacent position.
+ def clamp_position(p):return max(left,min(right,p[0])),max(top,min(bottom,p[1]))
+ best=min(options,key=lambda p:sum((a-b)**2 for a,b in zip(p,clamp_position(p))))
+ px,py=clamp_position(best);return int(px),int(py)
+

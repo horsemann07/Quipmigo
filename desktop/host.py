@@ -3,17 +3,18 @@ import json, logging, time, sys, sqlite3
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
-from PySide6.QtCore import Qt, QUrl, QTimer, QLockFile, Signal
+from PySide6.QtCore import Qt, QUrl, QTimer, QLockFile, Signal, QCoreApplication, QEvent
 from PySide6.QtGui import QColor, QCursor, QIcon, QPixmap, QPainter, QFont, QAction
 from PySide6.QtWidgets import (QApplication,QWidget,QMainWindow,QSystemTrayIcon,QMenu,QLabel,QPushButton,QComboBox,QCheckBox,QSpinBox,QVBoxLayout,QHBoxLayout,QGridLayout,QFrame,QStackedWidget,QMessageBox,QScrollArea,QTabWidget)
 from PySide6.QtWebEngineCore import QWebEnginePage,QWebEngineProfile,QWebEngineSettings,QWebEngineUrlRequestInterceptor
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from .core import VERSION,ROOT,SKILLS,EVENTS,LANGUAGES,HUMOURS,SPEEDS,Settings,blocked,popup_position,HOTKEY_MODIFIERS,HOTKEY_KEYS,hotkey_parts,response_expired,MORNING_TRIGGERS,EVENING_TRIGGERS,EVENING_SESSION_TRIGGERS
+from .duo import DUO_SKILLS,SCENES,dialogue as duo_dialogue
+from .performance import PerformanceRotation,GROGU_CONTEXT,TITLES
+from .core import VERSION,ROOT,SKILLS,CHARACTERS,GROGU_SKILLS,choose_character,EVENTS,LANGUAGES,HUMOURS,SPEEDS,Settings,blocked,popup_position,HOTKEY_MODIFIERS,HOTKEY_KEYS,hotkey_parts,response_expired,MORNING_TRIGGERS,EVENING_TRIGGERS,EVENING_SESSION_TRIGGERS
 from .windows import fullscreen_active,startup_enabled,set_startup,lock_workstation
 from .release import local_renderer_allowed,verify_runtime
 from .recovery import decode_snapshot,recovery_reason,fallback_line
 from .comedy import DesktopComedy
-from .filter_controls import DialogueChecklist
 from tasks.deadlines import deadline_preview
 from tasks.store import TaskStore, day
 from tasks.hydration import HydrationStore, water_label, liters
@@ -131,15 +132,15 @@ class Overlay(QWidget):
 class ReminderPopup(QWidget):
  def __init__(self,host):
   super().__init__(None,F.Tool|F.FramelessWindowHint|F.WindowStaysOnTopHint|F.WindowDoesNotAcceptFocus);self.host=host;self.setObjectName('popup');self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating);self.setFixedWidth(365);self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
-  outer=QVBoxLayout(self);outer.setContentsMargins(0,0,0,0);self.panel=QFrame();self.panel.setObjectName('polishCard');outer.addWidget(self.panel);v=QVBoxLayout(self.panel);v.setContentsMargins(15,13,15,13);v.setSpacing(9);self.title=plain('WATER REMINDER','popupTitle');self.line=plain('','popupJoke');header=QHBoxLayout();header.addWidget(self.title,1);v.addLayout(header);self.water_summary=plain('','smallMuted');v.addWidget(self.water_summary);self.artwork=ReminderArtwork();v.addWidget(self.artwork);v.addWidget(self.line);self.deadline=plain('','smallMuted');self.deadline.setObjectName('deadlineDetails');self.deadline.hide();v.addWidget(self.deadline);self.row=QWidget();r=QHBoxLayout(self.row);r.setContentsMargins(0,0,0,0);r.setSpacing(7)
+  outer=QVBoxLayout(self);outer.setContentsMargins(0,0,0,0);self.panel=QFrame();self.panel.setObjectName('polishCard');outer.addWidget(self.panel);v=QVBoxLayout(self.panel);v.setContentsMargins(15,13,15,13);v.setSpacing(9);self.title=plain('WATER REMINDER','popupTitle');self.line=plain('','popupJoke');header=QHBoxLayout();self.symbol=reminder_graphic('water',30);header.addWidget(self.symbol);header.addWidget(self.title,1);v.addLayout(header);self.water_summary=plain('','smallMuted');v.addWidget(self.water_summary);self.artwork=ReminderArtwork();v.addWidget(self.artwork);v.addWidget(self.line);self.deadline=plain('','smallMuted');self.deadline.setObjectName('deadlineDetails');self.deadline.hide();v.addWidget(self.deadline);self.row=QWidget();r=QHBoxLayout(self.row);r.setContentsMargins(0,0,0,0);r.setSpacing(7)
   self.done=button('Done',lambda:self.host.respond('done'),True);self.snooze=button('Snooze',lambda:self.host.respond('snooze'));self.dismiss=button('Dismiss',lambda:self.host.respond('defer' if self.host.scheduled and self.host.scheduled.event=='evening' else 'dismiss'))
   for b in (self.done,self.snooze,self.dismiss):b.setFocusPolicy(Qt.FocusPolicy.NoFocus);r.addWidget(b)
   v.addWidget(self.row);self.confirm_water=button('Log water (actual)',lambda:self.host.respond('log_water'),True);v.addWidget(self.confirm_water);self.confirm_water.hide();self.hint=plain('Reminder','smallMuted');v.addWidget(self.hint)
  def update_content(self,s,area):
   scheduled=self.host.scheduled
-  event=s.get('event');event=event if event in COLORS else 'entertainment';c=accent(event,self.host.settings.theme);self.title.setStyleSheet(f'color:{c};');self.panel.setStyleSheet(f'QFrame#polishCard{{border:1px solid {c};border-radius:13px;}}');self.done.setText('Review tasks' if event=='evening' else 'Choose priorities' if event=='morning' else 'View tasks' if event=='deadline' else 'Done');self.done.setStyleSheet(f'background:{c};color:{"#101827" if self.host.settings.theme=="dark" else "white"};font-weight:700;')
+  presentation=s.get('event');event=presentation if presentation in COLORS else 'entertainment';skill_only=bool((self.host.payload or {}).get('skill_preview'));set_reminder_graphic(self.symbol,event,30);c=accent(event,self.host.settings.theme);self.title.setStyleSheet(f'color:{c};');self.panel.setStyleSheet(f'QFrame#polishCard{{border:1px solid {c};border-radius:13px;}}');self.done.setText('Review tasks' if event=='evening' else 'Choose priorities' if event=='morning' else 'View tasks' if event=='deadline' else 'Done');self.done.setStyleSheet(f'background:{c};color:{"#101827" if self.host.settings.theme=="dark" else "white"};font-weight:700;')
   self.hint.setText((scheduled.date+' · Dismiss skips this reminder for that date') if scheduled and event in ('morning','evening') else ('Snooze: '+str(self.host.settings.snooze_minutes)+' active minutes') if scheduled else 'Preview · dismiss does not change daily status' if event in ('morning','evening') else 'Manual preview · timers unchanged')
-  self.title.setText('WALKING & STRETCHING' if event=='movement' and s['mode']=='talk' else str(s.get('title','')).upper());self.line.setText(str(s.get('line','')));self.row.setVisible(s['mode']=='talk');self.snooze.setVisible(event!='deadline');self.snooze.setText(f'Snooze {self.host.settings.snooze_minutes} min');self.snooze.setEnabled(event not in ('entertainment','deadline'))
+  self.title.setText(TITLES.get(presentation,TITLES['entertainment']).upper() if s['mode']=='talk' else str(s.get('title','')).upper());self.line.setText(str(s.get('line','')));self.row.setVisible(s['mode']=='talk');self.snooze.setVisible(event!='deadline');self.snooze.setText(f'Snooze {self.host.settings.snooze_minutes} min');self.snooze.setEnabled(event not in ('entertainment','deadline'))
   self.dismiss.setText('Next lock/shutdown' if event=='evening' and scheduled else 'Dismiss')
   if event=='evening':self.done.setText('Review');self.snooze.setText(f'Snooze {self.host.settings.snooze_minutes} min');self.hint.setText(('Review '+scheduled.date+' · No auto-dismiss · Next lock/shutdown defers review') if scheduled else 'Preview · No auto-dismiss')
   review_day=scheduled.date if event=='evening' and scheduled and scheduled.date else day()
@@ -147,8 +148,8 @@ class ReminderPopup(QWidget):
   except ERRORS:log.exception('Water summary unavailable');total=None
   self.artwork.configure(event,total);self.artwork.setVisible(s['mode']=='talk' or event=='water')
   self.water_summary.setText(('Water today: ' if review_day==day() else 'Water on '+review_day+': ')+(water_label(total) if total is not None else 'Unavailable'))
-  self.water_summary.setVisible(True)
-  self.confirm_water.setVisible(event=='water' and s['mode']=='talk' and not scheduled)
+  self.water_summary.setVisible(event in ('water','evening'))
+  self.confirm_water.setVisible(event=='water' and s['mode']=='talk' and not scheduled and not skill_only)
   self.confirm_water.setText(f'Log {self.host.water_amount} mL (actual)')
   if event=='water' and s['mode']=='talk':
    serving=self.host.water_amount if scheduled else self.host.settings.water_serving_ml
@@ -156,12 +157,14 @@ class ReminderPopup(QWidget):
    self.hint.setText(f'Log {serving} mL when you press Done · Snooze/Dismiss log nothing' if scheduled else 'Preview Done logs nothing; use Log water to confirm actual intake.')
   if event=='water' and s['mode']=='reaction' and self.host.water_logged:self.hint.setText(f'{self.host.water_amount} mL added to today’s log')
   if event=='deadline':self.hint.setText('Daily deadline alert · completed tasks are excluded')
+  if skill_only:
+   self.done.setText('Done (preview)');self.snooze.setEnabled(False);self.hint.setText('Skill preview · no tasks, timers or water logs changed')
   details=deadline_preview(self.host.deadline_rows,self.host.deadline_day) if event in ('morning','deadline') and s['mode']=='talk' else ''
   self.deadline.setText(('UPCOMING DEADLINES\n' if event=='morning' else '')+details)
   self.deadline.setStyleSheet('QLabel{background:#3f242c;color:#fecaca;padding:8px;border-radius:8px;font-size:12px;}' if self.host.settings.theme=='dark' else 'QLabel{background:#efe0d8;color:#9f1239;padding:8px;border-radius:8px;font-size:12px;}')
   self.deadline.setVisible(bool(details));self.adjustSize();root=s.get('root') or {'x':.5,'y':.65}
   # Position once per popup phase rather than jittering with every body gesture.
-  self.move(*popup_position((area.x(),area.y(),area.width(),area.height()),(self.width(),self.height()),root));self.show();self.raise_()
+  self.anchor_root=dict(root);self.move(*popup_position((area.x(),area.y(),area.width(),area.height()),(self.width(),self.height()),root));self.show();self.raise_()
 
 class Dashboard(QMainWindow):
  def __init__(self,host):
@@ -218,16 +221,25 @@ class Dashboard(QMainWindow):
  def tasks_page(self):
   v=self.page('','',scrollable=False);self.task_page=TaskPage(self.host);v.addWidget(self.task_page,1)
  def character(self):
-  v=self.page('Character & skills');f,c=card('Performance controls');self.entrance=combo(SKILLS,self.host.settings.entrance);self.speed=combo(SPEEDS,self.host.settings.speed);self.language=DialogueChecklist(self.host.settings.language);self.humour=DialogueChecklist(self.host.settings.humour,humour=True)
-  self.character_choice=combo({'spider':'Spider-Man (current character)'},'spider')
+  v=self.page('Character & skills');f,c=card('Performance controls');self.entrance=combo(SKILLS,self.host.settings.entrance);self.speed=combo(SPEEDS,self.host.settings.speed);self.language=combo(LANGUAGES,self.host.settings.language);self.humour=combo(HUMOURS,self.host.settings.humour)
+  self.character_choice=combo(CHARACTERS,self.host.settings.character)
+  self.character_choice.currentIndexChanged.connect(lambda _:self.host.change('character',self.character_choice.currentData()))
+  self.entrance.setToolTip('Automatic rotates through skills. Select a specific character to choose a manual skill.')
   grid=QGridLayout();grid.setHorizontalSpacing(18);grid.setVerticalSpacing(12);grid.addWidget(plain('Character'),0,0);grid.addWidget(self.character_choice,0,1)
-  for i,(label,key,widget) in enumerate([('Entrance','entrance',self.entrance),('Playback speed','speed',self.speed),('Dialogue language','language',self.language),('Humour','humour',self.humour)]):
+  for i,(label,key,widget) in enumerate([('Entrance / skill','entrance',self.entrance),('Playback speed','speed',self.speed),('Dialogue language','language',self.language),('Humour','humour',self.humour)]):
    grid.addWidget(plain(label),i+1,0);grid.addWidget(widget,i+1,1)
-   if isinstance(widget,DialogueChecklist):widget.selectionChanged.connect(lambda value,key=key:self.host.change(key,value))
+   if key=='entrance':widget.currentIndexChanged.connect(lambda _:self.host.change('duo_skill' if self.host.settings.character=='duo' else 'grogu_skill' if self.host.settings.character=='grogu' else 'entrance',self.entrance.currentData()))
    else:widget.currentIndexChanged.connect(lambda _,key=key,widget=widget:self.host.change(key,widget.currentData()))
+  self.update_character_controls()
   grid.setColumnMinimumWidth(0,145);grid.setColumnStretch(1,1);c.addLayout(grid)
-  r=QHBoxLayout();r.addStretch();r.addWidget(button('Preview selected skill',lambda:self.host.start('water'),True));c.addLayout(r);v.addWidget(f)
+  r=QHBoxLayout();r.addStretch();r.addWidget(button('Preview selected skill',self.host.preview_skill,True));c.addLayout(r);v.addWidget(f)
   f,c=card('Actions');r=QHBoxLayout();self.preview_event=combo({'water':'Water','movement':'Walk / stretch','morning':'Morning','evening':'Evening','entertainment':'Surprise me'},'water');r.addWidget(self.preview_event,1);r.addWidget(button('Preview',lambda:self.host.start(self.preview_event.currentData()),True));r.addWidget(button('Stop',self.host.stop));c.addLayout(r);v.addWidget(f);v.addStretch()
+ def update_character_controls(self):
+  character=self.host.settings.character;options=DUO_SKILLS if character=='duo' else GROGU_SKILLS if character=='grogu' else SKILLS;value=self.host.settings.duo_skill if character=='duo' else self.host.settings.grogu_skill if character=='grogu' else self.host.settings.entrance
+  if character=='random':options={'random':'Automatic'};value='random'
+  self.entrance.blockSignals(True);self.entrance.clear()
+  for key,label in options.items():self.entrance.addItem(label,key)
+  self.entrance.setCurrentIndex(max(0,self.entrance.findData(value)));self.entrance.setEnabled(character!='random');self.entrance.blockSignals(False)
  def notes_page(self):
   v=self.page('Notes');v.addWidget(plain('Coming later.','muted'));v.addStretch()
  def settings_page(self):
@@ -292,7 +304,7 @@ class Dashboard(QMainWindow):
 
 class Host:
  def __init__(self,app,data,cpu=False,safe=False):
-  self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.water_milestone=0;self.celebration=None;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=QSystemTrayIcon.isSystemTrayAvailable()
+  self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.water_milestone=0;self.celebration=None;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.reaction_joke=None;self.rotation=PerformanceRotation(data/'performance-history.json');self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=QSystemTrayIcon.isSystemTrayAvailable()
   self.reclaim_timer=QTimer();self.reclaim_timer.setSingleShot(True);self.reclaim_timer.setInterval(90000);self.reclaim_timer.timeout.connect(self.reclaim_overlay);self.timer=QTimer();self.timer.setInterval(200);self.timer.timeout.connect(self.poll);self.popup=ReminderPopup(self);self.dashboard=Dashboard(self);self.dashboard.task_page.refresh();self.tray=None;self.tray_hover=None;self.dnd_action=None;self.quick_action=None;self.last_idle=None;self.last_blocked=False
   if self.tray_available:
    self.tray=QSystemTrayIcon(self.icon,app);self.tray.setToolTip('Quipmigo · running in background');self.menu=QMenu();self.menu.aboutToShow.connect(lambda:self.refresh_reminders())
@@ -324,6 +336,7 @@ class Host:
   setattr(self.settings,key,value)
   try:self.settings.save(self.data/'settings.json')
   except OSError as e:log.error('Settings save failed: %s',e);self.status('Settings could not be saved')
+  if key=='character':self.dashboard.update_character_controls()
   if key=='theme':self.apply_theme();self.dashboard.task_page.refresh()
   if key in ('quick_hotkey','hotkey_chord'):
    self.hotkey.configure(self.settings.hotkey_chord,self.settings.quick_hotkey and not self.safe);self.refresh_hotkey()
@@ -382,6 +395,8 @@ class Host:
   try:self.hydration.undo_last();self.refresh_reminders()
   except ERRORS:log.exception('Undo water log failed');self.status('Water entry could not be removed')
  def record_reminder_shown(self):
+  if self.payload and self.payload.get('duo_context')=='deadline' and not self.shown_recorded:
+   self.shown_recorded=True;self.mark_deadlines_shown()
   if self.scheduled and not self.shown_recorded:
    self.shown_recorded=True
    try:self.reviews.record_shown(self.scheduled.event)
@@ -528,11 +543,13 @@ class Host:
    self.profile=QWebEngineProfile('QuipmigoLocal',self.app);self.profile.setPersistentStoragePath(str(self.data/'web-storage'));self.profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.NoCache);self.profile.downloadRequested.connect(lambda request:request.cancel());self.policy=LocalOnly(ROOT/'assets/desktop_overlay.html',self.profile);self.profile.setUrlRequestInterceptor(self.policy)
   self.overlay=Overlay(self.profile,self.policy,self.cpu);self.overlay.loaded.connect(self.loaded);self.overlay.failed.connect(self.renderer_failed);self.ready=False
  def start_deadlines(self,rows,for_day):
-  if blocked(self.settings,bool(self.busy or self.celebration),fullscreen_active()) or not rows:return False
-  self.screen=self.choose_screen()
-  if self.screen is None:return False
-  self.area=self.screen.availableGeometry();self.generation+=1;self.busy=True;self.fallback=True;self.responding=False;self.scheduled=None;self.after_performance=None;self.popup_key=None;self.payload={'event':'deadline'};self.deadline_rows=rows;self.deadline_day=for_day;self.talk_since=time.monotonic();self.phase='talk';self.popup.update_content({'mode':'talk','event':'deadline','title':'Upcoming deadlines','line':'A few tasks need your attention.','root':{'x':.5,'y':.65}},self.area);self.mark_deadlines_shown();self.timer.start();self.status('Deadline reminder');return True
- def start(self,event,scheduled=None):
+  if not rows:return False
+  return self.start('entertainment',duo_context='deadline',deadline_data=(rows,for_day))
+ def task_completed_animation(self):
+  return self.start('entertainment',duo_context='celebration')
+ def preview_skill(self):
+  return self.start('entertainment',skill_preview=True)
+ def start(self,event,scheduled=None,grogu_preview=None,duo_preview=None,duo_context=None,deadline_data=None,skill_preview=False):
   reason=blocked(self.settings,bool(self.busy or self.celebration),fullscreen_active())
   if reason:self.status(reason);return False
   if not verify_runtime(ROOT):self.status('Renderer integrity check failed — re-extract the release');return False
@@ -540,12 +557,49 @@ class Host:
   if self.screen is None:self.status('No screen available');return False
   self.deadline_day=(scheduled.date if scheduled else datetime.now().date().isoformat()) if event=='morning' else None
   self.deadline_rows=self.tasks.due_soon(self.deadline_day) if event=='morning' else []
+  if deadline_data:self.deadline_rows,self.deadline_day=deadline_data
   self.water_logged=False;self.water_milestone=0;self.water_amount=self.settings.water_serving_ml;self.water_receipt=uuid4().hex if event=='water' else None
-  self.main_joke=self.comedy.pick(event,self.settings.language,self.settings.humour)
-  self.area=self.screen.availableGeometry();self.generation+=1;gen=self.generation;self.busy=True;self.seen_active=False;self.started=time.monotonic();self.last_snapshot=self.started;self.phase_since=self.started;self.phase="loading";self.fallback=False;self.responding=False;self.talk_since=None;self.popup_key=None;self.payload=self.settings.request(event);self.payload['joke_id']=self.main_joke['id'];self.scheduled=scheduled;self.shown_recorded=False;self.status('Starting '+EVENTS[event]);self.ensure_overlay();self.overlay.setGeometry(self.area);self.overlay.show();self.overlay.raise_();self.timer.start()
+  context=duo_context or event;character=self.rotation.character(self.settings.character,context)
+  payload=self.settings.request(event);payload.update(character=character,duo_context=duo_context,skill_preview=skill_preview,grogu_preview=None)
+  payload['speed']=self.rotation.speed(self.settings.speed)
+  presentation=context
+  if character=='spider':
+   payload['entrance']=self.rotation.spider(self.settings.entrance if self.settings.character=='spider' else 'random',SKILLS)
+  elif character=='grogu':
+   selected=self.settings.grogu_skill if self.settings.character=='grogu' else 'auto'
+   clip=grogu_preview if grogu_preview is not None else self.rotation.grogu(selected,context)
+   payload['grogu_preview']=clip
+   if event=='entertainment' and not duo_context:presentation=GROGU_CONTEXT.get(clip,'entertainment')
+  elif character=='duo':
+   selected=self.settings.duo_skill if self.settings.character=='duo' else 'auto'
+   if duo_preview in SCENES:scene=duo_preview
+   elif skill_preview and selected in SCENES:scene=selected
+   else:scene=self.rotation.duo(context,selected)
+   payload['duo_scene']=scene
+   if event=='entertainment' and not duo_context:presentation=SCENES[scene]['group']
+  # An entertainment action with a typed scene is still a preview, not an
+  # actual water log, daily review, deadline acknowledgement or task completion.
+  if event=='entertainment' and not duo_context:payload['skill_preview']=True
+  payload['presentation_event']=presentation
+  joke_event={'deadline':'entertainment','celebration':'done'}.get(presentation,presentation)
+  self.main_joke=self.comedy.pick(joke_event,self.settings.language,self.settings.humour,category='deadlines' if presentation=='deadline' else None)
+  if self.main_joke.get('neutral') and presentation=='deadline':self.main_joke['text']='Check your upcoming due dates.' if self.main_joke['language']=='en' else 'Aane wali deadlines check kar lo.'
+  self.reaction_joke=None
+  payload['joke_id']=self.main_joke['id'];payload['joke_text']=self.main_joke['text'];payload['language']=self.main_joke['language'];payload['humour']=self.main_joke['level']
+  if character=='duo' and not self.main_joke.get('neutral'):
+   payload['joke_text']=duo_dialogue(presentation,self.main_joke['text'],payload['language'],payload['duo_scene'])
+  self.area=self.screen.availableGeometry();self.generation+=1;gen=self.generation;self.busy=True;self.seen_active=False;self.started=time.monotonic();self.last_snapshot=self.started;self.phase_since=self.started;self.phase="loading";self.fallback=False;self.responding=False;self.talk_since=None;self.popup_key=None;self.payload=payload;self.scheduled=scheduled;self.shown_recorded=False;self.status('Starting '+TITLES[presentation]);self.ensure_overlay();self.overlay.setGeometry(self.area);self.overlay.show();self.overlay.raise_();self.timer.start()
   if self.ready:QTimer.singleShot(120,lambda:self.begin(gen))
   else:self.overlay.load()
   return True
+ def presentation_snapshot(self,s):
+  # UI and displayed text belong to the host, never to a character renderer.
+  s=dict(s);s['event']=self.payload.get('presentation_event',self.payload['event'])
+  if s['mode']=='talk':
+   s['title']=TITLES[s['event']];s['line']=self.payload['joke_text']
+  elif s['mode']=='reaction' and self.reaction_joke:
+   s['line']=self.reaction_joke['text']
+  return s
  def loaded(self,ok):
   if not self.busy:return
   if not ok:self.renderer_failed('Local renderer could not load.');return
@@ -558,7 +612,9 @@ class Host:
   if not self.busy or gen!=self.generation:return
   self.overlay.js('window.dexDesktop.start('+json.dumps(self.payload)+')',lambda ok:self.begin_result(gen,ok))
  def begin_result(self,gen,ok):
-  if self.busy and gen==self.generation and not ok:self.renderer_failed('Renderer rejected the performance.')
+  if self.busy and gen==self.generation and not ok:
+   if self.payload.get('character') in ('grogu','duo'):self.native_fallback('Character renderer unavailable')
+   else:self.renderer_failed('Renderer rejected the performance.')
   elif self.busy and gen==self.generation:self.started=time.monotonic();self.last_snapshot=self.started;self.status('Performing '+EVENTS[self.payload['event']])
  def poll(self):
   if not self.busy:return
@@ -568,9 +624,10 @@ class Host:
    if self.settings.fullscreen and now-self.last_full_check>1:
     self.last_full_check=now
     if fullscreen_active():self.stop();return
+   if self.payload.get('duo_context')=='celebration' and self.talk_since is not None and now-self.talk_since>=3:self.respond('done');return
    if self.payload.get('event')!='evening' and response_expired(now,self.talk_since,self.settings.response_timeout):self.respond('dismiss')
    return
-  reason=recovery_reason(now,self.started,self.last_snapshot,self.phase,self.phase_since,self.settings.speed)
+  reason=recovery_reason(now,self.started,self.last_snapshot,self.phase,self.phase_since,self.payload.get('speed',self.settings.speed))
   if reason:
    if self.responding or self.phase in ('reaction','exit'):self.renderer_failed(reason)
    else:self.native_fallback(reason)
@@ -580,7 +637,11 @@ class Host:
    self.last_full_check=now
    if fullscreen_active():self.stop();self.status('Full-screen app detected — preview stopped');return
   if not self.ready or self.poll_pending:return
-  self.poll_pending=True;gen=self.generation;self.overlay.js('JSON.stringify(window.dexDesktop.snapshot())',lambda s:self.snapshot(gen,s))
+  self.poll_pending=True;gen=self.generation;code='JSON.stringify(window.dexDesktop.snapshot())'
+  if self.payload.get('character') in ('grogu','duo'):
+   cursor=QCursor.pos();x=(cursor.x()-self.area.x())/max(1,self.area.width());y=(cursor.y()-self.area.y())/max(1,self.area.height())
+   code=f'window.dexDesktop.pointer({x:.4f},{y:.4f});'+code
+  self.overlay.js(code,lambda s:self.snapshot(gen,s))
  def snapshot(self,gen,s):
   if gen!=self.generation:return
   self.poll_pending=False
@@ -599,8 +660,10 @@ class Host:
    return
   self.seen_active=True
   if mode=='talk':
+   if self.payload.get('duo_context')=='celebration' and self.talk_since is not None and time.monotonic()-self.talk_since>=3:self.respond('done');return
    if self.payload.get('event')!='evening' and response_expired(time.monotonic(),self.talk_since,self.settings.response_timeout):self.respond('dismiss');return
   else:self.talk_since=None
+  s=self.presentation_snapshot(s)
   if mode=='talk' and not s.get('line'):
    self.native_fallback('Renderer did not supply dialogue');return
   if (mode=='talk' or s.get('dialog') and mode=='reaction'):
@@ -615,13 +678,13 @@ class Host:
   if self.overlay:
    old=self.overlay;self.overlay=None;old.loaded.disconnect(self.loaded);old.failed.disconnect(self.renderer_failed);old.hide();old.close();old.deleteLater()
   self.fallback=True;self.backend='Native fallback';self.talk_since=None;self.status(reason+' — showing reminder without animation')
-  self.popup.update_content({'mode':'talk','event':self.payload['event'],'title':EVENTS[self.payload['event']],'line':self.main_joke['text'] if self.main_joke else fallback_line(ROOT/'assets/desktop_overlay.html',self.payload),'root':{'x':.5,'y':.65}},self.area);self.talk_since=time.monotonic();self.record_reminder_shown()
+  self.popup.update_content(self.presentation_snapshot({'mode':'talk','root':{'x':.5,'y':.65}}),self.area);self.talk_since=time.monotonic();self.record_reminder_shown()
  def respond(self,action):
   explicit_water=action=='log_water' and self.payload and self.payload.get('event')=='water'
   if action=='log_water':
    if not explicit_water:return
    action='done'
-  if self.busy and self.payload and self.payload.get('event')=='deadline':
+  if self.busy and self.payload and (self.payload.get('event')=='deadline' or self.payload.get('duo_context')=='deadline'):
    if action in ('done','dismiss'):
     self.finish()
     if action=='done':
@@ -652,13 +715,13 @@ class Host:
      gen=self.generation;QTimer.singleShot(800,lambda:self.finish() if self.busy and self.generation==gen else None)
     else:self.finish()
     return
-   reaction=self.comedy.pick(action,self.payload['language'],self.payload['humour'],source_event=self.payload['event'])
-   gen=self.generation;self.overlay.js('window.dexDesktop.respond('+json.dumps(action)+','+json.dumps(reaction['id'])+')',lambda ok:self.response_result(gen,ok));self.popup.hide();self.popup_key=None
+   reaction=self.comedy.pick(action,self.settings.language,self.settings.humour,source_event=self.payload['event']);self.reaction_joke=reaction
+   gen=self.generation;self.overlay.js('window.dexDesktop.respond('+json.dumps(action)+','+json.dumps(reaction['id'])+','+json.dumps(reaction['text'])+','+json.dumps(bool(self.water_milestone))+')',lambda ok:self.response_result(gen,ok));self.popup.hide();self.popup_key=None
  def response_result(self,gen,ok):
   if self.busy and gen==self.generation and not ok:self.renderer_failed('Renderer could not complete response')
  def finish(self,allow_followup=True):
   self.timer.stop();self.busy=False;self.fallback=False;self.responding=False;self.seen_active=False;self.poll_pending=False;self.generation+=1;self.popup.hide();self.popup_key=None
-  if self.overlay:self.overlay.hide();self.reclaim_timer.start()
+  if self.overlay:self.overlay.js('window.dexDesktop && window.dexDesktop.stop()');self.overlay.hide();self.reclaim_timer.start()
   self.scheduler.interrupted(time.monotonic());self.scheduled=None;self.deadline_rows=[];self.deadline_day=None;self.main_joke=None;self.water_receipt=None;self.water_logged=False
   item=self.after_performance;self.after_performance=None
   if item and allow_followup and not self.quitting and not self.scheduler.locked and not self.settings.dnd:
@@ -685,4 +748,6 @@ class Host:
   if self.tray_hover:self.tray_hover.close()
   if self.tray:self.tray.hide()
   if self.overlay:self.overlay.close();self.overlay.deleteLater();self.overlay=None
+  # Flush deferred WebEngine page/widget deletion before the app-owned profile is destroyed.
+  QCoreApplication.sendPostedEvents(None,QEvent.Type.DeferredDelete)
   self.app.quit()

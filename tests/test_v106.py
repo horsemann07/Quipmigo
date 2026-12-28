@@ -130,7 +130,7 @@ class DesktopRotationTests(unittest.TestCase):
             a = DesktopComedy(RENDERER,self.history,seed=9)
             first += [a.pick(event)['id'] for _ in range(count-count//2)]
             self.assertEqual(len(set(first)),count)
-            self.assertEqual([a.pick(event)['id'] for _ in range(count)],first)
+            self.assertTrue(all(a.pick(event).get('neutral') for _ in range(count)))
 
     def test_all_language_humour_combinations_use_full_filtered_bank(self):
         rows = runtime_bank(RENDERER)
@@ -140,7 +140,7 @@ class DesktopRotationTests(unittest.TestCase):
                     pool = {r['id'] for r in rows if r['event']==event
                             and language in ('all',r['language'])
                             and humour in ('all',r['level'])}
-                    a = DesktopComedy(RENDERER,self.history,seed=5)
+                    a = DesktopComedy(RENDERER,self.history.with_name(f'{event}-{language}-{humour}.json'),seed=5)
                     actual = [a.pick(event,language,humour)['id'] for _ in pool]
                     self.assertEqual(set(actual),pool)
 

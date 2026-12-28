@@ -32,7 +32,7 @@ class SmartMixTests(unittest.TestCase):
                 a=DesktopComedy(self.renderer,p,seed=6)
                 first += [a.pick(event,lang,'smart',source_event='water')['id'] for _ in range(len(expected)-len(first))]
                 self.assertEqual(set(first),expected)
-                self.assertEqual(a.pick(event,lang,'smart',source_event='water')['id'],first[0])
+                self.assertTrue(a.pick(event,lang,'smart',source_event='water').get('neutral'))
     def test_switching_from_existing_modes_preserves_history(self):
         a=DesktopComedy(self.renderer,self.path,seed=7)
         seen={a.pick('water','en','friendly')['id'] for _ in range(5)}

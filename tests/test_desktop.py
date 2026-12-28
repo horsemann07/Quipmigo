@@ -19,7 +19,7 @@ class DesktopCoreTest(unittest.TestCase):
   for a in [(0,0,1920,1040),(-1280,-100,1280,720),(1200,0,800,600)]:
    for root in [{'x':-1,'y':2},{'x':1.4,'y':-.2},{'x':.5,'y':.5}]:
     x,y=popup_position(a,(360,160),root);self.assertGreaterEqual(x,a[0]);self.assertGreaterEqual(y,a[1]);self.assertLessEqual(x+360,a[0]+a[2]);self.assertLessEqual(y+160,a[1]+a[3])
- def test_skill_count(self):self.assertEqual(len(SKILLS)-1,13)
+ def test_skill_count(self):self.assertEqual(len(SKILLS)-1,21)
  def test_renderer_asset(self):
   s=(ROOT/'assets/desktop_overlay.html').read_text(encoding='utf-8');self.assertIn('window.dexDesktop=',s);self.assertIn('background:transparent!important',s);self.assertIn("if(mode!=='ready')desktopRAF=requestAnimationFrame(frame)",s)
 if __name__=='__main__':unittest.main()

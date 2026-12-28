@@ -363,6 +363,7 @@ class TaskPage(QWidget):
         if not self.complete.isEnabled():return
         try:
             t=self.store.get(self.current_id());self.store.set_status(t['id'],'todo' if t['status']=='done' else 'done');self.refresh()
+            if t['status']!='done' and hasattr(self.host,'task_completed_animation'):self.host.task_completed_animation()
         except ERRORS as e:failure(self,e)
     def archive_task(self):
         if not self.archive.isEnabled():return
