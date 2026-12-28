@@ -2,7 +2,7 @@
 from dataclasses import dataclass, asdict, fields, field
 from pathlib import Path
 import json, os, tempfile, sys
-VERSION='2.0.0'
+VERSION='2.1.0'
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
 SKILLS={'random':'Automatic', 'swing_left':'Web swing — left to right','swing_right':'Web swing — right to left','upside_down':'Upside-down web descent','hero_drop':'Superhero drop','wall_left':'Left-edge crawl','wall_right':'Right-edge crawl','web_zip':'Web zip','slingshot':'Double-web slingshot','backflip':'Running backflip','peek':'Screen-edge peek','ceiling':'Ceiling crawl','run_slide':'Run and slide','acrobatics':'Acrobatics', **{'web_relay': 'Two-web relay', 'web_rappel': 'Upright web rappel', 'rebound_hops': 'Double rebound jump', 'side_vault': 'Sideways vault', 'tuck_roll': 'Tuck and roll', 'cartwheel': 'Cartwheel entrance', 'dash_salute': 'Dash and salute', 'stretch_arrival': 'Walk and stretch'}}
 from .duo import DUO_SKILLS
