@@ -39,13 +39,14 @@ class MockMacTests(unittest.TestCase):
             adapter.emit(session, 'logout')
         session.close()
 
-    def test_clock_progress_and_date(self):
+    @patch('desktop.platforms.mock_macos.time.monotonic', return_value=1024.125)
+    def test_clock_progress_and_date(self, _monotonic):
         clock = SimulationClock()
         clock.set_time(10, 0)
         before = clock.monotonic()
         for _ in range(12):
             clock.advance(5)
-        self.assertGreaterEqual(clock.monotonic() - before, 60)
+        self.assertEqual(clock.monotonic() - before, 60)
         self.assertEqual(clock.now().strftime('%H:%M'), '10:01')
         self.assertEqual(clock.now().date(), datetime.now().date())
         clock.set_time(23, 59)
@@ -55,7 +56,8 @@ class MockMacTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             clock.advance(60)
 
-    def test_active_time_scheduler(self):
+    @patch('desktop.platforms.mock_macos.time.monotonic', return_value=1024.125)
+    def test_active_time_scheduler(self, _monotonic):
         adapter = MockMacPlatform()
         scheduler = Scheduler()
         cfg = Settings(morning_enabled=False, evening_enabled=False, water_minutes=1)

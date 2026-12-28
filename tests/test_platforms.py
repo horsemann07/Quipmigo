@@ -23,10 +23,27 @@ class PlatformTests(unittest.TestCase):
         self.assertFalse(mac.hotkey(None,None).registered)
 
     def test_per_user_storage(self):
-        self.assertEqual(data_directory('win32','/home/user',{'LOCALAPPDATA':'/win'}),Path('/win/Quipmigo'))
-        self.assertEqual(data_directory('darwin','/Users/test',{'LOCALAPPDATA':'/win'}),Path('/Users/test/Library/Application Support/Quipmigo'))
-        self.assertEqual(data_directory('linux','/home/test',{'XDG_DATA_HOME':'/data'}),Path('/data/Quipmigo'))
-        self.assertEqual(data_directory('linux','/home/test',{'XDG_DATA_HOME':'relative'}),Path('/home/test/.local/share/Quipmigo'))
+        import tempfile
+        # Path uses the actual host's path flavour, even when the adapter
+        # selection is synthetic. Use fully qualified paths on every OS.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            home = root / 'home'
+            win_data = root / 'win'
+            xdg_data = root / 'data'
+            self.assertTrue(xdg_data.is_absolute())
+            self.assertEqual(data_directory('win32', home, {'LOCALAPPDATA': str(win_data)}),
+                             win_data / 'Quipmigo')
+            self.assertEqual(data_directory('win32', home, {}),
+                             home / 'AppData' / 'Local' / 'Quipmigo')
+            self.assertEqual(data_directory('darwin', home, {'LOCALAPPDATA': str(win_data)}),
+                             home / 'Library' / 'Application Support' / 'Quipmigo')
+            self.assertEqual(data_directory('linux', home, {'XDG_DATA_HOME': str(xdg_data)}),
+                             xdg_data / 'Quipmigo')
+            for env in ({'XDG_DATA_HOME': 'relative'}, {'XDG_DATA_HOME': ''}, {}):
+                with self.subTest(env=env):
+                    self.assertEqual(data_directory('linux', home, env),
+                                     home / '.local' / 'share' / 'Quipmigo')
 
     def test_windows_backend_delegation(self):
         win=select('win32')
@@ -95,8 +112,14 @@ class PlatformTests(unittest.TestCase):
             contents=Path(tmp)/'Quipmigo.app'/'Contents'
             (contents/'Resources').mkdir(parents=True)
             (contents/'MacOS').mkdir()
+            (contents/'MacOS'/'Quipmigo').touch()
             with patch('desktop.platforms.base.sys.platform','darwin'), patch.object(sys,'frozen',True,create=True), patch.object(sys,'executable',str(contents/'MacOS'/'Quipmigo')):
-                self.assertEqual(resource_root(),contents/'Resources')
+                # Windows temporary paths can contain 8.3 aliases. Resolve
+                # both sides and also verify they identify the same directory.
+                actual = resource_root()
+                expected = contents / 'Resources'
+                self.assertEqual(actual.resolve(), expected.resolve())
+                self.assertTrue(actual.samefile(expected))
 
     def test_ci_and_packaging_contract(self):
         root=resource_root()
