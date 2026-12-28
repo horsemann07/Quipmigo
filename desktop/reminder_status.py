@@ -1,5 +1,6 @@
 """Read-only presentation of the real scheduler state; no Qt or separate countdown clock."""
 from datetime import datetime
+from . import platforms
 from math import ceil
 from tasks.reminders import Reminder
 
@@ -19,6 +20,7 @@ def overview(scheduler,settings,local,idle,db,blocked=False,monotonic=0):
         remaining=scheduler.remaining(event,settings);count=duration(remaining)
         if not getattr(settings,event+'_enabled'): status='Paused by you'
         elif scheduler.inflight and scheduler.inflight.event==event:status='Reminder showing'
+        elif idle is None:status='Paused — activity detection unavailable'
         elif paused:status='Paused — locked or inactive'
         elif blocked and remaining<=0:status='Due — waiting for availability'
         elif scheduler.retry.get(Reminder(event),0)>monotonic and remaining<=0:status='Due — retry pending'
@@ -37,7 +39,7 @@ def overview(scheduler,settings,local,idle,db,blocked=False,monotonic=0):
             elif not scheduler.after_time(local,settings.morning_time):status='Waiting for '+settings.morning_time
             else:status='Today’s plan pending'
         elif db['pending_review']:status='Review pending: '+db['pending_review']
-        elif db.get('deferred_review'):status='Deferred until next lock/shutdown'
+        elif db.get('deferred_review'):status='Deferred until next session' if platforms.platform_api.capabilities.name=='macOS' else 'Deferred until next lock/shutdown'
         elif db['review_saved']:status='Today’s review saved'
         elif db.get('evening_skipped'):status='Today’s review skipped'
         elif not settings.evening_triggers:status='No triggers selected'

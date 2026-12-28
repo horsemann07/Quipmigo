@@ -1,17 +1,21 @@
-"""Qt Windows desktop host for the approved local 3D renderer."""
+"""Qt cross-platform desktop host for the approved local 3D renderer."""
 import json, logging, time, sys, sqlite3
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 from PySide6.QtCore import Qt, QUrl, QTimer, QLockFile, Signal, QCoreApplication, QEvent
-from PySide6.QtGui import QColor, QCursor, QIcon, QPixmap, QPainter, QFont, QAction
+from PySide6.QtGui import QColor, QCursor, QIcon, QPixmap, QPainter, QFont, QAction, QShortcut, QKeySequence
 from PySide6.QtWidgets import (QApplication,QWidget,QMainWindow,QSystemTrayIcon,QMenu,QLabel,QPushButton,QComboBox,QCheckBox,QSpinBox,QVBoxLayout,QHBoxLayout,QGridLayout,QFrame,QStackedWidget,QMessageBox,QScrollArea,QTabWidget)
 from PySide6.QtWebEngineCore import QWebEnginePage,QWebEngineProfile,QWebEngineSettings,QWebEngineUrlRequestInterceptor
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from .duo import DUO_SKILLS,SCENES,dialogue as duo_dialogue
 from .performance import PerformanceRotation,GROGU_CONTEXT,TITLES
 from .core import VERSION,ROOT,SKILLS,CHARACTERS,GROGU_SKILLS,choose_character,EVENTS,LANGUAGES,HUMOURS,SPEEDS,Settings,blocked,popup_position,HOTKEY_MODIFIERS,HOTKEY_KEYS,hotkey_parts,response_expired,MORNING_TRIGGERS,EVENING_TRIGGERS,EVENING_SESSION_TRIGGERS
-from .windows import fullscreen_active,startup_enabled,set_startup,lock_workstation
+from .platforms import platform_api
+fullscreen_active=platform_api.fullscreen_active
+startup_enabled=platform_api.startup_enabled
+set_startup=platform_api.set_startup
+lock_workstation=platform_api.lock_workstation
 from .release import local_renderer_allowed,verify_runtime
 from .recovery import decode_snapshot,recovery_reason,fallback_line
 from .comedy import DesktopComedy
@@ -22,17 +26,18 @@ from .celebration import WaterCelebration
 from .reminder_art import ReminderArtwork, WaterGauge
 from .tasks_ui import TaskPage, TaskDialog, PlanDialog, ReviewDialog, failure, ERRORS
 from tasks.reminders import Scheduler, ReviewStore, Reminder
-from .session import SessionEvents, idle_seconds
-from .native_events import dispatch_native_event
-from .hotkey import QuickHotkey
+SessionEvents=platform_api.session
+idle_seconds=platform_api.idle_seconds
+dispatch_native_event=platform_api.native_event
+QuickHotkey=platform_api.hotkey
 from .reminder_status import overview, tray_text
 from .polish import ScheduleTime, controls_style, ReminderCard, TimeoutControl, COLORS, accent, reminder_graphic, set_reminder_graphic
-from .tray_hover import TrayHover
+TrayHover=platform_api.tray_hover
 log=logging.getLogger('quipmigo')
 F=Qt.WindowType
 
 def icon():
- branded=QIcon(str(ROOT/'assets/branding/quipmigo.ico'))
+ branded=QIcon(str(ROOT/'assets/branding'/('symbol.png' if platform_api.capabilities.name=='macOS' else 'quipmigo.ico')))
  if not branded.isNull():return branded
  p=QPixmap(64,64);p.fill(Qt.GlobalColor.transparent);q=QPainter(p);q.setRenderHint(QPainter.RenderHint.Antialiasing);q.setBrush(QColor('#dc354f'));q.setPen(Qt.PenStyle.NoPen);q.drawRoundedRect(3,3,58,58,15,15);q.setPen(QColor('white'));q.setFont(QFont('Segoe UI',32,QFont.Weight.Bold));q.drawText(p.rect(),Qt.AlignmentFlag.AlignCenter,'Q');q.end();return QIcon(p)
 
@@ -58,8 +63,8 @@ def card(title,subtitle=None):
 
 def style(theme):
  dark=theme=='dark';bg='#10141e' if dark else '#eae4d7';panel='#1a2231' if dark else '#f5efe3';control='#252f42' if dark else '#e6dece';edge='#374257' if dark else '#d0c6b4';fg='#f4f6fc' if dark else '#39342d';muted='#9dacc3' if dark else '#6b6051'
- ui=(ROOT/'assets/ui').as_posix()
- return f'''QWidget{{font-family:'Segoe UI';font-size:13px;color:{fg};}} QMainWindow,QWidget#dashboard,QScrollArea,QScrollArea>QWidget>QWidget{{background:{bg};}} QFrame#card,QFrame#nav{{background:{panel};border:1px solid {edge};border-radius:14px;}} QLabel#title{{font-size:27px;font-weight:700;}} QLabel#sectionTitle{{font-size:17px;font-weight:650;}} QLabel#muted{{color:{muted};}} QLabel#accent{{color:{'#ff8b9a' if dark else '#ad2342'};font-weight:700;}} QLabel#joke{{font-size:16px;font-weight:500;}} QPushButton,QComboBox,QSpinBox,QLineEdit,QDateEdit{{background:{control};border:1px solid {edge};border-radius:8px;padding:9px 12px;min-height:17px;}} QPushButton:hover{{border:1px solid #e34b62;}} QPushButton:disabled{{color:{muted};}} QPushButton#primary{{background:#d6324f;color:white;border:1px solid #ed6077;font-weight:650;}} QPushButton#primary:hover{{background:#bc2843;}} QCheckBox{{spacing:9px;padding:5px;}} QComboBox QAbstractItemView{{background:{panel};color:{fg};selection-background-color:#a73350;selection-color:white;}} QTableWidget,QListWidget{{background:{panel};border:1px solid {edge};border-radius:8px;gridline-color:{edge};selection-background-color:#a73350;selection-color:white;}} QHeaderView::section{{background:{control};color:{fg};padding:8px;border:0;border-bottom:1px solid {edge};}} QDialog{{background:{bg};}} QMenu{{background:{panel};color:{fg};border:1px solid {edge};padding:5px;}} QMenu::item{{padding:8px 22px;}} QMenu::item:selected{{background:#a73350;color:white;}}''' + controls_style(theme) + f'''
+ ui=(ROOT/'assets/ui').as_posix();font='Segoe UI' if sys.platform=='win32' else QApplication.font().family()
+ return f'''QWidget{{font-family:'{font}';font-size:13px;color:{fg};}} QMainWindow,QWidget#dashboard,QScrollArea,QScrollArea>QWidget>QWidget{{background:{bg};}} QFrame#card,QFrame#nav{{background:{panel};border:1px solid {edge};border-radius:14px;}} QLabel#title{{font-size:27px;font-weight:700;}} QLabel#sectionTitle{{font-size:17px;font-weight:650;}} QLabel#muted{{color:{muted};}} QLabel#accent{{color:{'#ff8b9a' if dark else '#ad2342'};font-weight:700;}} QLabel#joke{{font-size:16px;font-weight:500;}} QPushButton,QComboBox,QSpinBox,QLineEdit,QDateEdit{{background:{control};border:1px solid {edge};border-radius:8px;padding:9px 12px;min-height:17px;}} QPushButton:hover{{border:1px solid #e34b62;}} QPushButton:disabled{{color:{muted};}} QPushButton#primary{{background:#d6324f;color:white;border:1px solid #ed6077;font-weight:650;}} QPushButton#primary:hover{{background:#bc2843;}} QCheckBox{{spacing:9px;padding:5px;}} QComboBox QAbstractItemView{{background:{panel};color:{fg};selection-background-color:#a73350;selection-color:white;}} QTableWidget,QListWidget{{background:{panel};border:1px solid {edge};border-radius:8px;gridline-color:{edge};selection-background-color:#a73350;selection-color:white;}} QHeaderView::section{{background:{control};color:{fg};padding:8px;border:0;border-bottom:1px solid {edge};}} QDialog{{background:{bg};}} QMenu{{background:{panel};color:{fg};border:1px solid {edge};padding:5px;}} QMenu::item{{padding:8px 22px;}} QMenu::item:selected{{background:#a73350;color:white;}}''' + controls_style(theme) + f'''
  QFrame#overviewCard{{background:{panel};border:1px solid {edge};border-radius:13px;}}
  QLabel#metricPending,QLabel#metricDone,QLabel#metricOverdue,QLabel#waterMetric{{font-size:24px;font-weight:750;}}
  QLabel#metricPending{{color:{'#e9f1ff' if dark else '#263548'};}}
@@ -168,17 +173,23 @@ class ReminderPopup(QWidget):
 
 class Dashboard(QMainWindow):
  def __init__(self,host):
-  super().__init__();self.host=host;self.setWindowTitle(f'Quipmigo · {VERSION}');self.setWindowIcon(host.icon);self.resize(1120,730);self.setMinimumSize(940,650)
+  super().__init__();self.host=host;self.setWindowTitle(f'Quipmigo · {VERSION}'+(' · MACOS SIMULATOR' if host.simulation else ''));self.setWindowIcon(host.icon);self.resize(1120,730);self.setMinimumSize(940,650)
   main=QWidget();main.setObjectName('dashboard');self.setCentralWidget(main);outer=QHBoxLayout(main);outer.setContentsMargins(14,14,14,14);outer.setSpacing(12)
   nav=QFrame();nav.setObjectName('nav');nav.setFixedWidth(170);nv=QVBoxLayout(nav);nv.setContentsMargins(14,20,14,16);nv.setSpacing(9);nv.addWidget(plain('QUIPMIGO','sectionTitle'));nv.addSpacing(14);self.stack=QStackedWidget();outer.addWidget(nav);outer.addWidget(self.stack,1)
   # Preserve internal page IDs for tray actions and existing integrations.
-  self.nav_buttons=[None]*7
+  self.nav_buttons=[None]*(8 if host.simulation else 7)
   for i,name in [(0,'⌂  Overview'),(5,'◷  Reminders'),(1,'✓  Tasks'),(2,'✦  Character'),(6,'▤  Notes'),(3,'⚙  Settings'),(4,'◉  Diagnostics')]:
    b=button(name,lambda checked=False,i=i:self.stack.setCurrentIndex(i));b.setObjectName('navButton');b.setCheckable(True);
    if i==4:nv.addStretch()
    nv.addWidget(b);self.nav_buttons[i]=b
+  if host.simulation:
+   b=button("macOS Simulator",lambda:self.stack.setCurrentIndex(7));b.setCheckable(True);b.setObjectName("navButton");nv.addWidget(b);self.nav_buttons[7]=b
   nv.addSpacing(6);nv.addWidget(plain('v'+VERSION,'smallMuted'));nv.addWidget(button('Hide to tray',self.close));nv.addWidget(button('Exit Quipmigo',host.quit))
-  self.status=plain('Ready','accent');self.backend=plain('Renderer not loaded','muted');self.status2=plain('No performance running','muted');self.reminder_checks={};self.home();self.tasks_page();self.character();self.settings_page();self.diagnostics();self.reminders_page();self.notes_page();self.stack.currentChanged.connect(self.page_changed);self.page_changed(0);self.task_page.refresh()
+  self.status=plain('Ready','accent');self.backend=plain('Renderer not loaded','muted');self.status2=plain('No performance running','muted');self.reminder_checks={};self.home();self.tasks_page();self.character();self.settings_page();self.diagnostics();self.reminders_page();self.notes_page();self.add_simulator();self.stack.currentChanged.connect(self.page_changed);self.page_changed(0);self.task_page.refresh()
+ def add_simulator(self):
+  if self.host.simulation:
+   from .platforms.simulation_ui import build_simulation_page
+   self.simulation_status=build_simulation_page(self,self.host)
  def page_changed(self,i):
   for index,b in enumerate(self.nav_buttons):b.setChecked(index==i)
   if i in (0,1):self.task_page.refresh()
@@ -256,12 +267,14 @@ class Dashboard(QMainWindow):
    w=QSpinBox();w.setRange(1,maxval);w.setSuffix(' '+unit);w.setSingleStep(step);w.setValue(getattr(self.host.settings,key));w.setMaximumWidth(125);w.valueChanged.connect(lambda val:self.host.change(key,val));r=QHBoxLayout();r.addWidget(plain(title),1);r.addWidget(w);layout.addLayout(r);return w
   live=tab('Status');self.reminder_page_rows={};self.add_reminder_cards(live,self.reminder_page_rows)
   f,c=card('Water today');r=QHBoxLayout();self.reminder_water_total=plain('0 L','waterMetric');r.addWidget(self.reminder_water_total,1);self.reminder_water_log=button('Log water',self.host.log_water,True);self.reminder_water_undo=button('Undo',self.host.undo_water);r.addWidget(self.reminder_water_log);r.addWidget(self.reminder_water_undo);c.addLayout(r);live.addWidget(f)
-  r=QHBoxLayout();r.addWidget(button('Plan today',self.host.choose_plan));r.addWidget(button('Review now',self.host.manual_review));r.addWidget(button('Review && lock',self.host.review_and_lock));live.addLayout(r);live.addStretch()
+  r=QHBoxLayout();r.addWidget(button('Plan today',self.host.choose_plan));r.addWidget(button('Review now',self.host.manual_review));
+  if platform_api.capabilities.lock:r.addWidget(button('Review && lock',self.host.review_and_lock))
+  live.addLayout(r);live.addStretch()
   breaks=tab('Break timers');row=QHBoxLayout();row.setSpacing(12)
   f,c=card('Hydration & movement');toggle('water_enabled','Water reminders',c);toggle('water_celebrations','Water milestone celebrations',c);spin('water_minutes','Reminder interval',180,'min',c);self.water_serving=spin('water_serving_ml','Amount per Done',2000,'mL',c,25);c.addWidget(plain('Records only the amount you confirm.','smallMuted'));c.addSpacing(12);toggle('movement_enabled','Walking & stretching',c);spin('movement_minutes','Reminder interval',240,'min',c);c.addWidget(plain('Five inactive minutes reset the movement timer.','smallMuted'));c.addStretch();row.addWidget(f,1)
   f,c=card('Response behavior');spin('snooze_minutes','Snooze duration',30,'min',c);self.timeout=TimeoutControl(self.host.settings.response_timeout);self.timeout.setToolTip('Applies to other reminders. Evening review always waits for your response.');self.timeout.valueChanged.connect(lambda val:self.host.change('response_timeout',val));c.addWidget(self.timeout)
   self.dnd=QCheckBox('Do not disturb');self.dnd.setChecked(self.host.settings.dnd);self.dnd.toggled.connect(lambda val:self.host.change('dnd',val));c.addWidget(self.dnd)
-  self.fullscreen=QCheckBox('Suppress over full-screen apps');self.fullscreen.setChecked(self.host.settings.fullscreen);self.fullscreen.toggled.connect(lambda val:self.host.change('fullscreen',val));c.addWidget(self.fullscreen);c.addStretch();row.addWidget(f,1);breaks.addLayout(row);breaks.addStretch()
+  self.fullscreen=QCheckBox('Suppress over full-screen apps');self.fullscreen.setChecked(self.host.settings.fullscreen);self.fullscreen.setEnabled(platform_api.capabilities.fullscreen);self.fullscreen.toggled.connect(lambda val:self.host.change('fullscreen',val));c.addWidget(self.fullscreen);c.addStretch();row.addWidget(f,1);breaks.addLayout(row);breaks.addStretch()
   daily=tab('Daily schedule');row=QHBoxLayout();row.setSpacing(12);self.daily_clocks={};self.trigger_checks={}
   for event,title in [('morning','Morning planning'),('evening','Evening review')]:
    f,c=card(title);c.setSpacing(6);toggle(event+'_enabled','Enabled',c)
@@ -270,22 +283,23 @@ class Dashboard(QMainWindow):
    trigger_labels={'time':'Time reached while active','startup':'App starts / Windows sign-in','unlock':'Screen unlocks','resume':'Laptop resumes from sleep','lock':'Lock screen (Review & lock / next session)','logout':'Sign out','shutdown':'Shutdown / restart'}
    for key in (MORNING_TRIGGERS if event=='morning' else EVENING_TRIGGERS):
     label=trigger_labels[key]
-    check=QCheckBox(label);check.setChecked(key in getattr(self.host.settings,event+'_triggers'));self.trigger_checks[(event,key)]=check
+    if platform_api.capabilities.name=='macOS':label={'startup':'App starts / login','lock':'Session inactive / next session','unlock':'Session becomes active','resume':'Laptop resumes from sleep','shutdown':'Power off (best effort)'}.get(key,label)
+    check=QCheckBox(label);check.setEnabled(key in (platform_api.capabilities.morning if event=="morning" else platform_api.capabilities.evening));check.setChecked(key in getattr(self.host.settings,event+'_triggers'));self.trigger_checks[(event,key)]=check
     check.toggled.connect(lambda value,e=event,k=key:self.change_trigger(e,k,value));c.addWidget(check)
    if event=='morning':c.addWidget(plain('A start, unlock or resume before the selected time waits until that time.','smallMuted'))
    else:c.addWidget(plain('Only end-of-session events at or after the selected time qualify.','smallMuted'))
    c.addStretch();row.addWidget(f,1)
-  daily.addLayout(row);daily.addWidget(plain('Use Review & lock for a review before locking. Normal Windows lock, sign-out and shutdown queue it for the next session. Evening reviews never auto-dismiss.','muted'));daily.addStretch()
+  daily.addLayout(row);daily.addWidget(plain('Use Review & lock for a review before locking. Normal Windows lock, sign-out and shutdown queue it for the next session. Evening reviews never auto-dismiss.' if platform_api.capabilities.lock else 'Supported session events queue a review for the next active session. Native notifications are best effort. Evening reviews never auto-dismiss.','muted'));daily.addStretch()
  def general_controls(self,general):
   row=QHBoxLayout();row.setSpacing(12)
   f,c=card('Appearance & display');self.theme=combo({'dark':'Dark','light':'Light'},self.host.settings.theme);self.theme.currentIndexChanged.connect(lambda _:self.host.change('theme',self.theme.currentData()));c.addWidget(plain('Theme'));c.addWidget(self.theme)
   self.monitor=combo(self.host.monitors(),self.host.settings.monitor);self.monitor.currentIndexChanged.connect(lambda _:self.host.change('monitor',self.monitor.currentData()));c.addWidget(plain('Display for next performance'));c.addWidget(self.monitor)
   c.addStretch();row.addWidget(f,1)
-  f,c=card('Windows integration');self.autostart=QCheckBox('Start at Windows sign-in');self.autostart.setEnabled(sys.platform=='win32');self.autostart.setChecked(startup_enabled());self.autostart.toggled.connect(self.host.toggle_startup);c.addWidget(self.autostart)
-  self.quick_hotkey=QCheckBox('Enable global quick-task shortcut');self.quick_hotkey.setChecked(self.host.settings.quick_hotkey);self.quick_hotkey.setEnabled(sys.platform=='win32');self.quick_hotkey.toggled.connect(lambda val:self.host.change('quick_hotkey',val));c.addWidget(self.quick_hotkey)
+  f,c=card('Desktop integration');self.autostart=QCheckBox('Start at Windows sign-in' if platform_api.capabilities.startup else 'Automatic login launch (unavailable)');self.autostart.setEnabled(platform_api.capabilities.startup);self.autostart.setChecked(startup_enabled());self.autostart.toggled.connect(self.host.toggle_startup);c.addWidget(self.autostart)
+  self.quick_hotkey=QCheckBox('Enable global quick-task shortcut');self.quick_hotkey.setChecked(self.host.settings.quick_hotkey);self.quick_hotkey.setEnabled(platform_api.capabilities.hotkey);self.quick_hotkey.toggled.connect(lambda val:self.host.change('quick_hotkey',val));c.addWidget(self.quick_hotkey)
   mod,key=hotkey_parts(self.host.settings.hotkey_chord);self.hotkey_mod=combo({k:k for k in HOTKEY_MODIFIERS},mod);self.hotkey_key=combo({k:k for k in HOTKEY_KEYS},key);r=QHBoxLayout();r.addWidget(self.hotkey_mod,1);r.addWidget(self.hotkey_key);c.addLayout(r)
-  for w in (self.hotkey_mod,self.hotkey_key):w.setEnabled(sys.platform=='win32');w.currentIndexChanged.connect(lambda _:self.host.change('hotkey_chord',self.hotkey_mod.currentData()+'+'+self.hotkey_key.currentData()))
-  self.hotkey_status=plain('Checking shortcut…','smallMuted');c.addWidget(self.hotkey_status);c.addWidget(plain('Quick add remains available from the tray.','smallMuted'));c.addStretch();row.addWidget(f,1);general.addLayout(row);general.addStretch()
+  for w in (self.hotkey_mod,self.hotkey_key):w.setEnabled(platform_api.capabilities.hotkey);w.currentIndexChanged.connect(lambda _:self.host.change('hotkey_chord',self.hotkey_mod.currentData()+'+'+self.hotkey_key.currentData()))
+  self.hotkey_status=plain('Checking shortcut…','smallMuted');c.addWidget(self.hotkey_status);c.addWidget(plain('Quick add remains available from the tray.' if platform_api.capabilities.hotkey else 'Quick add is available from the dashboard and menu bar. Add the app manually to macOS Login Items. Use Do not disturb in full-screen apps.','smallMuted'));c.addStretch();row.addWidget(f,1);general.addLayout(row);general.addStretch()
  def change_trigger(self,event,key,value):
   allowed=MORNING_TRIGGERS if event=='morning' else EVENING_TRIGGERS
   if key not in allowed:return
@@ -304,21 +318,47 @@ class Dashboard(QMainWindow):
 
 class Host:
  def __init__(self,app,data,cpu=False,safe=False):
-  self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.water_milestone=0;self.celebration=None;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.reaction_joke=None;self.rotation=PerformanceRotation(data/'performance-history.json');self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=QSystemTrayIcon.isSystemTrayAvailable()
+  self.simulation=platform_api if getattr(platform_api,"simulated",False) else None;self.app=app;self.data=data;self.cpu=cpu;self.safe=safe;self.tasks=TaskStore(data/'tasks.sqlite3');self.hydration=HydrationStore(self.tasks);self.water_receipt=None;self.water_amount=250;self.water_logged=False;self.water_milestone=0;self.celebration=None;self.reviews=ReviewStore(self.tasks);self.comedy=DesktopComedy(ROOT/'assets/desktop_overlay.html',data/'comedy-history.json');self.main_joke=None;self.reaction_joke=None;self.rotation=PerformanceRotation(data/'performance-history.json');self.deadline_rows=[];self.deadline_day=None;self.deadline_retry_after=0;self.scheduler=Scheduler();self.scheduled=None;self.after_performance=None;self.followup_scheduled=False;self.shown_recorded=False;self.review_dialog=None;self._defer_lock_until=0;self.task_dialog=None;self.plan_dialog=None;self.settings=Settings.load(data/'settings.json');self.icon=icon();self.app.setWindowIcon(self.icon);self.quitting=False;self.busy=False;self.ready=False;self.generation=0;self.overlay=None;self.profile=None;self.policy=None;self.screen=None;self.area=None;self.popup_key=None;self.poll_pending=False;self.started=0;self.talk_since=None;self.last_full_check=0;self.backend='Not loaded';self.payload=None;self.fallback=False;self.responding=False;self.phase="loading";self.phase_since=0;self.last_snapshot=0;self.seen_active=False;self.tray_available=not self.simulation and QSystemTrayIcon.isSystemTrayAvailable()
+  if platform_api.capabilities.name=="macOS" and not (data/"settings.json").exists():
+   self.settings.morning_triggers=["time","startup","resume"];self.settings.evening_triggers=["time"]
   self.reclaim_timer=QTimer();self.reclaim_timer.setSingleShot(True);self.reclaim_timer.setInterval(90000);self.reclaim_timer.timeout.connect(self.reclaim_overlay);self.timer=QTimer();self.timer.setInterval(200);self.timer.timeout.connect(self.poll);self.popup=ReminderPopup(self);self.dashboard=Dashboard(self);self.dashboard.task_page.refresh();self.tray=None;self.tray_hover=None;self.dnd_action=None;self.quick_action=None;self.last_idle=None;self.last_blocked=False
   if self.tray_available:
    self.tray=QSystemTrayIcon(self.icon,app);self.tray.setToolTip('Quipmigo · running in background');self.menu=QMenu();self.menu.aboutToShow.connect(lambda:self.refresh_reminders())
    self.menu.addAction('Open dashboard',self.show_dashboard);self.quick_action=self.menu.addAction('Quick add task',self.quick_task);self.menu.addAction('Today’s priorities',self.choose_plan)
-   self.menu.addSeparator();self.menu.addAction('Review now',self.manual_review);self.menu.addAction('Review && lock',self.review_and_lock)
+   self.menu.addSeparator();self.menu.addAction('Review now',self.manual_review)
+   if platform_api.capabilities.lock:self.menu.addAction('Review && lock',self.review_and_lock)
    self.menu.addSeparator();self.dnd_action=QAction('Do not disturb',self.menu);self.dnd_action.setCheckable(True);self.dnd_action.setChecked(self.settings.dnd);self.dnd_action.toggled.connect(lambda x:self.change('dnd',x));self.menu.addAction(self.dnd_action)
    self.stop_action=self.menu.addAction('Stop performance',self.stop);self.stop_action.setVisible(False);self.menu.addAction('Exit Quipmigo',self.quit);self.tray.setContextMenu(self.menu);self.tray.activated.connect(lambda reason:self.show_dashboard() if reason==QSystemTrayIcon.ActivationReason.DoubleClick else None);self.tray.show();self.tray_hover=TrayHover(self.tray,self.menu,app,enabled=not self.safe)
 
+  if platform_api.capabilities.name=="macOS":
+   self.local_hotkey=QShortcut(QKeySequence("Ctrl+Alt+T"),self.dashboard);self.local_hotkey.activated.connect(self.quick_task)
   self.hotkey=QuickHotkey(self.dashboard,self.quick_task,self.settings.quick_hotkey and not self.safe,self.settings.hotkey_chord);self.apply_theme();self.status('Running in background' if self.tray_available else 'System tray unavailable — dashboard mode');
-  if sys.platform=='win32' and self.settings.quick_hotkey and not self.hotkey.registered:self.status('Quick task shortcut unavailable — use tray menu')
+  if platform_api.capabilities.hotkey and self.settings.quick_hotkey and not self.hotkey.registered:self.status('Quick task shortcut unavailable — use tray menu')
   app.screenRemoved.connect(lambda *_:self.stop() if self.busy or self.celebration else None)
   self.session_events=SessionEvents(self.dashboard,self.session_changed,enabled=not self.safe);self.schedule_timer=QTimer();self.schedule_timer.setInterval(5000);self.schedule_timer.timeout.connect(self.schedule_tick);self.schedule_timer.start()
-  local=datetime.now();self.scheduler.observe_session(local);self.last_schedule_day=local.date().isoformat();self.refresh_hotkey();self.refresh_reminders()
+  local=self.local_now();self.scheduler.observe_session(local);self.last_schedule_day=local.date().isoformat();self.refresh_hotkey();self.refresh_reminders()
+  if platform_api.capabilities.name=='macOS' and not self.safe:
+   try:self.release_deferred_reviews()
+   except ERRORS:log.exception('Could not restore deferred reviews')
+   self.refresh_reminders()
   if self.safe:self.status("Safe mode: native shortcut/session events and custom tray hover disabled")
+ def local_now(self):return self.simulation.clock.now() if self.simulation else datetime.now()
+ def schedule_now(self):return self.simulation.clock.monotonic() if self.simulation else time.monotonic()
+ def simulate_event(self,event):
+  if not self.simulation:raise RuntimeError('Simulation only')
+  if event=='startup':
+   self.session_events.asleep=self.session_events.display_asleep=self.session_events.session_inactive=False
+   self.scheduler.session(False,self.local_now());self.scheduler.unlock_at=None;self.scheduler.unlock_pending=False
+   self.scheduler.startup_at=self.local_now();self.scheduler.resume_at=None;self.release_deferred_reviews()
+  else:self.simulation.emit(self.session_events,event)
+  self.schedule_tick()
+ def simulate_advance(self,minutes):
+  if not self.simulation:raise RuntimeError('Simulation only')
+  # Do not skip active-time safeguards or advance past an open reminder.
+  self.schedule_tick()
+  for _ in range(minutes*12):
+   if self.busy or self.task_dialog or self.plan_dialog or self.review_dialog:break
+   self.simulation.clock.advance(5);self.schedule_tick()
  def monitors(self):return {'cursor':'Display under cursor','primary':'Primary display',**{'screen:'+s.name():s.name() for s in self.app.screens()}}
  def choose_screen(self):
   v=self.settings.monitor
@@ -354,17 +394,17 @@ class Host:
  def refresh_hotkey(self):
   chord=self.settings.hotkey_chord
   label=chord+' — safe mode (native shortcut disabled)' if self.safe else chord+' — registered' if self.hotkey.registered else chord+' — disabled' if not self.settings.quick_hotkey else chord+' — unavailable; use tray menu or change shortcut'
-  self.dashboard.hotkey_status.setText(label);name='Quick add task ('+chord+')' if self.hotkey.registered else 'Quick add task';self.dashboard.quick_button.setText('Quick add');self.dashboard.quick_button.setToolTip(name)
+  self.dashboard.hotkey_status.setText(label if platform_api.capabilities.hotkey else "Global shortcut unavailable; use menu bar or focused Ctrl+Alt+T");name='Quick add task ('+chord+')' if self.hotkey.registered else 'Quick add task';self.dashboard.quick_button.setText('Quick add');self.dashboard.quick_button.setToolTip(name)
   if self.quick_action:self.quick_action.setText(name)
  def reset_timer(self,event):
   if self.scheduled and self.scheduled.event==event:self.stop()
   self.scheduler.reset_timer(event);self.refresh_reminders()
  def refresh_reminders(self,db=None,local=None):
   if self.quitting:return
-  local=local or datetime.now()
+  local=local or self.local_now()
   try:
    db=db if db is not None else self.reviews.overview(local.date().isoformat())
-   rows=overview(self.scheduler,self.settings,local,self.last_idle,db,self.last_blocked or self.settings.dnd,time.monotonic())
+   rows=overview(self.scheduler,self.settings,local,self.last_idle,db,self.last_blocked or self.settings.dnd,self.schedule_now())
    water=self.hydration.summary(local.date().isoformat())
    total=water['total_ml'];self.dashboard.water_art.configure('water',total);self.dashboard.water_amount_label.setText(liters(total)+' L');self.dashboard.water_ml_label.setText(f'{total:,} mL recorded');self.dashboard.water_total.setText(f"{water['entries']} serving(s) · {self.settings.water_serving_ml} mL/Done");self.dashboard.water_log.setText(f'Log {self.settings.water_serving_ml} mL');self.dashboard.water_undo.setEnabled(water['entries']>0)
    self.dashboard.reminder_water_total.setText(liters(total)+' L · '+f'{total:,} mL');self.dashboard.reminder_water_log.setText(f'Log {self.settings.water_serving_ml} mL');self.dashboard.reminder_water_undo.setEnabled(water['entries']>0)
@@ -372,6 +412,7 @@ class Host:
     review_water=self.hydration.summary(self.review_dialog.for_day)['total_ml'];self.review_dialog.water_total_label.setText('Water logged on this day: '+water_label(review_water))
    for event,row in rows.items():
     self.dashboard.reminder_rows[event].update_row(row);self.dashboard.reminder_page_rows[event].update_row(row)
+   if self.simulation:self.dashboard.simulation_status(rows,local)
    if self.tray:
     self.stop_action.setVisible(self.busy)
     if self.tray_hover:self.tray_hover.update_rows(rows,self.settings.theme,tray_text(rows))
@@ -432,12 +473,12 @@ class Host:
  def plan_closed(self,result,scheduled=False):
   d=self.plan_dialog
   if d and scheduled and not self.quitting and result==0:self.skip_daily(Reminder('morning',d.for_day))
-  if d and not self.quitting and result==PlanDialog.SNOOZE:self.scheduler.retry[Reminder('morning',d.for_day)]=time.monotonic()+self.settings.snooze_minutes*60
+  if d and not self.quitting and result==PlanDialog.SNOOZE:self.scheduler.retry[Reminder('morning',d.for_day)]=self.schedule_now()+self.settings.snooze_minutes*60
   self.plan_dialog=None;self.dashboard.task_page.refresh();self.refresh_reminders()
   if d:d.deleteLater()
  def manual_review(self,checked=False):
   try:
-   local=datetime.now();db=self.reviews.overview(local.date().isoformat());self.open_review(db['pending_review'] or db.get('deferred_review') or local.date().isoformat())
+   local=self.local_now();db=self.reviews.overview(local.date().isoformat());self.open_review(db['pending_review'] or db.get('deferred_review') or local.date().isoformat())
   except ERRORS as e:failure(self.dashboard if self.dashboard.isVisible() else None,e)
  def open_review(self,for_day,scheduled=False,lock_after=False):
   if self.review_dialog is not None:self.review_dialog.raise_();self.review_dialog.activateWindow();return
@@ -453,10 +494,10 @@ class Host:
     if result==ReviewDialog.NEXT_EXIT:
      self.reviews.defer(d.for_day);defer_lock=True;should_lock=lock_after
     elif result==ReviewDialog.SNOOZE:
-     self.scheduler.retry[item]=time.monotonic()+self.settings.snooze_minutes*60;should_lock=lock_after
+     self.scheduler.retry[item]=self.schedule_now()+self.settings.snooze_minutes*60;should_lock=lock_after
     elif result==1:should_lock=lock_after
     elif result==0 and not lock_after and not d.saved:self.skip_daily(item)
-    elif result==0 and lock_after:self.scheduler.retry[item]=time.monotonic()+self.settings.snooze_minutes*60
+    elif result==0 and lock_after:self.scheduler.retry[item]=self.schedule_now()+self.settings.snooze_minutes*60
    except ERRORS:log.exception('Could not store review response');self.status('Review response could not be saved; not locking')
   self.review_dialog=None;self.dashboard.task_page.refresh();self.refresh_reminders()
   if d:d.deleteLater()
@@ -470,10 +511,11 @@ class Host:
    self._defer_lock_until=0;self.status('Windows lock could not be requested')
    if self.tray:self.tray.showMessage('Quipmigo','Windows lock could not be requested.')
  def review_and_lock(self,checked=False):
+  if not platform_api.capabilities.lock:self.status("System lock action unavailable on this platform");return
   if self.task_dialog or self.plan_dialog or self.review_dialog:
    self.status('Close the current dialog before starting Review & lock');return
   self.stop()
-  local=datetime.now()
+  local=self.local_now()
   try:
    if self.settings.evening_enabled:
     self.release_deferred_reviews()
@@ -487,7 +529,7 @@ class Host:
    try:self.reviews.request(local.date().isoformat(),kind)
    except ERRORS:log.exception('Could not persist pending session review')
  def session_changed(self,kind):
-  local=datetime.now()
+  local=self.local_now()
   # Normal Windows lock/end-session cannot be delayed by this application.
   # A review deferred immediately before Quipmigo's own lock waits for a
   # subsequent exit, not the lock just requested by the same button.
@@ -498,15 +540,17 @@ class Host:
     try:self.release_deferred_reviews()
     except ERRORS:log.exception('Unable to release deferred reviews')
    self.queue_session_review(local,kind)
-  if kind=='lock':
+  if kind=='lock' or (kind=='suspend' and platform_api.capabilities.name=='macOS'):
    self.scheduler.session(True,local);self.stop();self.refresh_reminders();return
   if kind=='unlock':
-   self._defer_lock_until=0;self.scheduler.session(False,local);self.scheduler.observe_session(local);self.refresh_reminders();return
+   self._defer_lock_until=0;self.scheduler.session(False,local);self.scheduler.locked=bool(getattr(getattr(self,'session_events',None),"suspended",False));self.scheduler.observe_session(local);self.refresh_reminders();return
   if kind=='resume':
-   self.scheduler.resumed(local);self.refresh_reminders();return
+   self.scheduler.resumed(local)
+   if platform_api.capabilities.name=="macOS":self.scheduler.locked=bool(getattr(getattr(self,'session_events',None),'suspended',False))
+   self.refresh_reminders();return
  def schedule_tick(self):
   if self.quitting:return
-  local=datetime.now();date=local.date().isoformat()
+  local=self.local_now();date=local.date().isoformat()
   try:
    if date!=self.last_schedule_day:self.last_schedule_day=date;self.dashboard.task_page.refresh()
    blocked_now=bool(self.busy or self.celebration or self.task_dialog or self.plan_dialog or self.review_dialog or self.after_performance or blocked(self.settings,False,fullscreen_active()))
@@ -517,7 +561,7 @@ class Host:
    reason=self.scheduler.evening_active_reason(local,self.settings)
    if reason and not db['review_requested'] and not db['evening_skipped'] and not self.scheduler.locked and idle is not None and idle<300:
     self.reviews.request(date,reason);db=self.reviews.overview(date)
-   item=self.scheduler.tick(time.monotonic(),local,idle,self.settings,db['plan_saved'],db['pending_review'],blocked_now,morning_skipped=db['morning_skipped'])
+   item=self.scheduler.tick(self.schedule_now(),local,idle,self.settings,db['plan_saved'],db['pending_review'],blocked_now,morning_skipped=db['morning_skipped'])
    if item:
     if self.start(item.event,scheduled=item):self.scheduler.started(item)
    elif not blocked_now and not self.scheduler.locked and idle is not None and idle<300 and time.monotonic()>=self.deadline_retry_after:
@@ -704,7 +748,7 @@ class Host:
      log.exception('Water log failed');self.popup.hint.setText('Water could not be saved. Retry Done or Dismiss.');self.talk_since=time.monotonic();return
    self.responding=True;self.phase='responding';self.phase_since=time.monotonic()
    if self.scheduled and self.scheduler.inflight:
-    item=self.scheduler.response(action,time.monotonic(),self.settings.snooze_minutes)
+    item=self.scheduler.response(action,self.schedule_now(),self.settings.snooze_minutes)
     if item and item.event in ('morning','evening'):
      if action=='dismiss':self.skip_daily(item)
      elif action=='done':self.after_performance=item;self.followup_scheduled=True
@@ -722,7 +766,7 @@ class Host:
  def finish(self,allow_followup=True):
   self.timer.stop();self.busy=False;self.fallback=False;self.responding=False;self.seen_active=False;self.poll_pending=False;self.generation+=1;self.popup.hide();self.popup_key=None
   if self.overlay:self.overlay.js('window.dexDesktop && window.dexDesktop.stop()');self.overlay.hide();self.reclaim_timer.start()
-  self.scheduler.interrupted(time.monotonic());self.scheduled=None;self.deadline_rows=[];self.deadline_day=None;self.main_joke=None;self.water_receipt=None;self.water_logged=False
+  self.scheduler.interrupted(self.schedule_now());self.scheduled=None;self.deadline_rows=[];self.deadline_day=None;self.main_joke=None;self.water_receipt=None;self.water_logged=False
   item=self.after_performance;self.after_performance=None
   if item and allow_followup and not self.quitting and not self.scheduler.locked and not self.settings.dnd:
    if item.event=='morning':self.choose_plan(for_day=item.date,scheduled=self.followup_scheduled)

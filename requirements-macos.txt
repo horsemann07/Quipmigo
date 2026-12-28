@@ -1,0 +1,4 @@
+-r requirements-build.txt
+pyobjc-framework-Cocoa==11.1; sys_platform == "darwin"
+pyobjc-framework-Quartz==11.1; sys_platform == "darwin"
+Pillow>=10.4,<13

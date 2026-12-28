@@ -88,7 +88,7 @@ class BrandAndInstallerTests(unittest.TestCase):
             db.close()
 
     def test_data_dir_and_version(self):
-        with patch.dict('os.environ', {'LOCALAPPDATA': str(self.base)}):
+        with patch('desktop.platforms.base.sys.platform','win32'), patch.dict('os.environ', {'LOCALAPPDATA': str(self.base)}):
             self.assertEqual(data_dir(), self.new)
         self.assertRegex(VERSION, r'^\d+\.\d+\.\d+$')
         self.assertTrue(verify_runtime(ROOT))

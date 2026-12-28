@@ -1,5 +1,6 @@
 """Original, resolution-independent reminder illustrations; no network or image packages."""
 from math import cos, sin, pi
+import sys
 from PySide6.QtCore import Qt, QRectF, QPointF
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QLinearGradient, QFont
 from PySide6.QtWidgets import QWidget
@@ -50,7 +51,7 @@ class ReminderArtwork(QWidget):
             for x,y in points[1:]:q.lineTo(x,y)
             q.closeSubpath();p.setPen(QPen(color(edge),ew) if edge else Qt.PenStyle.NoPen);p.setBrush(color(fill));p.drawPath(q)
         def text(x,y,w,h,value,size,c,bold=False):
-            p.setPen(color(c));p.setFont(QFont('Segoe UI',size,QFont.Weight.DemiBold if bold else QFont.Weight.Normal))
+            p.setPen(color(c));p.setFont(QFont('Segoe UI' if sys.platform=='win32' else QFont().family(),size,QFont.Weight.DemiBold if bold else QFont.Weight.Normal))
             p.drawText(QRectF(x,y,w,h),Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter,value)
         def star(x,y,r,c):
             path([(x,y-r),(x+r*.24,y-r*.24),(x+r,y),(x+r*.24,y+r*.24),(x,y+r),(x-r*.24,y+r*.24),(x-r,y),(x-r*.24,y-r*.24)],c)

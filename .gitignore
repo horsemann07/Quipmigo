@@ -5,3 +5,4 @@ output/
 *.spec
 
 release/
+!packaging/macos/Quipmigo.spec

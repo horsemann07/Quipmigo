@@ -1,2 +1,3 @@
 # Integrity check hashes the exact bundled HTML bytes. Preserve LF on Windows.
 assets/desktop_overlay.html text eol=lf
+*.sh text eol=lf

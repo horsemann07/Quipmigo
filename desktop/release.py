@@ -64,12 +64,15 @@ def backup_database(source, destination):
     return destination
 
 def diagnostics(root, data):
+    from .platforms import platform_api
+    from dataclasses import asdict
     packages={}
     for name in ('PySide6','PyInstaller'):
         try: packages[name]=version(name)
         except PackageNotFoundError: packages[name]='not installed'
     return {'python':platform.python_version(),'platform':sys.platform,
             'sqlite':sqlite3.sqlite_version,'packages':packages,
+            'platform_capabilities':asdict(platform_api.capabilities),
             'runtime_integrity':verify_runtime(root),'database':db_health(Path(data)/'tasks.sqlite3'),
             'unsafe_webengine_overrides_present':any(k in os.environ for k in ('QTWEBENGINE_DISABLE_SANDBOX','QTWEBENGINE_CHROMIUM_FLAGS','QTWEBENGINE_REMOTE_DEBUGGING','QTWEBENGINEPROCESS_PATH')),
             'scope':'No task descriptions, usernames, paths, logs, or device identifiers included.'}

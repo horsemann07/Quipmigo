@@ -287,6 +287,71 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  macos:
+    name: macOS Build and Test (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Verify architecture and release version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(python -c 'import platform; print(platform.machine())')" = "${{ matrix.arch }}"
+          VERSION="$(python -c 'from desktop.core import VERSION; print(VERSION)')"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "Tag must match application version v$VERSION"; exit 1
+          fi
+      - name: Install dependencies
+        shell: bash
+        run: |
+          mkdir -p ci-logs
+          PYTHON=python bash scripts/setup.sh 2>&1 | tee ci-logs/setup-macos.log
+      - name: Run regression tests and Qt dashboard smoke
+        shell: bash
+        run: bash scripts/test.sh 2>&1 | tee ci-logs/test-macos.log
+      - name: Verify native imports and diagnostics
+        shell: bash
+        run: |
+          .venv/bin/python -c 'import AppKit, Foundation, Quartz; from desktop.platforms.macos import idle_seconds; print("Quartz idle provider:", "available" if idle_seconds() is not None else "no active GUI session")'
+          .venv/bin/python main.py --diagnostics
+      - name: Build application bundle and archive
+        shell: bash
+        run: bash scripts/build.sh 2>&1 | tee ci-logs/build-macos.log
+      - name: Generate architecture-specific checksum
+        shell: bash
+        run: |
+          cd output/macos-release
+          shasum -a 256 Quipmigo-*.zip Quipmigo-*.dmg > SHA256-macOS-${{ matrix.arch }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Quipmigo-macOS-${{ matrix.arch }}
+          path: output/macos-release/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload macOS logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quipmigo-macOS-Logs-${{ matrix.arch }}
+          path: ci-logs/
+          if-no-files-found: warn
+          retention-days: 7
+
   # ======================================================
   # GitHub Release
   # ======================================================
@@ -404,3 +469,37 @@ jobs:
           path: release-report.json
           if-no-files-found: warn
           retention-days: 7
+
+  macos-release:
+    name: Attach experimental macOS assets
+    needs: [release, macos]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Quipmigo-macOS-arm64
+          path: macos-release
+      - uses: actions/download-artifact@v4
+        with:
+          name: Quipmigo-macOS-x86_64
+          path: macos-release
+      - name: Verify macOS assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd macos-release
+          for arch in arm64 x86_64; do
+            test -s "Quipmigo-$GITHUB_REF_NAME-macOS-$arch-Beta.zip"
+            test -s "Quipmigo-$GITHUB_REF_NAME-macOS-$arch-Beta.dmg"
+            sha256sum -c "SHA256-macOS-$arch.txt"
+          done
+      - name: Upload Mac packages to the same tagged release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload "$GITHUB_REF_NAME" macos-release/* --repo "$GITHUB_REPOSITORY" --clobber
