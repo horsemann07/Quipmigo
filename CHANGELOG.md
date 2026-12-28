@@ -1,5 +1,16 @@
 # Changelog
 
+## V2.1.0 — Character expansion and intelligent reminders
+
+- Expand Spider-Man to 21 animation skills; add 13 experimental Baby Yoda skills and 12 Tom & Jerry stories (46 total).
+- Add persistent automatic character, skill, speed, language and humour rotation.
+- Use the expanded 1,040-entry dialogue bank and seven-day cooldown across characters and filter changes, with a neutral fallback when no compatible joke is available.
+- Unify reminder graphics and controls; anchor cards near the active character or duo, within available monitor space.
+- Preserve local tasks, project notes, hydration tracking and daily review behaviour.
+- Simplify issue templates, cancel stale branch/PR runs and retain CI artifacts for seven days.
+- Adopt the MIT License for project-owned code and documentation, subject to separate third-party notices.
+- Reconstructed feature baseline: 208 source tests passed; all three character reminder flows and 12 duo stories checked offscreen. Exact release commit and native Windows/macOS acceptance remain to be verified.
+
 ## V2.0.0 — Quipmigo rebrand and Windows installer source
 
 - Apply the approved smiling, winking Q logo to the executable, window, tray, README and refreshed Qt screenshots.

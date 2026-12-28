@@ -1,6 +1,6 @@
 # Security and privacy
 
-**Scope:** Quipmigo V1.0.9 consolidated source. This is a description of intended controls and recorded verification, not a security certification.
+**Scope:** Quipmigo source and recorded verification through the V2.1.0 feature baseline. This is a description of intended controls and recorded verification, not a security certification.
 
 - Local desktop utility. No network connection is needed at runtime. Installation of Python packages and optional audits may use the internet.
 - Runtime renderer is the exact bundled HTML file, restricted by Qt request interception and hash-based CSP. No remote fetch, external scripts, plugins, popups, clipboard access or downloads are intended. The Qt controls require Windows testing; CSP negative tests passed in Chromium.
@@ -10,7 +10,7 @@
 - Task inputs use SQL parameters; foreign keys and trusted_schema=OFF are enabled. Settings files are size-limited and atomically replaced. The diagnostics command excludes task content, usernames, paths and logs; local log files may still contain technical paths or errors. Review before sharing.
 - No administrator rights, Windows service, forced shutdown delay, automatic software updater, or code execution from downloaded dialogue assets is intended. Autostart is opt-in and uses HKCU Run.
 - Dependencies are pinned to the previous tested source versions; they have NOT been checked against current vulnerability databases here. `pip check` validates installed dependency compatibility only. Run a current vulnerability scan (e.g. `pip-audit -r requirements-build.txt`) in a separate development environment, review Qt/Chromium security advisories and update/test before release. Do not consider this a penetration test, signed release or CVE-free build.
-- Third-party character distribution rights have not been established. The model is procedurally generated, not a licensed Marvel asset. Private testing only until distribution rights are reviewed. An existing source-code license does not grant third-party character rights.
+- Third-party character distribution rights have not been established. The experimental character models and scenes are not licensed official character assets. Review distribution rights before sharing character-inclusive builds. The MIT code license does not grant third-party character rights; see [third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## Reporting a security concern
 

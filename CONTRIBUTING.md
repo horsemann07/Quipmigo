@@ -254,17 +254,17 @@ Contributors must not represent unofficial builds as official Quipmigo releases.
 
 ## 13. Licensing and Contribution Ownership
 
-Quipmigo is governed by the Quipmigo Community License v1.0.
+Project-owned Quipmigo code and documentation are licensed under the MIT License. See [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 By submitting a contribution, you confirm that:
 
 - You have the necessary rights to submit the contribution.
 - Your contribution does not infringe third-party intellectual property rights.
 - You agree to make your contribution available under the project's license.
-- You understand that commercial usage requires prior written permission.
+- You understand that MIT allows commercial use of covered software, subject to its notice requirements. Separate third-party rights still apply.
 - You retain copyright ownership of your original contributions while granting the project the rights provided under the applicable license.
 
-Refer to LICENSE.md for the complete license terms.
+Refer to [LICENSE](LICENSE) for the complete license terms.
 
 ## 14. Community Conduct
 
@@ -284,7 +284,7 @@ All contributors are expected to:
 
 **Official Repository:** https://github.com/horsemann07/Quipmigo
 
-**License:** Quipmigo Community License v1.0
+**License:** MIT (project-owned code and documentation)
 
 ---
 

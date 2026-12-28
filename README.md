@@ -6,14 +6,14 @@
 <p align="center">A hobby project that makes everyday work a little more entertaining.</p>
 <p align="center">
   <a href="https://github.com/horsemann07/quipmigo/actions"><img src="https://img.shields.io/github/check-suites/horsemann07/quipmigo/master?label=CI%2FCD%20%28master%29&logo=githubactions&logoColor=white" alt="CI/CD checks on master"></a>
-  <a href="https://github.com/horsemann07/quipmigo/actions?query=branch%3Av2.0.0"><img src="https://img.shields.io/github/check-suites/horsemann07/quipmigo/v2.0.0?label=Release%20checks%20%28v2.0.0%29&logo=githubactions&logoColor=white" alt="V2.0.0 release check suites"></a>
+  <a href="https://github.com/horsemann07/quipmigo/actions?query=branch%3Av2.1.0"><img src="https://img.shields.io/github/check-suites/horsemann07/quipmigo/v2.1.0?label=Release%20checks%20%28v2.1.0%29&logo=githubactions&logoColor=white" alt="V2.1.0 release check suites"></a>
   <a href="https://github.com/horsemann07/quipmigo/releases/latest"><img src="https://img.shields.io/github/v/release/horsemann07/quipmigo?label=Latest%20release&sort=semver&logo=github" alt="Latest published GitHub release"></a>
   <a href="https://github.com/horsemann07/quipmigo/tags"><img src="https://img.shields.io/github/v/tag/horsemann07/quipmigo?label=Latest%20tag&sort=semver&logo=git" alt="Latest Git tag"></a>
   <a href="https://github.com/horsemann07/quipmigo/blob/master/LICENSE"><img src="https://img.shields.io/github/license/horsemann07/quipmigo?label=Code%20license" alt="Repository code license"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.0.0-BD2B4A" alt="V2.0.0">
+  <img src="https://img.shields.io/badge/Version-v2.1.0-BD2B4A" alt="V2.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11 target">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
   <img src="https://img.shields.io/badge/PySide6-6.8.3-41CD52?logo=qt&logoColor=white" alt="PySide6 6.8.3">
@@ -27,10 +27,14 @@
   <a href="#documentation">Documentation</a> · <a href="https://github.com/horsemann07/quipmigo/releases">Releases</a>
 </p>
 
-Quipmigo lives in the Windows system tray. An animated 3D companion appears with
-jokes, water and movement reminders, daily planning, deadline alerts and
-end-of-day reviews. The first character is an experimental, procedurally
-generated Spider-Man representation.
+Quipmigo is a local-first desktop companion for Windows, built as a hobby
+project. Animated companions appear with English and Hinglish comedy,
+hydration and movement reminders, daily planning, task deadlines and
+end-of-day reviews. They return to the background when the performance ends.
+
+V2.1.0 combines the three experimental character prototypes, a shared
+reminder UI and a persistent performance engine. macOS platform work is
+experimental and is not a verified release target.
 
 ## Preview
 
@@ -44,44 +48,62 @@ generated Spider-Man representation.
 |---|---|
 | <img src="docs/images/web-swing-demo.gif" alt="Web swing demonstration" width="460"> | <img src="docs/images/wall-crawl-demo.gif" alt="Edge crawl demonstration" width="460"> |
 
-Current dashboard screenshots were refreshed with Quipmigo branding using native Qt in a Linux offscreen environment and synthetic tasks. GIFs and versioned historical images remain earlier prototype demonstrations, not current Windows captures.
+These existing previews show earlier Quipmigo Qt screens with synthetic tasks. GIFs are historical animation demonstrations; neither is a verified capture of the full V2.1.0 Windows experience.
 
 | Tray status | Character controls |
 |---|---|
 | <img src="docs/images/current/tray-status.png" alt="Quipmigo tray status" width="300"> | <img src="docs/images/current/character.png" alt="Quipmigo character controls" width="460"> |
 
-## What's included in V2.0.0
+## What's new in V2.1.0
 
-- Compact Overview and Tasks workspace with project management, advanced filters,
-  priority/status indicators and visible selection.
-- Configurable morning and evening triggers, durable review deferrals,
-  Review & lock, and an evening review that never auto-dismisses.
-- Illustrated reminders, persistent water tracking, walking/stretching timers
-  and deadline notifications.
-- Persistent English/Hinglish comedy rotation with 13 character entrances.
-- Dark and cream light themes, updated tray behavior and Windows startup hotfix.
-- Consolidated user, developer, architecture, testing and troubleshooting
-  documentation with versioned historical records.
+- **46 animation skills:** 21 Spider-Man entrances, 13 Baby Yoda skills and 12 Tom & Jerry story scenes.
+- **Automatic performance:** randomized character, skill, playback speed, dialogue language and humour selection.
+- **1,040 dialogue entries:** English and Hinglish, with a persistent seven-day cooldown on previously shown jokes.
+- **Shared reminder cards:** consistent graphics, controls and colours, positioned beside the active character or above the duo when side space is limited.
+- **Hydration tracking:** configurable serving size, daily intake, undo and full-window milestone celebration.
+- **Task management:** project-based tasks, optional Markdown notes, priorities, due dates, daily planning and evening review.
+- **CI/CD improvements:** simplified issue templates, cancellation of stale branch/PR builds, seven-day artifact retention and matching release tag validation.
+- **MIT license:** permissive licensing for project-owned code, subject to the separate notices below.
+
+## Character collection
+
+| Experimental character | Skills | Highlights |
+|---|---:|---|
+| Spider-Man | 21 | Web swings, edge crawling, web relay, rappel, rebound jumps, vaults, rolls, cartwheel and gestures |
+| Baby Yoda (Grogu) | 13 | Floating pod, levitation, peek, walking, jump, meditation, cookie/water interactions and celebration |
+| Tom & Jerry | 12 | Six water stories, two movement stories, morning, evening, deadline and task-completion scenarios |
+| **Total** | **46** | Existing and expanded procedural animation prototypes |
+
+Choose **Character → Performance controls** and select Automatic for character,
+skill, playback speed, language and humour, or select your own preferences.
+Automatic rotation uses persisted history; context-specific pools can be
+smaller than the full character collection. Manual choices remain available.
 
 ## Features
 
 | Area | Capability |
 |---|---|
-| Character | 13 signature entrances, selected reactions and exits; transparent overlay |
-| Comedy | 540 active entries, English/Hinglish, playful/savage filters, persistent rotation |
-| Tasks | All tasks / By project, dates, priorities, completion, archive and search |
-| Planning | Top 3 or 5 priorities, upcoming deadlines and morning summary |
-| Break reminders | Water tracking and walking/stretching active-use timers |
-| Evening review | Configurable schedule, review, snooze, deferral and Review & lock |
-| Appearance | Dark and warm cream light themes, compact dashboard and tray status |
-| Integration | Configurable shortcut, optional Windows sign-in launch, offline storage |
+| Character | Transparent overlay, automatic rotation, contextual gestures, previews and exits |
+| Comedy | 1,040 entries, English/Hinglish, playful/savage filters, seven-day repeat prevention |
+| Tasks | All tasks / By project, notes, dates, priorities, completion, archive and search |
+| Planning | Top 3 or 5 priorities, upcoming deadlines, morning planning and evening review |
+| Break reminders | Configurable water intake, walking/stretching active-use timers, snooze and dismiss |
+| Evening review | Schedule, review, snooze, next-lock/shutdown deferral and Review & lock |
+| Appearance | Dark and warm cream themes, compact dashboard, common character-relative cards and tray status |
+| Integration | Configurable shortcut, optional Windows sign-in launch, local SQLite data |
+| Privacy | Offline normal runtime, no account required |
+
+The cooldown is based on normalized joke content, survives restarts while
+the history is intact and applies across characters and filter changes.
+If the compatible pool is exhausted or history cannot be saved, a neutral
+reminder may appear; standard instructions and character setup phrases can
+repeat. Manual skill previews are separate from scheduled reminders.
 
 ## Quick start
 
 ### Install on Windows (no Python or Git needed)
 
-Get the **Quipmigo Windows x64 Setup** executable from a verified release
-once it has been built and accepted on Windows. Double-click the installer,
+For a build cleared for distribution, get the **Quipmigo Windows x64 Setup** executable from [Releases](https://github.com/horsemann07/Quipmigo/releases). Double-click the installer,
 follow the wizard, and launch Quipmigo from Start or the optional desktop shortcut.
 
 When an update is available, exit Quipmigo and run the newer installer.
@@ -119,7 +141,7 @@ Windows build machine, then run:
 .\scripts\installer.cmd
 ~~~
 
-Output: output/installer/Quipmigo-v2.0.0-Windows-x64-Setup.exe.
+Output: output/installer/Quipmigo-v2.1.0-Windows-x64-Setup.exe.
 The installer includes the portable Python/Qt runtime. The source archive
 contains the installer definition and build scripts, not a precompiled
 or digitally signed installer.
@@ -143,47 +165,59 @@ or digitally signed installer.
 
 | Release information | Location |
 |---|---|
-| Selected release version | **v2.0.0** |
+| Selected release version | **v2.1.0** |
 | Latest published GitHub release | [Releases](https://github.com/horsemann07/quipmigo/releases/latest) |
 | Version tags | [Tags](https://github.com/horsemann07/quipmigo/tags) |
 | CI/CD checks and build logs | [GitHub Actions](https://github.com/horsemann07/quipmigo/actions) |
-| V2.0.0 tag details | [v2.0.0 release](https://github.com/horsemann07/quipmigo/releases/tag/v2.0.0) |
+| V2.1.0 tag details | [v2.1.0 release](https://github.com/horsemann07/quipmigo/releases/tag/v2.1.0) |
 | Technical release history | [Changelog](CHANGELOG.md) |
 
-The dynamic badges at the top report master-branch and v2.0.0 check-suite
+The dynamic badges at the top report master-branch and v2.1.0 check-suite
 results, latest published release and latest version tag. They update from
 GitHub rather than displaying a hardcoded passing state. Tag checks and release
 details become available when that tag and its workflow runs are published.
-The existing v2.0.0 tag is not modified by this source package. Repository links
-assume the planned GitHub rename to quipmigo.
+The release badge is live; it does not assert that a release was successfully published.
 
-Branch pushes and manual Actions runs build the installer and portable ZIP as
-artifacts; only version-tag pushes create a draft release. The release workflow
-checks that the tag matches the runtime version, and does not overwrite an
-existing release.
+Branch pushes and manual Actions runs build Windows artifacts; qualifying
+version-tag pushes run the release job. The workflow checks the tag against
+`desktop.core.VERSION`, retains Actions artifacts for seven days, and cancels
+stale branch/PR runs. It can create a draft release or update an existing
+release's assets. Review the live workflow before publishing a draft.
 
 ### Verification
 
 | Check | Recorded status |
 |---|---|
-| Source regression tests | 174/174 passed (Linux/PySide6 6.8.3, Quipmigo 2.0.0) |
-| Qt UI workflow and layout smoke tests | Four passed with current branding |
-| Local renderer integrity | Passed after reviewed branding change |
-| Windows installer compile and smoke | Pending Windows CI; recipe and install/reinstall/uninstall checks supplied |
-| V2.0.0 CI/CD | See live GitHub badges and Actions results |
+| Source regression tests | 208/208 passed on the reconstructed V2.1.0 feature source (Linux/PySide6 6.8.3, before version bump) |
+| Qt UI workflow and layout smoke tests | All three characters and shared reminder placement checked offscreen |
+| Local renderer integrity | Passed after reviewed animation/anchor changes |
+| Windows installer compile and smoke | See live Windows CI; native installer execution still needs acceptance |
+| V2.1.0 CI/CD | See live GitHub badges and Actions results |
 | Native Windows session events, DPI and EXE acceptance | Full target verification pending |
 | Current dependency vulnerability audit and character distribution rights | Review pending |
 
-The updated source and packaging contract tests passed locally. Windows build, actual installer execution, native session events, code signing and distribution readiness remain separate acceptance gates.
+These are recorded checks of the reconstructed feature baseline, not a fresh verification of the exact current GitHub release commit. Windows build, native session events, DPI, code signing, actual installer execution and distribution readiness remain separate acceptance gates.
 
 No account, cloud API or network connection is intended for normal runtime.
 Task data is stored locally and is not encrypted by Quipmigo.
 
+## License
+
+Project-owned source code and documentation are licensed under the
+[MIT License](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for
+assets, characters, dependencies and other separately licensed material.
+
+MIT permits commercial and non-commercial use, modification and
+redistribution of the covered software, subject to its copyright and
+license-notice requirements. It does not grant rights to third-party
+characters, artwork, trademarks or other intellectual property.
+
 ## Character and distribution notice
 
-This is an independent hobby project, not an official Marvel product.
-Third-party character distribution rights have not been established. The
-generated model is not a licensed Marvel asset. Review rights, licensing,
-security and native Windows acceptance before publishing or distributing
-character assets, previews or binaries. An existing code license does not
-grant rights to third-party characters.
+Quipmigo is an independent hobby project, not an official Marvel,
+Lucasfilm, Disney or Warner Bros. product. The in-project character
+representations are experimental procedural prototypes. Rights to publish
+or redistribute the third-party character representations, previews and
+bundled assets have not been established. Do not assume that changing the
+source-code license clears those rights. Review third-party rights before
+publishing or distributing character-inclusive builds.
