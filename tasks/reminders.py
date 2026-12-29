@@ -41,7 +41,7 @@ class Scheduler:
     def evening_active_reason(self,local,settings):
         if not settings.evening_enabled or not self.after_time(local,settings.evening_time):return None
         # A sign-in, unlock or resume must never arm a new evening review.
-        # Pending reviews already queued at a prior end-of-session remain durable.
+        # Pending reviews remain durable, but only the current day is eligible.
         return 'time' if 'time' in settings.evening_triggers else None
     def resumed(self,local):
         self.resume_at=local;self.last=None;self.movement=0.0
@@ -67,14 +67,14 @@ class Scheduler:
         if self.day is None:
             self.day = date
         # Keep only pending cooldowns; avoid growth over long-running sessions.
-        self.retry = {k:v for k,v in self.retry.items() if v>monotonic and (k.event != 'morning' or k.date == date)}
+        self.retry = {k:v for k,v in self.retry.items() if v>monotonic and (k.event not in ('morning','evening') or k.date == date)}
         for key in ('water','movement'):
             if getattr(settings,key+'_enabled'):
                 setattr(self,key,getattr(self,key)+dt)
                 if key in self.snoozes:self.snoozes[key]=max(0,self.snoozes[key]-dt)
         if blocked or self.inflight: return None
         candidates = []
-        if settings.evening_enabled and review_date: candidates.append(Reminder('evening',review_date))
+        if settings.evening_enabled and review_date == date: candidates.append(Reminder('evening',review_date))
         if settings.morning_enabled and self.morning_due(local,settings) and not plan_saved and not morning_skipped: candidates.append(Reminder('morning',date))
         for key,enabled,elapsed,mins in [('water',settings.water_enabled,self.water,settings.water_minutes),('movement',settings.movement_enabled,self.movement,settings.movement_minutes)]:
             if enabled and (self.snoozes.get(key,1)<=0 or (key not in self.snoozes and elapsed>=mins*60)):
@@ -134,8 +134,8 @@ class ReviewStore:
             db.execute('BEGIN')
             plan=db.execute('SELECT confirmed_at FROM daily_plans WHERE plan_date=?',(target,)).fetchone()
             review=db.execute('SELECT saved_at FROM reminder_reviews WHERE review_date=?',(target,)).fetchone()
-            pending=db.execute("SELECT review_date FROM reminder_reviews WHERE saved_at IS NULL AND NOT EXISTS (SELECT 1 FROM reminder_review_deferrals d WHERE d.review_date=reminder_reviews.review_date) AND NOT EXISTS (SELECT 1 FROM reminder_skips WHERE event='evening' AND reminder_date=review_date) ORDER BY review_date LIMIT 1").fetchone()
-            deferred=db.execute("SELECT d.review_date FROM reminder_review_deferrals d JOIN reminder_reviews r ON d.review_date=r.review_date WHERE r.saved_at IS NULL AND NOT EXISTS (SELECT 1 FROM reminder_skips WHERE event='evening' AND reminder_date=d.review_date) ORDER BY d.review_date LIMIT 1").fetchone()
+            pending=db.execute("SELECT review_date FROM reminder_reviews WHERE review_date=? AND saved_at IS NULL AND NOT EXISTS (SELECT 1 FROM reminder_review_deferrals d WHERE d.review_date=reminder_reviews.review_date) AND NOT EXISTS (SELECT 1 FROM reminder_skips WHERE event='evening' AND reminder_date=review_date) ORDER BY review_date LIMIT 1",(target,)).fetchone()
+            deferred=db.execute("SELECT d.review_date FROM reminder_review_deferrals d JOIN reminder_reviews r ON d.review_date=r.review_date WHERE d.review_date=? AND r.saved_at IS NULL AND NOT EXISTS (SELECT 1 FROM reminder_skips WHERE event='evening' AND reminder_date=d.review_date) ORDER BY d.review_date LIMIT 1",(target,)).fetchone()
             last={r['event']:r['shown_at'] for r in db.execute('SELECT event,shown_at FROM reminder_last_shown')}
             skips={r['event'] for r in db.execute('SELECT event FROM reminder_skips WHERE reminder_date=?',(target,))}
             return dict(plan_saved=plan is not None,review_saved=bool(review and review[0]),review_requested=review is not None,morning_skipped='morning' in skips,evening_skipped='evening' in skips,pending_review=pending[0] if pending else None,deferred_review=deferred[0] if deferred else None,last=last)
@@ -149,7 +149,8 @@ class ReviewStore:
             items=self.items(target)
             with self.tasks.connection() as db:
                 db.execute('UPDATE reminder_reviews SET items_json=? WHERE review_date=? AND saved_at IS NULL',(json.dumps(items,ensure_ascii=False),target))
-    def pending(self):
+    def pending(self,for_day=None):
+        if for_day is not None:return self.overview(for_day)['pending_review']
         with self.tasks.connection() as db:
             row=db.execute("SELECT review_date FROM reminder_reviews WHERE saved_at IS NULL AND NOT EXISTS (SELECT 1 FROM reminder_review_deferrals d WHERE d.review_date=reminder_reviews.review_date) AND NOT EXISTS (SELECT 1 FROM reminder_skips WHERE event='evening' AND reminder_date=review_date) ORDER BY review_date LIMIT 1").fetchone()
             return row[0] if row else None
@@ -174,52 +175,38 @@ class ReviewStore:
             return dict(r) if r else None
     def items(self,for_day):
         target=day(for_day); record=self.get(target)
-        if record:
-            snapshot=json.loads(record['items_json'])
-            if snapshot is not None:return snapshot
-        plan=self.tasks.plan(target); selected={t['id']:t for t in plan['tasks']} if plan else {}
-        # For a past day do not include newly created tasks. Current day includes pending tasks and today's completions.
-        for t in self.tasks.list():
-            created=datetime.fromisoformat(t['created_at']).astimezone().date().isoformat()
-            if created>target:continue
-            completed=datetime.fromisoformat(t['completed_at']).astimezone().date().isoformat() if t['completed_at'] else None
-            if t['status']!='done' or completed==target:selected.setdefault(t['id'],t)
+        if record and record['saved_at']:
+            # Legacy snapshots may contain the entire backlog. Do not show
+            # those rows in the review; keep the stored historical data intact.
+            return [item for item in (json.loads(record['items_json']) or []) if item.get('planned')]
+        plan=self.tasks.plan(target)
         result=[]
-        for t in selected.values():
+        for t in plan['tasks'] if plan else []:
             complete_date=datetime.fromisoformat(t['completed_at']).astimezone().date().isoformat() if t['completed_at'] else None
-            result.append(dict(id=t['id'],description=t['description'],project_name=t.get('project_name','Unassigned'),priority=t['priority'],archived=bool(t['archived']),completed=bool(complete_date and complete_date<=target),planned='rank' in t))
+            result.append(dict(id=t['id'],description=t['description'],project_name=t.get('project_name','Unassigned'),priority=t['priority'],archived=bool(t['archived']),completed=bool(complete_date and complete_date<=target),planned=True))
         return result
     def add_current_task(self,for_day,task_id):
-        """Append a newly created task to today's unsaved snapshot only."""
+        """Explicitly select a newly created task for today's plan."""
         target=day(for_day)
         if target!=day():raise ValueError('Historical review cannot be changed')
+        record=self.get(target)
+        if record and record['saved_at']:raise ValueError('Review already saved')
         t=self.tasks.get(task_id)
-        if t['archived']:raise ValueError('Archived task')
+        if t['archived'] or t['status']=='done':raise ValueError('Only unfinished active tasks can be added to today’s plan')
+        plan=self.tasks.plan(target)
+        ids=[task['id'] for task in plan['tasks']] if plan else []
+        if task_id in ids:return
+        limit=plan['task_limit'] if plan else 3
+        if len(ids)>=limit:raise ValueError('Today’s plan is full. The new task is saved in your task list; change the plan to include it.')
+        self.tasks.save_plan(ids+[task_id],limit,target)
         self.request(target,'manual')
-        with self.tasks.connection() as db:
-            db.execute('BEGIN IMMEDIATE')
-            row=db.execute('SELECT saved_at,items_json FROM reminder_reviews WHERE review_date=?',(target,)).fetchone()
-            if not row or row['saved_at']:raise ValueError('Review already saved')
-            items=json.loads(row['items_json']) or []
-            if task_id not in {i['id'] for i in items}:
-                items.append(dict(id=task_id,description=t['description'],project_name=t.get('project_name','Unassigned'),priority=t['priority'],archived=False,completed=t['status']=='done',planned=False))
-                db.execute('UPDATE reminder_reviews SET items_json=? WHERE review_date=?',(json.dumps(items,ensure_ascii=False),target))
     def refresh_current_task(self,for_day,task_id):
-        """Refresh metadata for an edited task in today's unsaved review."""
+        """Validate an edited row; unsaved reviews always read the live plan."""
         target=day(for_day)
         if target!=day():raise ValueError('Historical review cannot be changed')
-        t=self.tasks.get(task_id)
-        with self.tasks.connection() as db:
-            db.execute('BEGIN IMMEDIATE')
-            row=db.execute('SELECT saved_at,items_json FROM reminder_reviews WHERE review_date=?',(target,)).fetchone()
-            if not row or row['saved_at']:raise ValueError('Review already saved')
-            items=json.loads(row['items_json']) or []
-            for item in items:
-                if item['id']==task_id:
-                    item.update(description=t['description'],project_name=t.get('project_name','Unassigned'),priority=t['priority'],archived=bool(t['archived']),completed=t['status']=='done')
-                    break
-            else:raise ValueError('Task is not in this review')
-            db.execute('UPDATE reminder_reviews SET items_json=? WHERE review_date=?',(json.dumps(items,ensure_ascii=False),target))
+        record=self.get(target)
+        if not record or record['saved_at']:raise ValueError('Review already saved or not requested')
+        if task_id not in {item['id'] for item in self.items(target)}:raise ValueError('Task is not in this review')
     def save(self,for_day,items,checked):
         target=day(for_day); checked=set(checked); offered={t['id'] for t in items}
         if not checked<=offered:raise ValueError('Unknown review task')
@@ -229,6 +216,8 @@ class ReviewStore:
             row=db.execute('SELECT saved_at FROM reminder_reviews WHERE review_date=?',(target,)).fetchone()
             if row is None:raise ValueError('Review not requested')
             if row[0]:return
+            planned={r[0] for r in db.execute('SELECT task_id FROM daily_plan_items WHERE plan_date=?',(target,))}
+            if offered!=planned:raise ValueError('Today’s plan changed. Close and reopen the review to refresh the selected tasks.')
             snapshot=[]
             for t in items:
                 completed=t['completed'] or t['id'] in checked

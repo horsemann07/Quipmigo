@@ -8,7 +8,7 @@ class UI103(unittest.TestCase):
  def test_add_to_empty_review_and_preserve_selection(self):
   with tempfile.TemporaryDirectory() as tmp:
    store=TaskStore(Path(tmp)/'tasks.sqlite3');r=ReviewStore(store);today=day();r.request(today,'manual');self.assertEqual(r.items(today),[])
-   a=store.add('New task');b=store.add('Already completed',status='done');r.add_current_task(today,a);r.add_current_task(today,b);r.add_current_task(today,a)
+   a=store.add('New task');b=store.add('Already completed');r.add_current_task(today,a);r.add_current_task(today,b);store.set_status(b,'done');r.add_current_task(today,a)
    items=r.items(today);self.assertEqual([t['id'] for t in items],[a,b]);self.assertTrue(items[1]['completed']);r.save(today,items,[a,b]);self.assertEqual(store.get(a)['status'],'done')
    with self.assertRaises(ValueError):r.add_current_task(today,store.add('Tomorrow task'))
  def test_historical_review_immutable(self):

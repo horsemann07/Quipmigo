@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp,patch.object(QSystemTrayIcon,'isSystem
     d.done(PlanDialog.SNOOZE)
     assert not h.reviews.overview(day())['morning_skipped']
     assert h.scheduler.retry[Reminder('morning',day())]>time.monotonic()
-    h.open_review(day(),scheduled=True);r=h.review_dialog;r.list.setCurrentRow(0)
+    h.tasks.save_plan([task]);h.reviews.request(day(),'time');h.open_review(day(),scheduled=True);r=h.review_dialog;r.list.setCurrentRow(0)
     assert r.edit_button.isEnabled()
     r.list.item(0).setCheckState(Qt.CheckState.Checked)
     def edit_evening(dialog):

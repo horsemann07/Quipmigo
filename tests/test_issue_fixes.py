@@ -29,7 +29,7 @@ class IssueFixes(unittest.TestCase):
         self.assertEqual(self.water.record_with_milestone(1000).milestone_ml,0)
 
     def test_current_review_metadata_sync_and_saved_immutable(self):
-        task=self.tasks.add('Old text',priority='low')
+        task=self.tasks.add('Old text',priority='low');self.tasks.save_plan([task])
         self.reviews.request(day(),'manual')
         self.tasks.update(task,'Updated text',priority='high')
         self.reviews.refresh_current_task(day(),task)

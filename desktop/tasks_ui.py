@@ -226,7 +226,7 @@ class TaskPage(QWidget):
         row.addWidget(self.plan_button);row.addWidget(self.new_button);v.addLayout(row)
 
         # Project management appears on the same line as its view switch.
-        row=QHBoxLayout();row.setSpacing(8);self.tabs=QTabBar();self.tabs.addTab('All tasks');self.tabs.addTab('By project');self.tabs.setExpanding(False);self.tabs.setDrawBase(False);row.addWidget(self.tabs)
+        row=QHBoxLayout();row.setSpacing(8);self.tabs=QTabBar();self.tabs.addTab('Open tasks');self.tabs.addTab('By project');self.tabs.addTab('Completed');self.tabs.setExpanding(False);self.tabs.setDrawBase(False);row.addWidget(self.tabs)
         self.project_panel=QWidget();pr=QHBoxLayout(self.project_panel);pr.setContentsMargins(0,0,0,0);pr.setSpacing(6)
         self.project=QComboBox();self.project.setAccessibleName('Project');self.project.setMinimumWidth(110);self.project.setMaximumWidth(240);pr.addWidget(self.project,1)
         add_project_button=button('+ Project',self.add_project);add_project_button.setFixedWidth(100);pr.addWidget(add_project_button)
@@ -238,7 +238,7 @@ class TaskPage(QWidget):
         # optional second row rather than occupying space all the time.
         filters=QHBoxLayout();filters.setSpacing(7)
         self.search=QLineEdit();self.search.setPlaceholderText('Search tasks or projects…');self.search.setClearButtonEnabled(True);self.search.setMinimumWidth(100);filters.addWidget(self.search,1)
-        self.status=combo({'all':'All statuses','pending':'Pending',**STATUSES},'all');self.status.setFixedWidth(142);filters.addWidget(self.status)
+        self.status=combo({'all':'All open','pending':'Pending','todo':STATUSES['todo'],'in_progress':STATUSES['in_progress']},'all');self.status.setFixedWidth(142);filters.addWidget(self.status)
         self.priority=combo({'all':'All priorities',**PRIORITIES},'all');self.priority.setFixedWidth(142);filters.addWidget(self.priority)
         self.filter_button=QPushButton('Filters ▾');self.filter_button.setCheckable(True);self.filter_button.setMinimumWidth(96);filters.addWidget(self.filter_button)
         self.clear_filters=button('Clear',self.reset_filters);filters.addWidget(self.clear_filters);v.addLayout(filters)
@@ -273,9 +273,9 @@ class TaskPage(QWidget):
         for signal in (self.search.textChanged,self.priority.currentIndexChanged,self.status.currentIndexChanged,self.sort.currentIndexChanged,self.due_filter.currentIndexChanged,self.archived.toggled,self.today_only.toggled,self.project.currentIndexChanged,self.tabs.currentChanged):signal.connect(self.refresh)
         self.table.itemSelectionChanged.connect(self.selection_changed);self.table.cellDoubleClicked.connect(lambda *_:self.edit_task());self.refresh()
     def update_filter_indicator(self):
-        advanced=sum([self.sort.currentIndex()!=0,self.due_filter.currentIndex()!=0,self.archived.isChecked(),self.today_only.isChecked()])
+        advanced=sum([self.sort.currentIndex()!=0,(self.tabs.currentIndex()!=2 and self.due_filter.currentIndex()!=0),self.archived.isChecked(),self.today_only.isChecked()])
         self.filter_button.setText(f'Filters ({advanced})' if advanced else 'Filters ▾')
-        self.clear_filters.setVisible(bool(advanced or self.search.text() or self.priority.currentIndex() or self.status.currentIndex()))
+        self.clear_filters.setVisible(bool(advanced or self.search.text() or self.priority.currentIndex() or (self.tabs.currentIndex()!=2 and self.status.currentIndex())))
     def current_id(self):
         rows=self.table.selectionModel().selectedRows()
         item=self.table.item(rows[0].row(),0) if rows else None
@@ -287,6 +287,7 @@ class TaskPage(QWidget):
         self.project.setCurrentIndex(max(0,self.project.findData(current)));self.project.blockSignals(False)
         self.rename.setEnabled(self.project.currentData() is not None);self.remove.setEnabled(self.project.currentData() is not None);self.manage_projects.setEnabled(self.project.currentData() is not None)
     def new_task(self):
+        if self.tabs.currentIndex()==2:self.tabs.setCurrentIndex(0)
         self.host.quick_task(project_id=self.project.currentData() if self.tabs.currentIndex()==1 else None)
     def add_project(self):
         name,ok=QInputDialog.getText(self,'Create project','Project name:')
@@ -319,11 +320,12 @@ class TaskPage(QWidget):
         self.tabs.setCurrentIndex(0);self.reset_filters()
         self.status.setCurrentIndex(self.status.findData('pending'));self.due_filter.setCurrentIndex(self.due_filter.findData('attention'));self.sort.setCurrentIndex(self.sort.findData('due_date'));self.filter_button.setChecked(True)
     def refresh(self,*_):
-        current=self.current_id();today=day();by_project=self.tabs.currentIndex()==1
+        current=self.current_id();today=day();by_project=self.tabs.currentIndex()==1;completed=self.tabs.currentIndex()==2
         try:
-            self.refresh_projects();self.project_panel.setVisible(by_project);self.plan_summary.setVisible(not by_project);self.table.setColumnHidden(1,by_project);self.update_filter_indicator()
+            self.refresh_projects();self.project_panel.setVisible(by_project);self.plan_summary.setVisible(not by_project);self.table.setColumnHidden(1,by_project);self.status.setEnabled(not completed);self.due_filter.setEnabled(not completed);self.update_filter_indicator()
             stats=self.store.stats(today);plan=self.store.plan(today)
-            rows=self.store.list(self.search.text(),self.status.currentData(),self.priority.currentData(),self.archived.isChecked(),project_id=self.project.currentData() if by_project else 'all',sort=self.sort.currentData(),due_filter=self.due_filter.currentData(),for_day=today)
+            status='done' if completed else ('pending' if self.status.currentData()=='all' else self.status.currentData())
+            rows=self.store.list(self.search.text(),status,self.priority.currentData(),self.archived.isChecked(),project_id=self.project.currentData() if by_project else 'all',sort=self.sort.currentData(),due_filter='all' if completed else self.due_filter.currentData(),for_day=today)
         except ERRORS as e:failure(self,e);return
         self.summary.setText(f"{stats['pending']} open  ·  {stats['done']} completed  ·  {stats['overdue']} overdue")
         dashboard=getattr(self.host,"dashboard",None)
@@ -354,6 +356,7 @@ class TaskPage(QWidget):
         self.result.setToolTip(full);self.result.setText(full)
         if active:
             item=self.table.item(row,4);self.complete.setText('Reopen task' if item and item.text()==STATUSES['done'] else 'Complete')
+        else:self.complete.setText('Reopen task' if self.tabs.currentIndex()==2 else 'Complete')
     def edit_task(self):
         if not self.edit.isEnabled():return
         try:t=self.store.get(self.current_id())
@@ -378,10 +381,10 @@ class ReviewDialog(QDialog):
     def __init__(self,reviews,for_day,parent=None,lock_after=False):
         super().__init__(parent);self.reviews=reviews;self.for_day=for_day;self.setWindowTitle('Review before lock' if lock_after else 'Evening task review');self.resize(690,510);self.lock_after=lock_after
         self.items=reviews.items(for_day);record=reviews.get(for_day);self.saved=bool(record and record['saved_at'])
-        v=QVBoxLayout(self);v.addWidget(label('Evening task review','title'));v.addWidget(label(for_day+' · Check newly completed tasks. Unfinished tasks remain available tomorrow.','muted'));water=HydrationStore(reviews.tasks).summary(for_day);self.water_total_label=label('Water logged on this day: '+water_label(water['total_ml']),'sectionTitle');v.addWidget(self.water_total_label)
+        v=QVBoxLayout(self);v.addWidget(label('Evening task review','title'));v.addWidget(label(for_day+' · Review only the tasks selected in today’s plan. Unfinished tasks stay open.','muted'));water=HydrationStore(reviews.tasks).summary(for_day);self.water_total_label=label('Water logged on this day: '+water_label(water['total_ml']),'sectionTitle');v.addWidget(self.water_total_label)
         if self.saved:v.addWidget(label('Review already saved. This is the saved snapshot.','muted'))
         else:v.addWidget(label('Save marks checked tasks complete. '+('Windows locks only after your choice.' if lock_after else 'Snooze or defer without changing tasks.'),'muted'))
-        r=QHBoxLayout();r.addWidget(button('＋ Add task',self.add_task,True));self.edit_button=button('Edit selected',self.edit_task);self.edit_button.setEnabled(False);r.addWidget(self.edit_button);v.addLayout(r);self.list=QListWidget();v.addWidget(self.list,1);self.count=label('');v.addWidget(self.count)
+        r=QHBoxLayout();self.add_review_task=button('＋ Add to today’s plan',self.add_task,True);self.add_review_task.setEnabled(not self.saved and self.for_day==day());r.addWidget(self.add_review_task);self.edit_button=button('Edit selected',self.edit_task);self.edit_button.setEnabled(False);r.addWidget(self.edit_button);v.addLayout(r);self.list=QListWidget();v.addWidget(self.list,1);self.count=label('');v.addWidget(self.count)
         self.populate(set())
         self.list.itemDoubleClicked.connect(self.edit_double_clicked);self.list.currentItemChanged.connect(self.edit_selection);self.list.itemChanged.connect(self.refresh);self.refresh()
         if self.saved:
@@ -429,7 +432,7 @@ class ReviewDialog(QDialog):
                 self.reviews.refresh_current_task(self.for_day,task_id);self.items=self.reviews.items(self.for_day);self.populate(selected)
             except ERRORS as e:failure(self,e)
     def checked(self):return [self.list.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.list.count()) if self.list.item(i).checkState()==Qt.CheckState.Checked]
-    def refresh(self,*_):self.count.setText(f'{len(self.checked())} completed / {len(self.items)} listed' if self.items else 'No tasks to review — add one')
+    def refresh(self,*_):self.count.setText(f'{len(self.checked())} completed / {len(self.items)} listed' if self.items else ('No priorities were selected for this day.' if self.saved else 'No priorities selected. Save an empty review or add to today’s plan.'))
     def save(self):
         try:self.reviews.save(self.for_day,self.items,self.checked())
         except ERRORS as e:failure(self,e);return

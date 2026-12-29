@@ -36,8 +36,8 @@ class DailySkip104(unittest.TestCase):
         self.assertEqual(self.tasks.get(task)['status'],'todo');self.assertTrue(self.reviews.overview(self.date)['evening_skipped'])
         self.reviews.request('2026-12-18','shutdown');self.assertEqual(self.reviews.pending(),'2026-12-18')
     def test_both_due_then_skip_each(self):
-        self.reviews.request('2026-12-16','logout');s=Scheduler();item=self.tick(s,0)
-        self.assertEqual(item,Reminder('evening','2026-12-16'));self.reviews.skip(item.event,item.date)
+        self.reviews.request('2026-12-16','logout');self.reviews.request(self.date,'time');s=Scheduler();item=self.tick(s,0)
+        self.assertEqual(item,Reminder('evening',self.date));self.reviews.skip(item.event,item.date)
         item=self.tick(s,5);self.assertEqual(item,Reminder('morning',self.date));self.reviews.skip(item.event,item.date)
         self.assertIsNone(self.tick(s,10));self.assertIsNone(self.tick(Scheduler(),0))
     def test_manual_save_after_skip(self):

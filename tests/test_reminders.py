@@ -36,7 +36,7 @@ class SchedulerTests(unittest.TestCase):
     def test_next_day_requires_new_session(self):
         self.settings.morning_enabled=True;self.settings.morning_time='00:00';self.tick(plan=True);self.local=datetime(2026,12,18,1);self.assertIsNone(self.tick(plan=False));self.s.session(True);self.s.session(False);self.assertEqual(self.tick(plan=False),Reminder('morning','2026-12-18'))
     def test_pending_review_priority(self):
-        self.settings.morning_enabled=self.settings.evening_enabled=True;self.assertEqual(self.tick(plan=False,review='2026-12-16'),Reminder('evening','2026-12-16'))
+        self.settings.morning_enabled=self.settings.evening_enabled=True;self.assertEqual(self.tick(plan=False,review='2026-12-17'),Reminder('evening','2026-12-17'))
     def test_review_rules(self):
         for h in (0,18,19,23):
             local=datetime(2026,12,17,h);self.assertEqual(self.s.should_review(local,'logout',Settings()),h>=19);self.assertEqual(self.s.should_review(local,'shutdown',Settings()),h>=19);self.assertEqual(self.s.should_review(local,'lock',Settings()),h>=19)
@@ -58,14 +58,14 @@ class ReviewTests(unittest.TestCase):
         self.reviews.request(self.today,'shutdown');self.reviews.request(self.today,'logout');r=ReviewStore(TaskStore(self.p));self.assertEqual(r.pending(),self.today);self.assertEqual(r.get(self.today)['reason'],'shutdown')
     def test_save_atomic_carry_forward_and_snapshot(self):
         a=self.tasks.add('first',priority='high');b=self.tasks.add('second');self.tasks.save_plan([a,b]);self.reviews.request(self.today,'shutdown');items=self.reviews.items(self.today);self.reviews.save(self.today,items,[a]);self.assertIsNone(self.reviews.pending());self.assertEqual(self.tasks.get(a)['status'],'done');self.assertEqual([t['id'] for t in self.tasks.suggest()],[b]);self.tasks.update(b,'renamed');self.assertEqual(self.reviews.items(self.today)[1]['description'],'second');self.reviews.request(self.today,'logout');self.assertIsNone(self.reviews.pending())
-    def test_snapshot_survives_later_changes(self):
-        a=self.tasks.add('original');self.reviews.request(self.today,'shutdown');self.tasks.update(a,'updated');self.assertEqual(self.reviews.items(self.today)[0]['description'],'original')
+    def test_unsaved_review_refreshes_later_changes(self):
+        a=self.tasks.add('original');self.tasks.save_plan([a]);self.reviews.request(self.today,'shutdown');self.tasks.update(a,'updated');self.assertEqual(self.reviews.items(self.today)[0]['description'],'updated')
     def test_invalid_selection_does_not_save(self):
-        a=self.tasks.add('first');self.reviews.request(self.today,'shutdown');items=self.reviews.items(self.today)
+        a=self.tasks.add('first');self.tasks.save_plan([a]);self.reviews.request(self.today,'shutdown');items=self.reviews.items(self.today)
         with self.assertRaises(ValueError):self.reviews.save(self.today,items,[999]);
         self.assertEqual(self.reviews.pending(),self.today);self.assertEqual(self.tasks.get(a)['status'],'todo')
     def test_already_done_not_recompleted_if_reopened(self):
-        a=self.tasks.add('done',status='done');self.reviews.request(self.today,'shutdown');items=self.reviews.items(self.today);self.tasks.set_status(a,'todo');self.reviews.save(self.today,items,[a]);self.assertEqual(self.tasks.get(a)['status'],'todo')
+        a=self.tasks.add('done');self.tasks.save_plan([a]);self.tasks.set_status(a,'done');self.reviews.request(self.today,'shutdown');items=self.reviews.items(self.today);self.tasks.set_status(a,'todo');self.reviews.save(self.today,items,[a]);self.assertEqual(self.tasks.get(a)['status'],'todo')
     def test_empty_review(self):
         self.reviews.request(self.today,'shutdown');self.reviews.save(self.today,[],[]);self.assertIsNone(self.reviews.pending())
     def test_oldest_pending_first(self):

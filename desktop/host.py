@@ -478,11 +478,15 @@ class Host:
   if d:d.deleteLater()
  def manual_review(self,checked=False):
   try:
-   local=self.local_now();db=self.reviews.overview(local.date().isoformat());self.open_review(db['pending_review'] or db.get('deferred_review') or local.date().isoformat())
+   if self.scheduled and self.scheduled.event=='evening':self.stop()
+   self.open_review(self.local_now().date().isoformat())
   except ERRORS as e:failure(self.dashboard if self.dashboard.isVisible() else None,e)
  def open_review(self,for_day,scheduled=False,lock_after=False):
   if self.review_dialog is not None:self.review_dialog.raise_();self.review_dialog.activateWindow();return
   try:
+   if scheduled:
+    today=self.local_now().date().isoformat()
+    if for_day!=today or self.reviews.pending(today)!=today:return
    self.reviews.request(for_day,'manual');d=ReviewDialog(self.reviews,for_day,self.dashboard if self.dashboard.isVisible() else None,lock_after=lock_after)
   except ERRORS as e:failure(self.dashboard if self.dashboard.isVisible() else None,e);return
   self.review_dialog=d;d.setStyleSheet(style(self.settings.theme));d.finished.connect(lambda result:self.review_closed(result,scheduled,lock_after));d.show();d.raise_();d.activateWindow()
@@ -520,7 +524,7 @@ class Host:
    if self.settings.evening_enabled:
     self.release_deferred_reviews()
     if self.scheduler.should_review(local,'lock',self.settings):self.reviews.request(local.date().isoformat(),'lock')
-    target=self.reviews.pending()
+    target=self.reviews.pending(local.date().isoformat())
     if target:self.open_review(target,lock_after=True);return
    self.request_lock()
   except ERRORS:log.exception('Review & lock failed');self.status('Could not prepare evening review; Windows was not locked')

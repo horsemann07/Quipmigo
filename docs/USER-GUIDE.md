@@ -1,6 +1,6 @@
 # User guide
 
-**Applies to Quipmigo V2.0.0.** For installing or updating without Git or Python, see the [Installation guide](INSTALLATION.md). For developers see [Development](DEVELOPMENT.md).
+**Applies to Quipmigo V2.1.0 with the task/review hotfix.** For installing or updating without Git or Python, see the [Installation guide](INSTALLATION.md). For developers see [Development](DEVELOPMENT.md).
 
 ## Dashboard and tray
 
@@ -13,14 +13,14 @@ offers shortcuts. Use Exit Quipmigo to stop the application, not merely hide it.
 ## Tasks and projects
 
 1. Open **Tasks** or use Ctrl+Alt+T (default configurable shortcut).
-2. Choose **All tasks** or **By project**. Add a project using + Project;
+2. Choose **Open tasks**, **By project** or **Completed**. Open and project views hide completed tasks. Add a project using + Project;
    Manage supports rename and removal. Removing a project moves its tasks to
    Unassigned rather than deleting those tasks.
 3. Add or edit the task description, optional due date, priority and status.
    The date picker highlights today and visibly fades past dates; past dates
    remain selectable.
 4. Select a row before choosing Edit / move, Complete or Archive. The blue
-   full-row highlight and selected-task footer identify the selected task.
+   full-row highlight and selected-task footer identify the selected task. A completed task moves to Completed; use Reopen task to return it to the open list.
 5. Search by task or project name. Filter by priority/status; expand Filters
    for sort, due date, archived and today's selected tasks. Clear resets filters.
 6. Choose Plan today to select up to 3 or 5 tasks. Archiving hides items from the
@@ -75,14 +75,12 @@ after the selected time while the user is active.
 
 Evening sign-in, unlock and resume options were removed in the consolidated
 patch. Older settings retain supported choices; if only obsolete conditions
-were selected, choose a new condition. Previously stored pending reviews are
-still recoverable. An unlock can reveal a previously queued review, but it
-does not itself create one.
+were selected, choose a new condition. Previously stored review records are retained, but only the current local day can trigger an automatic review. An unlock can reveal a previously queued review for the same day, but it does not itself create one.
 
 **Windows lock and logout:** Normal Win+L is not intercepted or delayed.
 Normal sign-out/shutdown may end the session before a popup can be displayed.
 If Quipmigo receives and saves the qualifying OS event, the review is queued for
-the next available session. Use Review & lock to review before requesting a
+the next available session on the same local date. Use Review & lock to review before requesting a
 lock, and Review now before manually signing out or shutting down.
 
 ### Responses
@@ -95,8 +93,8 @@ lock, and Review now before manually signing out or shutting down.
   completing tasks. A saved/skipped daily reminder is not repeatedly presented
   for that date.
 - **Next lock/shutdown** persistently defers an evening review. The next observed
-  lock/sign-out/shutdown re-arms it; it is not a periodic retry.
-- **Evening review** never auto-dismisses. Review & lock offers save, snooze,
+  lock/sign-out/shutdown on that same day re-arms it; it is not a periodic retry.
+- **Evening review** lists only the tasks selected in that day’s plan (including completed priorities). No plan means an empty review; saving it prevents further automatic reviews that day. Add to today’s plan explicitly selects a new unfinished task within the plan limit. Unselected backlog tasks stay unchanged. Evening review never auto-dismisses. Review & lock offers save, snooze,
   defer or cancel the lock.
 - Manual animation previews consume dialogue choices, but do not alter
   scheduled timer records or hydration totals unless you explicitly choose the actual water logging button.

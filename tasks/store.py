@@ -198,7 +198,7 @@ class TaskStore:
             row=db.execute("SELECT count(*) total, count(CASE WHEN status!='done' THEN 1 END) pending, count(CASE WHEN status='done' THEN 1 END) done, count(CASE WHEN status!='done' AND due_date<? THEN 1 END) overdue FROM tasks WHERE archived=0",(today,)).fetchone()
             return dict(row)
     def reminder_state(self, for_day, morning=True, evening=True):
-        """Single read transaction: morning handled (saved or skipped), oldest unhandled review date."""
+        """Single read transaction: morning handled (saved or skipped), unhandled review for the requested date."""
         target=day(for_day)
         if not morning and not evening: return True, None
         with self.connection() as db:
@@ -206,9 +206,10 @@ class TaskStore:
             saved=not morning or db.execute('SELECT 1 FROM daily_plans WHERE plan_date=?',(target,)).fetchone() is not None
             skips=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reminder_skips'").fetchone()
             if skips and morning and not saved:saved=db.execute("SELECT 1 FROM reminder_skips WHERE event='morning' AND reminder_date=?",(target,)).fetchone() is not None
-            query="SELECT review_date FROM reminder_reviews WHERE saved_at IS NULL"
+            query="SELECT review_date FROM reminder_reviews WHERE saved_at IS NULL AND review_date=?"
             if skips:query+=" AND NOT EXISTS (SELECT 1 FROM reminder_skips WHERE event='evening' AND reminder_date=review_date)"
-            pending=db.execute(query+' ORDER BY review_date LIMIT 1').fetchone() if evening else None
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reminder_review_deferrals'").fetchone():query+=" AND NOT EXISTS (SELECT 1 FROM reminder_review_deferrals d WHERE d.review_date=reminder_reviews.review_date)"
+            pending=db.execute(query,(target,)).fetchone() if evening else None
             return saved, pending[0] if pending else None
     def plan(self,for_day=None):
         target=day(for_day)
